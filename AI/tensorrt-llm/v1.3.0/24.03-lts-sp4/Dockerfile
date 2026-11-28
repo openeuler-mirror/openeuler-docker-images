@@ -34,6 +34,23 @@ RUN pip3 install --no-cache-dir --index-url https://download.pytorch.org/whl/cu1
 
 RUN pip3 install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple cuda-toolkit==13.1.0
 
-RUN pip3 install --no-cache-dir --extra-index-url https://pypi.nvidia.com/ tensorrt_llm==${VERSION#v}
+RUN if [ "$(uname -m)" = "aarch64" ]; then \
+      dnf install -y gcc-toolset-14-libstdc++ gcc-toolset-14-libgcc && \
+      printf '/opt/openEuler/gcc-toolset-14/root/usr/lib64\n' > /etc/ld.so.conf.d/gcc-toolset-14.conf && \
+      ldconfig && \
+      dnf clean all; \
+    fi
+
+RUN if [ "$(uname -m)" = "aarch64" ]; then \
+      curl -fSL -o /tmp/tensorrt_llm-${VERSION#v}-cp312-cp312-manylinux_2_39_aarch64.whl \
+        "https://pypi.nvidia.com/tensorrt-llm/tensorrt_llm-${VERSION#v}-cp312-cp312-manylinux_2_39_aarch64.whl" && \
+      mv /tmp/tensorrt_llm-${VERSION#v}-cp312-cp312-manylinux_2_39_aarch64.whl \
+        /tmp/tensorrt_llm-${VERSION#v}-cp312-cp312-manylinux_2_38_aarch64.whl && \
+      pip3 install --no-cache-dir --extra-index-url https://pypi.nvidia.com/ \
+        /tmp/tensorrt_llm-${VERSION#v}-cp312-cp312-manylinux_2_38_aarch64.whl && \
+      rm -f /tmp/tensorrt_llm-*.whl; \
+    else \
+      pip3 install --no-cache-dir --extra-index-url https://pypi.nvidia.com/ tensorrt_llm==${VERSION#v}; \
+    fi
 
 CMD ["/bin/bash"]
