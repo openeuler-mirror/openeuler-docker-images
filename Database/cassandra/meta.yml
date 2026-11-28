@@ -11,5 +11,5 @@
 
 5.0.9-oe2403sp4:
   path: 5.0.9/24.03-lts-sp4/Dockerfile
-5.0.10-tentative-oe2403sp4:
-  path: 5.0.10-tentative/24.03-lts-sp4/Dockerfile
+5.0.10-oe2403sp4:
+  path: 5.0.10/24.03-lts-sp4/Dockerfile
