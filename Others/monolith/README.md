@@ -14,6 +14,7 @@ The tag of each monolith docker image is consist of the version of monolith and 
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[master-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/monolith/master/24.03-lts-sp4/Dockerfile) | monolith master on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[fe6f9b0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/fe6f9b0/Others/monolith/fe6f9b0/24.03-lts-sp4/Dockerfile) | monolith fe6f9b0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[135c491-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/monolith/135c491/24.03-lts-sp4/Dockerfile) | monolith 135c491 on openEuler 24.03-lts-sp4 | amd64, arm64 |
 |[135c491-oe2403sp3](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/monolith/135c491/24.03-lts-sp3/Dockerfile) | monolith 135c491 on openEuler 24.03-lts-sp3 | amd64, arm64 |
 

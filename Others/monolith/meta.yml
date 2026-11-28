@@ -5,3 +5,5 @@
 
 master-oe2403sp4:
   path: master/24.03-lts-sp4/Dockerfile
+fe6f9b0-oe2403sp4:
+  path: fe6f9b0/24.03-lts-sp4/Dockerfile
