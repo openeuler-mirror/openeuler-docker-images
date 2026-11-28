@@ -32,7 +32,7 @@ RUN ln -sf /usr/local/python3.12/bin/python3.12 /usr/local/bin/python3 && \
 
 RUN pip3 install --no-cache-dir --index-url https://download.pytorch.org/whl/cu130 torch==2.9.1
 
-RUN pip3 install --no-cache-dir -i https://pypi.tuna.tsinghua.edu.cn/simple cuda-toolkit==13.1.0
+RUN pip3 install --no-cache-dir --extra-index-url https://pypi.nvidia.com/ cuda-toolkit==13.1.0
 
 RUN if [ "$(uname -m)" = "aarch64" ]; then \
       dnf install -y gcc-toolset-14-libstdc++ gcc-toolset-14-libgcc && \
