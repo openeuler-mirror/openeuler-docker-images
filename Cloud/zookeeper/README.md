@@ -23,6 +23,7 @@ The tag of each `zookeeper` docker image is consist of the version of `zookeeper
 |[3.9.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/zookeeper/3.9.4/24.03-lts-sp4/Dockerfile) | zookeeper 3.9.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[3.9.4-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/zookeeper/3.9.4/24.03-lts-sp1/Dockerfile) | zookeeper 3.9.4 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 |[3.8.3-oe2203sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/zookeeper/3.8.3/22.03-lts-sp3/Dockerfile)| zookeeper 3.8.3 on openEuler 22.03-LTS-SP3 | amd64, arm64 |
+|[3.9.3-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/zookeeper/3.9.3/24.03-lts-sp1/Dockerfile)| zookeeper 3.9.3 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` and `container startup options` based on their requirements.
