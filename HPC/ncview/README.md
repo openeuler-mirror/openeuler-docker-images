@@ -14,6 +14,7 @@ The tag of each ncview docker image is consist of the version of ncview and the 
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[fbf1aec-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/HPC/ncview/fbf1aec/24.03-lts-sp4/Dockerfile) | ncview fbf1aec on openEuler 24.03-lts-sp4 | amd64, arm64 |
+|[7ee75e1-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/HPC/ncview/7ee75e1/24.03-lts-sp4/Dockerfile) | ncview 7ee75e1 on openEuler 24.03-lts-sp4 | amd64, arm64 |
 |[fbf1aec-oe2403sp3](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/HPC/ncview/fbf1aec/24.03-lts-sp3/Dockerfile) | ncview fbf1aec on openEuler 24.03-lts-sp3 | amd64, arm64 |
 
 
