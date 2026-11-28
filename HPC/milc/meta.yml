@@ -11,3 +11,5 @@ develop-oe2403sp4:
   path: 5ba70ca/24.03-lts-sp4/Dockerfile
 551dc47-oe2403sp4:
   path: 551dc47/24.03-lts-sp4/Dockerfile
+6bd16fc-oe2403sp4:
+  path: 6bd16fc/24.03-lts-sp4/Dockerfile
