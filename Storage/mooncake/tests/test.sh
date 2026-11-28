@@ -1,16 +1,14 @@
 #!/bin/bash
-# KunpengTest functional test for mooncake (KVCache.AI transfer engine tools).
+# KunpengTest functional test for mooncake npu-v0.3.14.post1 (wheel install).
 #
-# The image builds Mooncake from source (Dockerfile: git clone
-# --branch "v${VERSION}.post1", cmake/make) and installs three gflags-based
-# benchmark/validation CLI tools under /usr/local/bin:
-#   transfer_engine_bench, transfer_engine_validator, transfer_engine_bench_with_notify
-# These are batch/benchmark tools (the default CMD is `transfer_engine_bench
-# --help`). The cases below exercise the version, the installed tool set, the
-# gflags help surface and a real argument-dispatch code path. A live
-# initiator<->target transfer is deliberately not attempted: with
-# USE_ETCD/USE_HTTP/USE_REDIS all OFF the metadata server is P2P-handshake only
-# and a real transfer needs a multi-node RDMA/TCP setup (see README usage).
+# This image installs the Ascend NPU release wheel
+# `mooncake-transfer-engine-npu` (a single manylinux wheel that bundles the
+# transfer-engine / store native components for Ascend NPU). The bundled
+# native binaries (transfer_engine_bench, mooncake_client, ...) are linked
+# against the Ascend CANN runtime (libascendcl.so), which is only present on
+# NPU-equipped hosts, so this test validates the wheel WITHOUT executing the
+# CANN-linked binaries: distribution version, the installed console-script
+# surface, the bundled native binary and package importability.
 
 : "${EXPECTED_VERSION:?EXPECTED_VERSION is required}"
 
@@ -27,72 +25,47 @@ find_bin() {
 }
 
 test_version() {
-    local bin out reported
-    bin="$(find_bin transfer_engine_bench)" || {
-        printf 'FAIL: transfer_engine_bench not found\n'
-        return 1
-    }
-    # gflags' built-in --version flag (gflags_reporting.cc ShowVersion) prints
-    # the program short name when the app never calls gflags::SetVersionString,
-    # which is the case for Mooncake's benchmark tools.
-    out="$("${bin}" --version 2>&1 || true)"
-    reported="$(printf '%s' "${out}" | tr -d '[:space:]')"
-    if [ "${reported}" = "${EXPECTED_VERSION}" ]; then
-        printf 'PASS: transfer_engine_bench reports exact version %s\n' "${EXPECTED_VERSION}"
+    local actual
+    actual="$(python3 -c 'from importlib.metadata import version; print(version("mooncake-transfer-engine-npu"))' 2>/dev/null || true)"
+    if [ "${actual}" = "${EXPECTED_VERSION#npu-v}" ]; then
+        printf 'PASS: mooncake-transfer-engine-npu wheel version %s\n' "${actual}"
         return 0
     fi
-    printf "FAIL: expected version '%s', got '%s'\n" "${EXPECTED_VERSION}" "${reported}"
+    printf "FAIL: expected version '%s', got '%s'\n" "${EXPECTED_VERSION#npu-v}" "${actual}"
     return 1
 }
 
 test_tools_present() {
     local tool
-    for tool in transfer_engine_bench transfer_engine_validator transfer_engine_bench_with_notify; do
+    for tool in transfer_engine_bench mooncake_client mooncake_master; do
         if ! find_bin "${tool}" >/dev/null 2>&1; then
             printf 'FAIL: required tool %s not found\n' "${tool}"
             return 1
         fi
     done
-    printf 'PASS: transfer_engine_bench, transfer_engine_validator and transfer_engine_bench_with_notify are installed\n'
+    printf 'PASS: transfer_engine_bench, mooncake_client and mooncake_master console scripts are installed\n'
     return 0
 }
 
-test_bench_help() {
-    local bin out flag
-    bin="$(find_bin transfer_engine_bench)" || {
-        printf 'FAIL: transfer_engine_bench not found\n'
-        return 1
-    }
-    # --help is gflags' built-in reporting flag; it enumerates every DEFINE_*
-    # flag registered by transfer_engine_bench.cpp and exits non-zero.
-    out="$("${bin}" --help 2>&1 || true)"
-    for flag in metadata_server mode protocol local_server_name; do
-        if ! printf '%s' "${out}" | grep -q -- "${flag}"; then
-            printf 'FAIL: transfer_engine_bench --help does not document flag %s\n' "${flag}"
-            return 1
-        fi
-    done
-    printf 'PASS: transfer_engine_bench --help documents core flags (metadata_server/mode/protocol/local_server_name)\n'
-    return 0
-}
-
-test_mode_dispatch() {
-    local bin out rc
-    bin="$(find_bin transfer_engine_bench)" || {
-        printf 'FAIL: transfer_engine_bench not found\n'
-        return 1
-    }
-    # main() in transfer_engine_bench.cpp dispatches on FLAGS_mode and, for a
-    # value other than initiator/target, logs "Unsupported mode" and exits
-    # with EXIT_FAILURE. This proves real flag parsing + dispatch, not --help.
-    out="$("${bin}" --mode=bogus 2>&1)"
-    rc=$?
-    if [ "${rc}" -ne 0 ] && printf '%s' "${out}" | grep -q 'Unsupported mode'; then
-        printf 'PASS: transfer_engine_bench rejects unsupported mode (exit %s)\n' "${rc}"
+test_native_binary_bundled() {
+    local path
+    path="$(python3 -c 'from mooncake._launcher import locate; print(locate("transfer_engine_bench"))' 2>/dev/null || true)"
+    if [ -n "${path}" ] && [ -f "${path}" ]; then
+        printf 'PASS: transfer_engine_bench native binary is bundled (%s)\n' "${path}"
         return 0
     fi
-    printf 'FAIL: expected --mode=bogus to fail with Unsupported mode, exit %s, output: %s\n' \
-        "${rc}" "$(printf '%s' "${out}" | tr '\n' ' ' | cut -c1-200)"
+    printf 'FAIL: transfer_engine_bench native binary not bundled\n'
+    return 1
+}
+
+test_package_import() {
+    local out
+    out="$(python3 -c 'import mooncake; print(" ".join(sorted(mooncake.__all__)))' 2>/dev/null || true)"
+    if [ "${out}" = "BufferPool RegisteredBufferPool" ]; then
+        printf 'PASS: mooncake Python package imports with expected public symbols\n'
+        return 0
+    fi
+    printf "FAIL: mooncake Python package import/API check failed (got '%s')\n" "${out}"
     return 1
 }
 
@@ -100,8 +73,8 @@ main() {
     local failures=0
     test_version || failures=$((failures + 1))
     test_tools_present || failures=$((failures + 1))
-    test_bench_help || failures=$((failures + 1))
-    test_mode_dispatch || failures=$((failures + 1))
+    test_native_binary_bundled || failures=$((failures + 1))
+    test_package_import || failures=$((failures + 1))
     if [ "${failures}" -eq 0 ]; then
         printf 'ALL_TESTS_PASSED\n'
         return 0
