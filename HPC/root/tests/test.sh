@@ -14,10 +14,11 @@ cleanup() {
 }
 trap cleanup EXIT
 
-# The image tag uses the hyphenated form (e.g. 6-40-00) while ROOT's own
+# The image tag uses the hyphenated form (e.g. v6-42-00) while ROOT's own
 # release/version string is dotted major.minor.patch (ROOT_VERSION in
-# cmake/modules/SetROOTVersion.cmake, e.g. 6.40.00). Normalize the injected
-# EXPECTED_VERSION into the dotted form that root-config --version reports.
+# cmake/modules/SetROOTVersion.cmake, e.g. 6.42.00). Normalize the injected
+# EXPECTED_VERSION into the dotted form that root-config --version reports:
+# strip an optional leading "v" and convert "-" to ".".
 test_version() {
     local out rc expected
 
@@ -26,7 +27,8 @@ test_version() {
         return 1
     fi
 
-    expected="${EXPECTED_VERSION//-/.}"
+    expected="${EXPECTED_VERSION#v}"
+    expected="${expected//-/.}"
 
     out="$("${ROOT_CONFIG}" --version 2>&1)"
     rc=$?
