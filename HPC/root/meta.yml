@@ -2,3 +2,5 @@
   path: 6-40-00/24.03-lts-sp3/Dockerfile
 6-40-00-oe2403sp4:
   path: 6-40-00/24.03-lts-sp4/Dockerfile
+v6-42-00-oe2403sp4:
+  path: v6-42-00/24.03-lts-sp4/Dockerfile
