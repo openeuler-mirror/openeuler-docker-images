@@ -17,6 +17,7 @@ Learn more about Memcached on the [https://memcached.org/).
 The tag of each `memcached` docker image is consist of the version of `memcached` and the version of basic image. The details are as follows
 |    Tag   |  Currently  |   Architectures  |
 |----------|-------------|------------------|
+|[1.6.46-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Database/memcached/1.6.46/24.03-lts-sp4/Dockerfile) | memcached 1.6.46 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.6.45-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/memcached/1.6.45/24.03-lts-sp4/Dockerfile) | memcached 1.6.45 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.6.39-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/memcached/1.6.39/24.03-lts-sp4/Dockerfile) | memcached 1.6.39 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.6.39-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/memcached/1.6.39/24.03-lts-sp2/Dockerfile) | memcached 1.6.39 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
