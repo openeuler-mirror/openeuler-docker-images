@@ -22,6 +22,7 @@ The tag of each `spring-cloud-config` docker image consists of the version of Sp
 
 | Tag | Currently | Architectures |
 |-----|-----------|---------------|
+|[5.1.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/spring-cloud-config/5.1.0/24.03-lts-sp4/Dockerfile) | Spring Cloud Config Server 5.1.0 (train 2026.0.0) on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[5.0.6-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/spring-cloud-config/5.0.6/24.03-lts-sp4/Dockerfile) | Spring Cloud Config Server 5.0.6 (train 2025.1.4) on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
