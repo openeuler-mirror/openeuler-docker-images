@@ -23,7 +23,7 @@ The tag of each npdi docker image is consist of the version of npdi and the vers
 |[5.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ndpi/5.0/24.03-lts-sp4/Dockerfile) | ndpi 5.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[5.0-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ndpi/5.0/24.03-lts-sp3/Dockerfile) | ndpi 5.0 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[4.14-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ndpi/4.14/24.03-lts-sp2/Dockerfile) | ndpi 4.14 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
-| [4.1.2-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/npdi/4.1.2/24.03-lts-sp1/Dockerfile) | nDPI 4.1.2 on openEuler 24.03-LTS-SP1 | amd64, arm64  |
+| [4.12-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ndpi/4.12/24.03-lts-sp1/Dockerfile) | nDPI 4.12 on openEuler 24.03-LTS-SP1 | amd64, arm64  |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}`  based on their requirements.
