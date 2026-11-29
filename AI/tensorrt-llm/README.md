@@ -14,6 +14,7 @@ The tag of each TensorRT-LLM docker image is consist of the version of TensorRT-
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[1.2.1-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/tensorrt-llm/1.2.1/24.03-lts-sp4/Dockerfile) | tensorrt-llm 1.2.1 on openEuler 24.03-lts-sp4 | amd64, arm64 |
+|[v1.3.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/tensorrt-llm/v1.3.0/24.03-lts-sp4/Dockerfile) | tensorrt-llm v1.3.0 on openEuler 24.03-lts-sp4 | amd64, arm64 |
 |[1.2.1-oe2403sp3](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/tensorrt-llm/1.2.1/24.03-lts-sp3/Dockerfile) | tensorrt-llm 1.2.1 on openEuler 24.03-lts-sp3 | amd64, arm64 |
 
 

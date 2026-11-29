@@ -47,15 +47,16 @@ app_version_output() {
 }
 
 version_matches() {
-    local token="$1" part
+    local token="$1" part expected
     token="${token#v}"; token="${token#V}"
-    [ "${token}" = "${EXPECTED_VERSION}" ] && return 0
+    expected="${EXPECTED_VERSION#v}"; expected="${expected#V}"
+    [ "${token}" = "${expected}" ] && return 0
     while IFS= read -r part; do
         [ -n "${part}" ] || continue
         part="${part#v}"; part="${part#V}"
-        [ "${part}" = "${EXPECTED_VERSION}" ] && return 0
+        [ "${part}" = "${expected}" ] && return 0
     done < <(printf '%s\n' "${token}" | tr '/-' '\n')
-    if [[ "${token}" =~ ^([0-9]+(\.[0-9A-Za-z]+)+) ]] && [ "${BASH_REMATCH[1]}" = "${EXPECTED_VERSION}" ]; then
+    if [[ "${token}" =~ ^([0-9]+(\.[0-9A-Za-z]+)+) ]] && [ "${BASH_REMATCH[1]}" = "${expected}" ]; then
         return 0
     fi
     return 1
