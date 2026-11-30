@@ -30,7 +30,11 @@ usage: |
     ```
   - 在容器内验证安装
     ```
-    interproscan.sh --version
+    interproscan.sh -version
+    ```
+  - 运行功能测试
+    ```
+    bash tests/test.sh test_version
     ```
 license: Apache-2.0
 similar_packages:
