@@ -23,6 +23,7 @@ RUN yum install -y git gfortran openmpi-devel make && \
         ${BUILD_ARG} \
         --enable-mpi \
         --enable-shared \
+        --enable-type-prefix \
         --enable-threads \
         --enable-float && \
     make -j "$(nproc)" && make install && \
@@ -34,7 +35,7 @@ WORKDIR /opt
 RUN git clone https://github.com/jharno/cubep3m && \
     cd cubep3m && git checkout ${VERSION} && source ./README && \
     cd source_threads && \
-    sed -i 's|^LDLIBS=.*|LDLIBS= -lrfftw_mpi -lrfftw -lfftw_mpi -lfftw -lm -ldl|' Makefile_gfortran_fftw3 && \
+    sed -i 's|^LDLIBS=.*|LDLIBS= -lsrfftw_mpi -lsrfftw -lsfftw_mpi -lsfftw -lm -ldl|' Makefile_gfortran_fftw3 && \
     sed -i 's|^FFLAGS=-cpp|FFLAGS=-fopenmp -cpp|' Makefile_gfortran_fftw3 && \
     sed -i 's/call time(t)/call date_and_time(t)/' timers.f90 && \
     make -f Makefile_gfortran_fftw3
