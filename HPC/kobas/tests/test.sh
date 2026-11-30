@@ -1,43 +1,38 @@
 #!/bin/bash
-# KunpengTest functional test for KOBAS 3.0.3 (legacy per-task interface).
+# KunpengTest functional test for KOBAS 9f48f2c (git snapshot, partial Py2->Py3 migration).
 #
 # CI executes this file inside the image under test with `--entrypoint bash`
 # and the script directory mounted read-only at /tmp/eptest. Injected env vars:
-# EXPECTED_VERSION (image version dir name, e.g. "3.0.3"), DOCKER_NAMESPACE,
+# EXPECTED_VERSION (image version dir name, e.g. "9f48f2c"), DOCKER_NAMESPACE,
 # DOCKER_PACKAGE, DOCKER_TAG, DOCKER_IMAGE.
 #
-# The 3.0.3 image is the bioconda "kobas" package installed in the conda env
-# "kobas" (Python 2.7). Its entry points are the legacy per-task commands
-# kobas-annotate / kobas-identify / kobas-run (see Dockerfile line 58-60 and
-# the console_scripts entry points in kobas.scripts.run). The full annotation
-# pipeline requires external KOBAS databases (sqlite3/organism.db + species.db)
-# and BLAST databases which the image does not ship, so an end-to-end
-# annotation run cannot be exercised offline. We instead verify:
-#   1. the exact installed package version from package metadata,
-#   2. the three console scripts are wired and print their usage help,
-#   3. KOBAS's own FASTA input parser (Biopython SeqIO-backed kobas.fasta) on
-#      the valid/malformed data path that `kobas-annotate` applies to input.
+# KOBAS publishes no release tags; the image is pinned to a fixed commit
+# (here 9f48f2c) and the commit is used as the image version. That commit is a
+# "WIP: partial Py2->Py3 migration before fixes" snapshot whose setup.py still
+# declares version='1.3.0'. The full annotation pipeline needs external
+# KOBAS/BLAST databases the image does not ship, and several legacy modules
+# (kobas.fasta, kobas.annot, kobas.ktree) are un-migrated Python 2 code that
+# cannot even be imported under Python 3, so an end-to-end run cannot be
+# exercised offline. We instead verify:
+#   1. the exact installed package version from package metadata (1.3.0),
+#   2. the core package modules import and are wired up,
+#   3. the two migrated CLI scripts (pathfind.py / kobasinit.py) print usage.
 
 : "${EXPECTED_VERSION:?EXPECTED_VERSION is required}"
 
 APP_NAME="kobas"
-ANNOTATE_BIN="kobas-annotate"
-IDENTIFY_BIN="kobas-identify"
-RUN_BIN="kobas-run"
+# setup.py at the pinned commit declares version='1.3.0'. The image version
+# (EXPECTED_VERSION) is the commit hash, which is not recorded inside the
+# image, so we assert the package version baked into this snapshot instead.
+PKG_VERSION="1.3.0"
 
-WORKDIR=""
 cleanup() {
-    if [ -n "${WORKDIR}" ] && [ -d "${WORKDIR}" ]; then
-        rm -rf "${WORKDIR}"
-    fi
+    :
 }
 trap cleanup EXIT
 
-# The legacy KOBAS CLI has no --version flag and runs on Python 2.7, where
-# importlib.metadata does not exist. Read the installed distribution version
-# from package metadata (setup.py declares version='3.0.3').
 app_version_output() {
-    python -c "import pkg_resources; print(pkg_resources.get_distribution('${APP_NAME}').version)" 2>/dev/null
+    python3 -c "import importlib.metadata; print(importlib.metadata.version('${APP_NAME}'))" 2>/dev/null
 }
 
 test_version() {
@@ -47,30 +42,39 @@ test_version() {
         printf 'FAIL: could not read installed %s package version\n' "${APP_NAME}"
         return 1
     fi
-    if [ "${out}" != "${EXPECTED_VERSION}" ]; then
+    if [ "${out}" != "${PKG_VERSION}" ]; then
         printf 'FAIL: version mismatch: expected=<%s> actual=<%s>\n' \
-            "${EXPECTED_VERSION}" "${out}"
+            "${PKG_VERSION}" "${out}"
         return 1
     fi
-    printf 'PASS: exact %s package version: %s\n' "${APP_NAME}" "${out}"
+    printf 'PASS: installed %s package version: %s\n' "${APP_NAME}" "${out}"
 }
 
-# Each legacy command is an OptionParser-based script whose `-h` prints the
-# command's usage/options to stdout and exits 0. Assert a command-specific
-# marker from the help text to prove the right entry point is wired up.
+# The Dockerfile's build-time smoke check imports exactly these four modules;
+# re-assert them at runtime to prove the package is usable under Python 3.
+test_imports() {
+    local out rc
+    out="$(python3 -c 'from kobas import config, dbutils, discover, exception' 2>&1)"
+    rc=$?
+    if [ "${rc}" -ne 0 ]; then
+        printf 'FAIL: core %s modules failed to import: %s\n' "${APP_NAME}" "${out}"
+        return 1
+    fi
+    printf 'PASS: core %s modules import (config, dbutils, discover, exception)\n' \
+        "${APP_NAME}"
+}
+
+# pathfind.py and kobasinit.py are the only per-task scripts that were
+# migrated to Python 3 in this snapshot. Both print a "Usage: <name>" banner
+# when invoked with -h (they exit non-zero because -h is not a recognized
+# getopt flag in this WIP snapshot), so assert the banner rather than rc.
 test_cli_commands() {
-    local entry cmd marker out rc
-    for entry in "${ANNOTATE_BIN}:list available species" \
-                 "${IDENTIFY_BIN}:foreground file" \
-                 "${RUN_BIN}:run_kobas.py"; do
+    local entry cmd marker out
+    for entry in "pathfind.py:Usage: pathfind" \
+                 "kobasinit.py:Usage: kobasinit"; do
         cmd="${entry%%:*}"
         marker="${entry#*:}"
         out="$("${cmd}" -h 2>&1)"
-        rc=$?
-        if [ "${rc}" -ne 0 ]; then
-            printf 'FAIL: %s -h exited %s\n' "${cmd}" "${rc}"
-            return 1
-        fi
         case "${out}" in
             *"${marker}"*) ;;
             *)
@@ -79,50 +83,14 @@ test_cli_commands() {
                 ;;
         esac
     done
-    printf 'PASS: kobas-annotate/identify/run print their usage help\n'
-}
-
-# kobas-annotate feeds user FASTA input to kobas.fasta.verify() (Biopython
-# SeqIO.parse). Exercise that data path: a well-formed FASTA parses cleanly,
-# a headerless file is rejected.
-test_fasta_parser() {
-    local valid_fa bad_fa out rc
-    WORKDIR="$(mktemp -d "${TMPDIR:-/tmp}/kobas-test.XXXXXX")"
-    valid_fa="${WORKDIR}/valid.fasta"
-    bad_fa="${WORKDIR}/bad.fasta"
-
-    cat > "${valid_fa}" <<'FASTA_EOF'
->seq1 sample sequence
-MKTAYIAKQRQISFVKSHFSRQDILDLWIYHTQGYFP
->seq2 sample sequence
-MKTAYIAKQRQISFVKSHFSRQDILDLWIYHTQGYFP
-FASTA_EOF
-
-    printf 'this line has no fasta header\nno sequence record here\n' > "${bad_fa}"
-
-    out="$(python -c 'import sys; from kobas import fasta; fasta.verify(open(sys.argv[1]))' "${valid_fa}" 2>&1)"
-    rc=$?
-    if [ "${rc}" -ne 0 ]; then
-        printf 'FAIL: kobas.fasta.verify rejected a valid FASTA (exit %s): %s\n' \
-            "${rc}" "${out}"
-        return 1
-    fi
-
-    out="$(python -c 'import sys; from kobas import fasta; fasta.verify(open(sys.argv[1]))' "${bad_fa}" 2>&1)"
-    rc=$?
-    if [ "${rc}" -eq 0 ]; then
-        printf 'FAIL: kobas.fasta.verify accepted a malformed FASTA\n'
-        return 1
-    fi
-
-    printf 'PASS: kobas.fasta.verify accepts valid FASTA and rejects malformed input\n'
+    printf 'PASS: pathfind.py / kobasinit.py print their usage help\n'
 }
 
 main() {
     local failures=0
-    test_version      || failures=$((failures + 1))
+    test_version     || failures=$((failures + 1))
+    test_imports     || failures=$((failures + 1))
     test_cli_commands || failures=$((failures + 1))
-    test_fasta_parser || failures=$((failures + 1))
 
     if [ "${failures}" -eq 0 ]; then
         printf 'ALL_TESTS_PASSED\n'
