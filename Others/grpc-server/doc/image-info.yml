@@ -47,6 +47,11 @@ usage: |
     docker run -it --rm openeuler/grpc-server:{Tag} bash
     ```
 
+    运行测试脚本（test_version 断言 gRPC 版本，test_grpc_roundtrip 使用 hello-world-client 访问 hello-world-server 完成往返测试）
+    ```
+    EXPECTED_VERSION=1.86.0 bash tests/test.sh
+    ```
+
 license: Apache-2.0 license
 similar_packages:
   - Dubbo: 阿里巴巴开源的 RPC 框架，主要用于 Java 服务之间的通信。
