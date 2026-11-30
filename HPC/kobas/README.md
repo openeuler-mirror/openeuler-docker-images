@@ -20,6 +20,7 @@ The tag of each `kobas` docker image is consist of the version of `kobas` and th
 |----------------------------------------------------------------------------------------------------------------|------------------------------------|---------------|
 | [8c81da9-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/HPC/kobas/8c81da9/24.03-lts-sp4/Dockerfile) | KOBAS 8c81da9 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 | [3.0.3-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/HPC/kobas/3.0.3/24.03-lts-sp4/Dockerfile) | KOBAS 3.0.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+| [9f48f2c-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/HPC/kobas/9f48f2c/24.03-lts-sp4/Dockerfile) | KOBAS 9f48f2c on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 | [3.0.3-oe2403sp3](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/HPC/kobas/3.0.3/24.03-lts-sp3/Dockerfile) | KOBAS 3.0.3 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 
 # Usage
