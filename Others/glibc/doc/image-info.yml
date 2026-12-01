@@ -63,7 +63,13 @@ usage: |
     ```
     ./test_program
     ```
-  
+
+  - 运行版本断言测试
+    进入容器后可执行镜像内置测试脚本的版本断言命令:
+    ```
+    bash tests/test.sh test_version
+    ```
+
   - 关键参数说明
   
     |    Parameter   |  Function  |
