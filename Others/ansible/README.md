@@ -19,6 +19,7 @@ The tag of each `ansible` docker image is consist of the version of `ansible-cor
 |    Tag   |  Currently  |   Architectures  |
 |----------|-------------|------------------|
 |[2.22.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ansible/2.22.0/24.03-lts-sp4/Dockerfile) | ansible-core 2.22.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2.22.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ansible/2.22.1/24.03-lts-sp4/Dockerfile) | ansible-core 2.22.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.21.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ansible/2.21.4/24.03-lts-sp4/Dockerfile) | ansible-core 2.21.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
