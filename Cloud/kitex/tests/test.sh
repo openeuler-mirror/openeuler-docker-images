@@ -9,10 +9,12 @@ BINARY_PATH="/usr/local/bin/kitex"
 # The Kitex CLI prints the constant compiled into the pinned source
 # (kitex.Version in version.go), not the release tag. Upstream did not bump
 # that constant after v0.14.1, so tags v0.14.2..v0.14.5 all self-report
-# "v0.14.1". Map the requested release to the constant its source declares.
+# "v0.14.1"; tag v0.16.4 likewise self-reports "v0.16.3". Map the requested
+# release to the constant its source declares.
 VERSION="${EXPECTED_VERSION#v}"
 case "${VERSION}" in
     0.14.2|0.14.3|0.14.4|0.14.5) EXPECTED_REPORTED_VERSION="v0.14.1" ;;
+    0.16.4) EXPECTED_REPORTED_VERSION="v0.16.3" ;;
     *) EXPECTED_REPORTED_VERSION="v${VERSION}" ;;
 esac
 
