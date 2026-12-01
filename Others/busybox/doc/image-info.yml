@@ -48,6 +48,11 @@ usage: |
     ENV PATH=/usr/local/busybox/bin:$PATH
     ```
 
+  - 运行功能测试（与 CI 一致，调用 test_version 并用 grep 提取版本号）：
+    ```
+    bash tests/test.sh test_version
+    ```
+
 license: GPL-2.0 license
 similar_packages:
   - N/A
