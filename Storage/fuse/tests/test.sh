@@ -1,5 +1,4 @@
 #!/bin/bash
-set -euo pipefail
 
 : "${EXPECTED_VERSION:?EXPECTED_VERSION is required}"
 
@@ -21,39 +20,41 @@ resolve_bin() {
 }
 
 test_version() {
-    local fuser output rc expected
+    local fuser output rc
     fuser="$(resolve_bin fusermount3 "${FUSERMOUNT3_BIN}")" || {
-        printf 'FAIL: fusermount3 not found\n' >&2
+        printf 'FAIL: fusermount3 not found\n'
         return 1
     }
     if output="$("${fuser}" -V 2>&1)"; then
-        :
+        rc=0
     else
         rc=$?
-        printf 'FAIL: fusermount3 -V exited %s: %s\n' "${rc}" "${output}" >&2
+    fi
+    if [ "${rc}" -ne 0 ]; then
+        printf 'FAIL: fusermount3 -V exited %s: %s\n' "${rc}" "${output}"
         return 1
     fi
-    expected="fusermount3 version: ${EXPECTED_VERSION}"
-    if [ "${output}" != "${expected}" ]; then
-        printf 'FAIL: version mismatch: expected=<%s> actual=<%s>\n' \
-            "${expected}" "${output}" >&2
-        return 1
+    if [ "${output}" = "fusermount3 version: ${EXPECTED_VERSION}" ]; then
+        printf 'PASS: exact version: %s\n' "${output}"
+        return 0
     fi
-    printf 'PASS: exact version: %s\n' "${output}"
+    printf 'FAIL: version mismatch: expected=<fusermount3 version: %s> actual=<%s>\n' \
+        "${EXPECTED_VERSION}" "${output}"
+    return 1
 }
 
 test_library() {
     local soname versioned
-    soname="libfuse3.so.3"
     versioned="libfuse3.so.${EXPECTED_VERSION}"
     if [ ! -e "${LIBDIR}/${versioned}" ]; then
         printf 'FAIL: versioned shared library missing: %s\n' \
-            "${LIBDIR}/${versioned}" >&2
+            "${LIBDIR}/${versioned}"
         return 1
     fi
-    if [ ! -e "${LIBDIR}/${soname}" ]; then
-        printf 'FAIL: library SONAME missing: %s\n' \
-            "${LIBDIR}/${soname}" >&2
+    soname="$(readlink "${LIBDIR}/libfuse3.so" 2>/dev/null || true)"
+    if [ -z "${soname}" ] || [ ! -e "${LIBDIR}/${soname}" ]; then
+        printf 'FAIL: library SONAME symlink missing: %s -> %s\n' \
+            "${LIBDIR}/libfuse3.so" "${soname:-<none>}"
         return 1
     fi
     printf 'PASS: libfuse3 shared library %s present with SONAME %s\n' \
@@ -63,7 +64,7 @@ test_library() {
 test_mount_helper() {
     local mf output rc
     mf="$(resolve_bin mount.fuse3 "${MOUNT_FUSE3_BIN}")" || {
-        printf 'FAIL: mount.fuse3 not found\n' >&2
+        printf 'FAIL: mount.fuse3 not found\n'
         return 1
     }
     if output="$("${mf}" 2>&1)"; then
@@ -73,13 +74,13 @@ test_mount_helper() {
     fi
     if [ "${rc}" -ne 1 ]; then
         printf 'FAIL: mount.fuse3 without arguments exited %s (expected 1): %s\n' \
-            "${rc}" "${output}" >&2
+            "${rc}" "${output}"
         return 1
     fi
     case "${output}" in
         *"destination [-t type] [-o opt[,opts...]]"*) ;;
         *)
-            printf 'FAIL: mount.fuse3 usage output unexpected: %s\n' "${output}" >&2
+            printf 'FAIL: mount.fuse3 usage output unexpected: %s\n' "${output}"
             return 1
             ;;
     esac
@@ -99,8 +100,8 @@ main() {
         failures=$((failures + 1))
     fi
 
-    if (( failures > 0 )); then
-        printf 'TESTS_FAILED: %s failure(s)\n' "${failures}" >&2
+    if [ "${failures}" -gt 0 ]; then
+        printf 'TESTS_FAILED: %s failure(s)\n' "${failures}"
         return 1
     fi
 

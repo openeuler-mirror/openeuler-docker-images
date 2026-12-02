@@ -21,6 +21,7 @@ The tag of each `fuse` docker image is consist of the version of `fuse` and the 
 | Tag | Currently | Architectures |
 |-----|-----------|---------------|
 |[3.16.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/fuse/3.16.2/24.03-lts-sp4/Dockerfile) | libfuse 3.16.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[3.18.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/fuse/3.18.3/24.03-lts-sp4/Dockerfile) | libfuse 3.18.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` based on their requirements.
