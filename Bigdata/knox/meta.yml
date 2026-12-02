@@ -7,3 +7,5 @@
 
 3.0.0-release-oe2403sp4:
   path: 3.0.0-release/24.03-lts-sp4/Dockerfile
+2.1.1-oe2403sp4:
+  path: 2.1.1/24.03-lts-sp4/Dockerfile
