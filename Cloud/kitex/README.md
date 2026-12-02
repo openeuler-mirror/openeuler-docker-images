@@ -21,6 +21,7 @@ The tag of each `kitex` docker image is consist of the version of `kitex` and th
 | Tag | Currently | Architectures |
 |-----|-----------|---------------|
 |[0.14.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/kitex/0.14.5/24.03-lts-sp4/Dockerfile) | Kitex 0.14.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[0.16.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/kitex/0.16.4/24.03-lts-sp4/Dockerfile) | Kitex 0.16.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` based on their requirements.
