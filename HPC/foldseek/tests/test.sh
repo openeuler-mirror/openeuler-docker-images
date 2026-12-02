@@ -32,17 +32,26 @@ app_version_output() {
 }
 
 version_matches() {
-    local token="$1" part hash
+    local token="$1" part hash frag
     token="${token#v}"; token="${token#V}"
     [ "${token}" = "${EXPECTED_VERSION}" ] && return 0
-    # The release tag is <release>-<short hash> (10-941cd33) while
-    # `foldseek version` prints the full 40-char commit hash.
+    # `foldseek version` prints the full 40-char git commit hash. Image tags
+    # embed the short hash either as <release>-<hash> (10-941cd33) or as
+    # <release>.<hash-prefix> (10.941), so accept a leading hash prefix.
     case "${EXPECTED_VERSION}" in
         *-*)
             hash="${EXPECTED_VERSION##*-}"
             if [ "${#hash}" -ge 7 ]; then
                 case "${token}" in
                     "${hash}"*) return 0 ;;
+                esac
+            fi
+            ;;
+        *.*)
+            frag="${EXPECTED_VERSION##*.}"
+            if [ "${#frag}" -ge 3 ]; then
+                case "${token}" in
+                    "${frag}"*) return 0 ;;
                 esac
             fi
             ;;
