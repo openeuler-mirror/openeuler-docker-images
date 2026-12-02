@@ -24,3 +24,5 @@
 
 2026.11.23.00-oe2403sp4:
   path: 2026.11.23.00/24.03-lts-sp4/Dockerfile
+2026.11.30.00-oe2403sp4:
+  path: 2026.11.30.00/24.03-lts-sp4/Dockerfile
