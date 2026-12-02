@@ -31,11 +31,15 @@ usage: |
   进入容器后，处于`WORKDIR`目录，会有如下多个二进制文件：
   ```
   [root@4d8f37230d55 /]#
-  access         cfs-authtool  cfs-client  cfs-preload  fdstore    libcubefs-1.0-SNAPSHOT-jar-with-dependencies.jar  scheduler
-  blobnode       cfs-bcache    cfs-deploy  cfs-server   libcfs.h   libcubefs-1.0-SNAPSHOT.jar
-  blobstore-cli  cfs-cli       cfs-fsck    clustermgr   libcfs.so  proxy
+  access          cfs-authtool  cfs-client  cfs-server   fdstore    libcfs.h   libcubefs-1.0-SNAPSHOT.jar                       proxy
+  blobnode        cfs-bcache    cfs-deploy  cfs-cli      libcfs.so  libcubefs-1.0-SNAPSHOT-jar-with-dependencies.jar  scheduler
+  blobstore-bench cfs-fsck      clustermgr  blobstore-cli shardnode
   ```
-  请按需选择对应的可执行文件运行。
+  请按需选择对应的可执行文件运行。查看版本：
+  ```
+  cfs-cli --version
+  cfs-fsck --version
+  ```
 
 license: Apache-2.0 license
 similar_packages:

@@ -1,28 +1,33 @@
 ARG BASE=openeuler/openeuler:24.03-lts-sp4
 FROM ${BASE} AS builder
+# autopilot: refresh dnf metadata
+RUN rm -rf /var/cache/dnf /var/cache/yum \
+    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
+    && mkdir -p /etc/dnf \
+    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
+        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 
-ARG TARGETARCH
 ARG VERSION=3.6.0
-ARG GO_VERSION=1.17
+ARG COMMIT=f6a14a59e59960345fc7da9061ec546d39f8ee81
 
 WORKDIR /app
-RUN yum install -y git make cmake g++ maven && \
-    yum clean all && \
-    curl -fSL -o go.tar.gz https://golang.google.cn/dl/go${GO_VERSION}.linux-${TARGETARCH}.tar.gz && \
-    tar -xvf go.tar.gz -C /usr/local && \
-    rm -rf go.tar.gz
-ENV PATH="/usr/local/go/bin:${PATH}"
+RUN dnf install -y git make cmake gcc gcc-c++ maven golang autoconf automake libtool pkgconf-pkg-config && \
+    dnf clean all
 
-RUN git clone -b v${VERSION} https://github.com/cubefs/cubefs.git && \
+RUN git clone -b v${VERSION} --depth 1 https://github.com/cubefs/cubefs.git && \
     cd cubefs && \
-    make 
+    test "$(git rev-parse HEAD)" = "${COMMIT}" && \
+    make
 
 
 FROM ${BASE}
+# autopilot: refresh dnf metadata
+RUN rm -rf /var/cache/dnf /var/cache/yum \
+    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
+    && mkdir -p /etc/dnf \
+    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
+        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 
-COPY --from=builder /usr/local/go /usr/local/go
 COPY --from=builder /app/cubefs/build/bin/* /usr/local/bin/
 
 WORKDIR /usr/local/bin
-
-
