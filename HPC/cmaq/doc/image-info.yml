@@ -29,18 +29,22 @@ usage: |
     docker run -it --rm openeuler/cmaq:{Tag} bash
     ```
 
-  - CMAQ 源代码位于 `/opt/cmaq`。编译特定 CCTM 配置（例如使用 CB6r5 机制和气溶胶模块）：
+  - CMAQ 源代码位于 `/opt/cmaq`。编译 CCTM 前，可在
+    `/opt/cmaq/CCTM/scripts/bldit_cctm.csh` 中通过 `setenv Mechanism`
+    选择化学机制（例如 `cb6r5_ae7_aq`），然后执行：
     ```
     cd /opt/cmaq/CCTM/scripts
-    ./bldit_cctm.csh gcc cb6r5_ae7_aq
+    ./bldit_cctm.csh gcc
     ```
 
-  - 编译后运行 CMAQ 模拟，挂载输入数据目录并执行 CCTM 二进制文件：
+  - 编译完成后，可执行文件位于
+    `/opt/cmaq/CCTM/scripts/BLD_CCTM_v6_gcc_cb6r5_ae7_aq/CCTM_v6.exe`。
+    挂载输入数据目录后可使用 mpirun 启动模拟：
     ```
     docker run --rm \
       -v /path/to/input/data:/data \
       openeuler/cmaq:{Tag} \
-      mpirun -np 4 /opt/cmaq/CCTM/scripts/BLD_CCTM_v55_gcc_cb6r5_ae7_aq/CCTM_v55.cmaq
+      mpirun -np 4 /opt/cmaq/CCTM/scripts/BLD_CCTM_v6_gcc_cb6r5_ae7_aq/CCTM_v6.exe
     ```
 
 license: MIT
