@@ -33,3 +33,5 @@
   path: 26.9.0/24.03-lts-sp4/Dockerfile
 26.13.1-oe2403sp4:
   path: 26.13.1/24.03-lts-sp4/Dockerfile
+26.14.0-oe2403sp4:
+  path: 26.14.0/24.03-lts-sp4/Dockerfile
