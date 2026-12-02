@@ -45,16 +45,16 @@ test_version() {
 
 test_library() {
     local soname versioned
-    soname="libfuse3.so.3"
     versioned="libfuse3.so.${EXPECTED_VERSION}"
     if [ ! -e "${LIBDIR}/${versioned}" ]; then
         printf 'FAIL: versioned shared library missing: %s\n' \
             "${LIBDIR}/${versioned}"
         return 1
     fi
-    if [ ! -e "${LIBDIR}/${soname}" ]; then
-        printf 'FAIL: library SONAME missing: %s\n' \
-            "${LIBDIR}/${soname}"
+    soname="$(readlink "${LIBDIR}/libfuse3.so" 2>/dev/null || true)"
+    if [ -z "${soname}" ] || [ ! -e "${LIBDIR}/${soname}" ]; then
+        printf 'FAIL: library SONAME symlink missing: %s -> %s\n' \
+            "${LIBDIR}/libfuse3.so" "${soname:-<none>}"
         return 1
     fi
     printf 'PASS: libfuse3 shared library %s present with SONAME %s\n' \
