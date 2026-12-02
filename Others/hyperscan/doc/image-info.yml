@@ -23,9 +23,10 @@ download: |
   ```
 
 usage: |
-  - 运行默认单元测试:
+  - 运行默认功能测试:
 
-    默认情况下，启动容器没有指定命令（例如 bash）时，将自动运行默认的单元测试。
+    默认情况下，启动容器没有指定命令（例如 bash）时，将运行 Hyperscan 冒烟测试，
+    输出库版本并用 `foo.*bar` 模式扫描示例字符串，验证编译、scratch 分配和匹配流程。
 
     ```
     docker run -it --rm openeuler/hyperscan:{Tag}
@@ -106,7 +107,7 @@ usage: |
   - 运行程序
       ```
       $ ./test
-      Match for pattern ID 0 at offset 0 - 27
+      Match for pattern ID 0 at offset 5 - 27
       ```
 
 license: BSD-3-Clause

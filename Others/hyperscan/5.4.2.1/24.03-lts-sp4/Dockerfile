@@ -1,6 +1,13 @@
 ARG BASE=openeuler/openeuler:24.03-lts-sp4
 FROM ${BASE}
+# autopilot: refresh dnf metadata
+RUN rm -rf /var/cache/dnf /var/cache/yum \
+    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
+    && mkdir -p /etc/dnf \
+    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
+        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 ARG VERSION=5.4.2.1
+ARG TARBALL_SHA256=7119ef2db45c98abd816ba789aae82fdfd1a0b240bb40a88bac2d90933a346df
 
 RUN dnf install -y \
     wget \
@@ -22,6 +29,7 @@ RUN dnf install -y \
 WORKDIR /opt
 
 RUN wget https://github.com/intel/hyperscan/archive/refs/tags/v${VERSION}.tar.gz \
+    && echo "${TARBALL_SHA256}  v${VERSION}.tar.gz" | sha256sum -c - \
     && tar -zxvf v${VERSION}.tar.gz \
     && rm -f v${VERSION}.tar.gz
 
@@ -42,6 +50,76 @@ RUN patch -p1 < /opt/hyperscan-${VERSION}/hyperscan-aarch64-support.patch \
 WORKDIR /opt/hyperscan-${VERSION}/build
 
 RUN sed -i -e "/add_subdirectory(unit)/d" -e "/add_subdirectory(tools)/d" ../CMakeLists.txt \
-    && cmake -DBUILD_SHARED_LIBS=ON -DBUILD_STATIC_AND_SHARED=OFF .. \
+    && cmake -DBUILD_SHARED_LIBS=ON -DBUILD_STATIC_AND_SHARED=OFF -DCMAKE_INSTALL_LIBDIR=lib .. \
     && make -j$(nproc) \
-    && make install
+    && make install \
+    && ldconfig
+
+RUN cat > /tmp/hyperscan-smoke.c <<'EOF'
+#include <hs.h>
+#include <stdio.h>
+#include <string.h>
+
+static int on_match(unsigned int id, unsigned long long from,
+                    unsigned long long to, unsigned int flags, void *ctx) {
+    (void)id;
+    (void)from;
+    (void)to;
+    (void)flags;
+    *(int *)ctx = 1;
+    return 0;
+}
+
+int main(void) {
+    const char *pattern = "foo.*bar";
+    const char *input = "some foo stuff and then bar finally";
+    hs_database_t *database = NULL;
+    hs_compile_error_t *compile_err = NULL;
+    hs_scratch_t *scratch = NULL;
+    int matched = 0;
+
+    printf("Hyperscan version: %s\n", hs_version());
+
+    if (hs_compile(pattern, HS_FLAG_DOTALL, HS_MODE_BLOCK, NULL, &database,
+                   &compile_err) != HS_SUCCESS) {
+        fprintf(stderr, "compile failed: %s\n",
+                compile_err ? compile_err->message : "unknown error");
+        if (compile_err) {
+            hs_free_compile_error(compile_err);
+        }
+        return 1;
+    }
+
+    if (hs_alloc_scratch(database, &scratch) != HS_SUCCESS) {
+        fprintf(stderr, "scratch allocation failed\n");
+        hs_free_database(database);
+        return 1;
+    }
+
+    if (hs_scan(database, input, (unsigned int)strlen(input), 0, scratch,
+                on_match, &matched) != HS_SUCCESS) {
+        fprintf(stderr, "scan failed\n");
+        hs_free_scratch(scratch);
+        hs_free_database(database);
+        return 1;
+    }
+
+    hs_free_scratch(scratch);
+    hs_free_database(database);
+
+    if (!matched) {
+        fprintf(stderr, "expected pattern match not found\n");
+        return 1;
+    }
+
+    printf("Smoke test passed: pattern matched\n");
+    return 0;
+}
+EOF
+
+RUN gcc /tmp/hyperscan-smoke.c -o /usr/local/bin/hyperscan-smoke \
+    -I/usr/local/include/hs -L/usr/local/lib -lhs -Wl,-rpath,/usr/local/lib \
+    && rm -f /tmp/hyperscan-smoke.c \
+    && hyperscan-smoke
+
+CMD ["hyperscan-smoke"]
