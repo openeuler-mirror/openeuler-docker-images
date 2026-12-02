@@ -106,6 +106,7 @@ test_core_kv() {
 #include <rocksdb/options.h>
 #include <iostream>
 #include <string>
+#include <memory>
 
 int main(int argc, char** argv) {
     if (argc < 2) {
@@ -119,7 +120,7 @@ int main(int argc, char** argv) {
     rocksdb::Options options;
     options.create_if_missing = true;
 
-    rocksdb::DB* db = nullptr;
+    std::unique_ptr<rocksdb::DB> db;
     rocksdb::Status s = rocksdb::DB::Open(options, path, &db);
     if (!s.ok()) {
         std::cerr << "open failed: " << s.ToString() << std::endl;
@@ -128,7 +129,6 @@ int main(int argc, char** argv) {
     s = db->Put(rocksdb::WriteOptions(), key, value);
     if (!s.ok()) {
         std::cerr << "put failed: " << s.ToString() << std::endl;
-        delete db;
         return 4;
     }
     rocksdb::FlushOptions flush_options;
@@ -136,11 +136,9 @@ int main(int argc, char** argv) {
     s = db->Flush(flush_options);
     if (!s.ok()) {
         std::cerr << "flush failed: " << s.ToString() << std::endl;
-        delete db;
         return 5;
     }
-    delete db;
-    db = nullptr;
+    db.reset();
 
     s = rocksdb::DB::Open(options, path, &db);
     if (!s.ok()) {
@@ -151,19 +149,18 @@ int main(int argc, char** argv) {
     s = db->Get(rocksdb::ReadOptions(), key, &got);
     if (!s.ok()) {
         std::cerr << "get failed: " << s.ToString() << std::endl;
-        delete db;
         return 7;
     }
-    delete db;
+    db.reset();
 
     std::cout << "KV_RESULT=" << got << std::endl;
     return got == value ? 0 : 8;
 }
 CPP
 
-    if ! g++ -std=c++17 -O2 "${src}" -o "${bin}" \
+    if ! g++ -std=c++20 -O2 "${src}" -o "${bin}" \
         -I/usr/local/include -L/usr/local/lib \
-        -lrocksdb -lsnappy -lzstd -lz -lpthread -ldl -lrt >"${compile_log}" 2>&1; then
+        -lrocksdb -lpthread -ldl -lrt >"${compile_log}" 2>&1; then
         printf 'FAIL: could not compile against installed RocksDB library: %s\n' \
             "$(tail -n 3 "${compile_log}" 2>/dev/null | tr '\n' ' ' | cut -c1-300)"
         return 1
