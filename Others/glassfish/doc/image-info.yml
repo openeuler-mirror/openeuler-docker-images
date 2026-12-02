@@ -35,7 +35,7 @@ usage: |
   
     要启动 Eclipse GlassFish 服务器，请运行以下命令：
     ```
-    /glassfish/appserver/distributions/web/target/stage/glassfish7/bin/asadmin start-domain
+    /glassfish/appserver/distributions/web/target/stage/glassfish8/bin/asadmin start-domain
     ```
     服务器启动后，您可以通过以下地址访问 管理控制台： ` http://localhost:4848`.
 
@@ -43,7 +43,7 @@ usage: |
     
     要安全关闭服务器，请运行：
     ```   
-    /glassfish/appserver/distributions/web/target/stage/glassfish7/bin/asadmin stop-domain
+    /glassfish/appserver/distributions/web/target/stage/glassfish8/bin/asadmin stop-domain
     ```
 
 license: EPL-2.0
