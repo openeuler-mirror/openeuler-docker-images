@@ -17,6 +17,7 @@ The tag of each SGLang docker image is consist of the version of SGLang and the 
 | Tags | Currently | Architectures |
 |------|-----------|---------------|
 |[0.5.23-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/sglang/0.5.23/24.03-lts-sp4/Dockerfile) | sglang 0.5.23 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.0.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/sglang/1.0.0/24.03-lts-sp4/Dockerfile) | sglang 1.0.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[0.5.22-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/sglang/0.5.22/24.03-lts-sp4/Dockerfile) | sglang 0.5.22 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[0.5.21-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/sglang/0.5.21/24.03-lts-sp4/Dockerfile) | sglang 0.5.21 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[0.5.20-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/sglang/0.5.20/24.03-lts-sp4/Dockerfile) | sglang 0.5.20 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
