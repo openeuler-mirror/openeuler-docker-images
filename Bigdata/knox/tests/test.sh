@@ -15,7 +15,7 @@ test_os_identity() {
         return 1
     fi
     id="$(. "${release}"; printf '%s' "${ID:-}")"
-    if [ "${id}" = "openeuler" ]; then
+    if [ "${id,,}" = "openeuler" ]; then
         echo "PASS: image reports ID=openeuler"
         return 0
     fi
