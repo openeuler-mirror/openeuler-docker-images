@@ -29,7 +29,11 @@ usage: |
     ```
   - 在容器内验证安装
     ```
-    ls /opt/swmm/build/install/bin/
+    runswmm --version
+    ```
+  - 查看安装目录
+    ```
+    ls /opt/swmm/install/bin/
     ```
 license: Public-Domain
 similar_packages:
