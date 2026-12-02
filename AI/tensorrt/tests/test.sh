@@ -30,7 +30,7 @@ find_bin() {
 app_version_output() {
     local b
     b="$(find_bin "tensorrt")" && "$b" "--version" 2>&1 || true
-    python3 -c "import tensorrt as m; print(m.__version__)" 2>&1 || true
+    python3 -c "import torch_tensorrt as m; print(m.__version__)" 2>&1 || true
 }
 
 version_matches() {
