@@ -13,3 +13,4 @@ index 6b535d67..dbd196f1 100644
 +      set(CMAKE_Fortran_FLAGS_RELEASE "${CMAKE_Fortran_FLAGS} -ffast-math  -Wuninitialized -fno-aggressive-loop-optimizations -std=legacy -fopenmp -fno-tree-dominator-opts  -Wuninitialized -fno-aggressive-loop-optimizations -O3   -fno-tree-dominator-opts  -ffast-math  -fprefetch-loop-arrays  -ftree-vectorize    -mtune=native" CACHE STRING "" FORCE)
     endif()
     message( STATUS "Fortran flag release: ${CMAKE_Fortran_FLAGS_RELEASE}" )
+ 
