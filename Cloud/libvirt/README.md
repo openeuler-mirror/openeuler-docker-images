@@ -23,6 +23,7 @@ The tag of each `libvirt` docker image is consist of the version of `libvirt` an
 | Tag                                                                                                                               | Currently                                 | Architectures |
 |-----------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------|---------------|
 |[12.9.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Cloud/libvirt/12.9.0/24.03-lts-sp4/Dockerfile) | libvirt 12.9.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[12.10.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Cloud/libvirt/12.10.0/24.03-lts-sp4/Dockerfile) | libvirt 12.10.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[12.8.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/libvirt/12.8.0/24.03-lts-sp4/Dockerfile) | libvirt 12.8.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[12.7.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/libvirt/12.7.0/24.03-lts-sp4/Dockerfile) | libvirt 12.7.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[12.4.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/libvirt/12.4.0/24.03-lts-sp4/Dockerfile) | libvirt 12.4.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
