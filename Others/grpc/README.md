@@ -18,6 +18,7 @@ The tag of each `grpc` docker image is consist of the version of `grpc` and the 
 |    Tag   |  Currently  |   Architectures  |
 |----------|-------------|------------------|
 |[1.85.4-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/grpc/1.85.4/24.03-lts-sp4/Dockerfile) | grpc 1.85.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.86.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/grpc/1.86.0/24.03-lts-sp4/Dockerfile) | grpc 1.86.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` based on their requirements.
