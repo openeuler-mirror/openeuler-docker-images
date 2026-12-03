@@ -22,6 +22,7 @@ The tag of each `wireshark` docker image is consist of the version of `wireshark
 |    Tag   |  Currently  |   Architectures  |
 |----------|-------------|------------------|
 |[4.7.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/wireshark/4.7.4/24.03-lts-sp4/Dockerfile) | wireshark 4.7.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[5.0.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/wireshark/5.0.0/24.03-lts-sp4/Dockerfile) | wireshark 5.0.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[4.7.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/wireshark/4.7.3/24.03-lts-sp4/Dockerfile) | wireshark 4.7.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[4.6.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/wireshark/4.6.5/24.03-lts-sp4/Dockerfile) | wireshark 4.6.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[4.6.5-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/wireshark/4.6.5/24.03-lts-sp3/Dockerfile) | wireshark 4.6.5 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
