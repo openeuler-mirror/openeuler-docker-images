@@ -20,6 +20,7 @@ The tag of each flink docker image is consist of the version of flink and the ve
 |[1.17.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/flink/1.17.1/24.03-lts-sp4/Dockerfile) | flink 1.17.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.16.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/flink/1.16.3/24.03-lts-sp4/Dockerfile) | flink 1.16.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.3.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/flink/2.3.0/24.03-lts-sp4/Dockerfile) | flink 2.3.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2.3.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/flink/2.3.1/24.03-lts-sp4/Dockerfile) | flink 2.3.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.1.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/flink/2.1.0/24.03-lts-sp1/Dockerfile) | flink 2.1.0 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 | [1.16-22.03-lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/flink/1.16/22.03-lts/Dockerfile)       | Apache flink 1.16 on openEuler 22.03-LTS      | amd64, arm64  |
 | [2.1.0-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/flink/2.1.0/24.03-lts-sp2/Dockerfile) | Apache flink 2.1.0 on openEuler 24.03-LTS-SP2 | amd64, arm64  |
