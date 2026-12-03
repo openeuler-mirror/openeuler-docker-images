@@ -24,9 +24,11 @@ RUN case "${TARGETARCH}" in \
         arm64) NODE_ARCH=arm64 ;; \
     esac && \
     wget https://nodejs.org/download/release/v$VERSION/node-v$VERSION-linux-$NODE_ARCH.tar.gz && \
+    wget https://nodejs.org/download/release/v$VERSION/SHASUMS256.txt && \
+    sha256sum --check --ignore-missing SHASUMS256.txt && \
     tar -xzf node-v$VERSION-linux-$NODE_ARCH.tar.gz && \
     mv node-v$VERSION-linux-$NODE_ARCH /usr/local/node && \
     ln -s /usr/local/node/bin/node /usr/local/bin/node && \
     ln -s /usr/local/node/bin/npm /usr/local/bin/npm && \
     ln -s /usr/local/node/bin/npx /usr/local/bin/npx && \
-    rm -fr node-v$VERSION-linux-$NODE_ARCH.tar.gz
+    rm -fr node-v$VERSION-linux-$NODE_ARCH.tar.gz SHASUMS256.txt

@@ -63,6 +63,13 @@ usage: |
     Hello, Node.js!
     ```
 
+  - 版本校验
+
+    测试脚本中的 test_version 用例通过 node --version 校验版本：
+    ```
+    node --version
+    ```
+
 license: MIT license
 similar_packages:
   - N/A
