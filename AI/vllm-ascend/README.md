@@ -31,8 +31,8 @@ The tag of each vLLM Ascend docker image is consist of the version of vLLM Ascen
 |[0.9.0rc1-torch_npu2.5.1-cann8.1.rc1-python3.10-oe2203lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/vllm-ascend/0.9.0rc1-torch_npu2.5.1-cann8.1.rc1-python3.10/22.03-lts/Dockerfile)| vLLM Ascend 0.9.0rc1 on openEuler 22.03-LTS | amd64, arm64 |
 |[0.9.0rc2-torch_npu2.5.1-cann8.1.rc1-python3.10-oe2203lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/vllm-ascend/0.9.0rc2-torch_npu2.5.1-cann8.1.rc1-python3.10/22.03-lts/Dockerfile)| vLLM Ascend 0.9.0rc2 on openEuler 22.03-LTS | amd64, arm64 |
 |[0.9.1rc1-torch_npu2.5.1-cann8.1.rc1-python3.10-oe2203lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/vllm-ascend/0.9.1rc1-torch_npu2.5.1-cann8.1.rc1-python3.10/22.03-lts/Dockerfile)| vLLM Ascend 0.9.1rc1 on openEuler 22.03-LTS | amd64, arm64 |
-|[0.11.0rc0-torch_npu2.5.1-cann8.1.rc1-python3.10-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/vllm-ascend/0.11.0rc0-torch_npu2.5.1-cann8.1.rc1-python3.10/24.03-lts-sp4/Dockerfile)| vLLM Ascend 0.11.0rc0 on openEuler 22.03-LTS | amd64, arm64 |
-|[0.11.0rc0-torch_npu2.5.1-cann8.1.rc1-python3.10-oe2203lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/vllm-ascend/0.11.0rc0-torch_npu2.5.1-cann8.1.rc1-python3.10/22.03-lts/Dockerfile)| vLLM Ascend 0.11.0rc0 on openEuler 22.03-LTS | amd64, arm64 |
+|[0.11.0rc0-torch_npu2.5.1-cann8.1.rc1-python3.10-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/vllm-ascend/0.11.0rc0-torch_npu2.5.1-cann8.1.rc1-python3.10/24.03-lts-sp4/Dockerfile)| vLLM Ascend 0.11.0rc0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[0.30.0-torch_npu2.10.0.post7-cann9.2.1-python3.12-kimi-k3.1-pro-a3-openeuler-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/vllm-ascend/0.30.0-torch_npu2.10.0.post7-cann9.2.1-python3.12-kimi-k3.1-pro-a3-openeuler/24.03-lts-sp4/Dockerfile)| Dedicated image for serving Kimi K3.1 Pro (experimental) on Atlas A3 (Ascend 910C, `ascend910_9391`), openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 
@@ -41,6 +41,8 @@ The tag of each vLLM Ascend docker image is consist of the version of vLLM Ascen
 - Atlas A2 Training series (Atlas 800T A2, Atlas 900 A2 PoD, Atlas 200T A2 Box16, Atlas 300T A2)
 
 - Atlas 800I A2 Inference series (Atlas 800I A2)
+
+- Atlas A3 series (Ascend 910C, `ascend910_9391`, e.g. Atlas 800I A3): supported by the dedicated Kimi K3.1 Pro image above; Kimi K3.1 Pro is not supported on the A2 series
 
 ## Quick start 2: setup environment using container
 
@@ -95,6 +97,37 @@ for output in outputs:
     generated_text = output.outputs[0].text
     print(f"Prompt: {prompt!r}, Generated text: {generated_text!r}")
 ```
+
+## Quick start 4: serving Kimi K3.1 Pro with the dedicated image
+
+The `0.30.0-torch_npu2.10.0.post7-cann9.2.1-python3.12-kimi-k3.1-pro-a3-openeuler-oe2403sp4` tag is a dedicated image for serving [Kimi K3.1 Pro](https://www.modelscope.cn/models/moonshotai/Kimi-K3.1-Pro), the multimodal Mixture-of-Experts model from Moonshot AI. It is based on vLLM Ascend 0.30.0, which introduces experimental support for Kimi K3.1 Pro, and ships the full stack required by the official deployment guide:
+
+- vLLM and vLLM Ascend pinned to the revisions compatible with vLLM Ascend 0.30.0
+- CANN 9.2.1 for Atlas A3 (`ascend910_9391`) with custom kernels compiled
+- `flash-linear-attention-npu-a3`, Mooncake transfer engine, and memfabric/memcache hybrid packages for PD disaggregation and pooled KV cache
+- ModelScope and Ray preinstalled for weight download and multi-node scheduling
+
+Supported hardware and weights:
+
+- Validated on Atlas 800I A3 (64 GB x 16 devices per node). The A2 series and 950PR are not supported for Kimi K3.1 Pro.
+- Use the W4A8 quantized checkpoint [Kimi-K3.1-Pro-w4a8](https://www.modelscope.cn/models/Eco-Tech/Kimi-K3.1-Pro-w4a8) with `--quantization ascend`.
+
+Start a container on every node (requires [Ascend Docker Runtime](https://docs.vllm.ai/projects/ascend/en/latest/getting_started/installation.html#installation-ascend-docker-runtime) on the host):
+
+```bash
+export IMAGE=openeuler/vllm-ascend:0.30.0-torch_npu2.10.0.post7-cann9.2.1-python3.12-kimi-k3.1-pro-a3-openeuler-oe2403sp4
+# equivalent upstream image: quay.io/ascend/vllm-ascend:kimi-k3.1-pro-a3-openeuler
+docker run --rm \
+    -e ASCEND_VISIBLE_DEVICES=0-15 \
+    --name kimi-k31 \
+    --shm-size=1g \
+    --net=host \
+    -v /usr/local/Ascend/driver/tools/hccn_tool:/usr/local/Ascend/driver/tools/hccn_tool \
+    -v /root/.cache:/root/.cache \
+    -it $IMAGE bash
+```
+
+Kimi K3.1 Pro is deployed with multi-node Prefill/Decode (PD) separation using MooncakeConnectorV2 (for example, 8 Atlas 800I A3 nodes in a 4P4D topology), with key options such as `--quantization ascend`, `--tokenizer-mode kimi_k3`, `--reasoning-parser kimi_k3`, `--tool-call-parser kimi_k3`, and `--served-model-name kimi-k3.1-pro`. Download the complete topology templates and follow the step-by-step instructions in the official [Kimi K3.1 Pro deployment guide](https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/Kimi-K3.1-Pro.html).
 
 
 # Question and answering
