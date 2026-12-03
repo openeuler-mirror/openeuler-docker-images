@@ -51,8 +51,8 @@ RUN export PIP_EXTRA_INDEX_URL="${ASCEND_INDEX_URL}" \
     python3 -m pip cache purge
 
 ENV PATH="/root/.cargo/bin:$PATH" \
-    RUSTUP_DIST_SERVER="https://rsproxy.cn" \
-    RUSTUP_UPDATE_ROOT="https://rsproxy.cn/rustup"
+    RUSTUP_DIST_SERVER="https://mirrors.ustc.edu.cn/rust-static" \
+    RUSTUP_UPDATE_ROOT="https://mirrors.ustc.edu.cn/rust-static/rustup"
 RUN mkdir -p /root/.cargo && \
     printf '%s\n' \
       '[source.crates-io]' \
