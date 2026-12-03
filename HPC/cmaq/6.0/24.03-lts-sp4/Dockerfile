@@ -1,5 +1,11 @@
 ARG BASE=openeuler/openeuler:24.03-lts-sp4
 FROM ${BASE} AS builder
+# autopilot: refresh dnf metadata
+RUN rm -rf /var/cache/dnf /var/cache/yum \
+    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
+    && mkdir -p /etc/dnf \
+    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
+        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 
 ARG VERSION=6.0
 ARG NETCDF_FORTRAN_VERSION=4.5.3
@@ -24,7 +30,8 @@ RUN curl -fSL -o netcdf-fortran.tar.gz \
     export CPPFLAGS="-I/usr/include -I/usr/lib64/openmpi/include" && \
     export LDFLAGS="-L/usr/lib64 -L/usr/lib64/openmpi/lib" && \
     export LIBS="-lnetcdf -lhdf5 -lz -lcurl" && \
-    ./configure --prefix=/usr/local/netcdf-fortran && \
+    ./configure --prefix=/usr/local/netcdf-fortran \
+      --enable-static --enable-shared && \
     make -j$(nproc) && \
     make install && \
     rm -rf /tmp/netcdf-fortran
@@ -57,13 +64,32 @@ RUN curl -fSL -o ioapi.tar.gz \
     cp ioapi/*.EXT /usr/local/ioapi/include/ && \
     rm -rf /tmp/ioapi
 
-RUN git clone -b CMAQv6.0_9Oct2026 --depth 1 https://github.com/USEPA/CMAQ.git /opt/cmaq
+RUN git clone -b CMAQv${VERSION}_9Oct2026 --depth 1 https://github.com/USEPA/CMAQ.git /opt/cmaq
+
+RUN sed -i \
+      -e 's#ioapi_inc_gcc#/usr/local/ioapi/include#' \
+      -e 's#ioapi_lib_gcc#/usr/local/ioapi/lib#' \
+      -e 's#netcdf_lib_gcc#/usr/lib64#' \
+      -e 's#netcdf_inc_gcc#/usr/include#' \
+      -e 's#netcdff_lib_gcc#/usr/local/netcdf-fortran/lib#' \
+      -e 's#netcdff_inc_gcc#/usr/local/netcdf-fortran/include#' \
+      -e 's#mpi_incl_gcc#/usr/lib64/openmpi/include#' \
+      -e 's#mpi_lib_gcc#/usr/lib64/openmpi/lib#' \
+      /opt/cmaq/config_cmaq.csh
 
 FROM ${BASE}
+# autopilot: refresh dnf metadata
+RUN rm -rf /var/cache/dnf /var/cache/yum \
+    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
+    && mkdir -p /etc/dnf \
+    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
+        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 
 RUN dnf install -y \
-      gcc-gfortran openmpi netcdf hdf5 \
-      libcurl tcsh && \
+      gcc gcc-gfortran make \
+      openmpi openmpi-devel \
+      netcdf netcdf-devel netcdf-static \
+      hdf5 hdf5-devel libcurl tcsh && \
     dnf clean all
 
 COPY --from=builder /usr/local/netcdf-fortran /usr/local/netcdf-fortran
@@ -79,4 +105,3 @@ ENV PATH=/usr/lib64/openmpi/bin:$PATH
 
 WORKDIR /opt/cmaq
 CMD ["bash"]
-
