@@ -35,8 +35,8 @@ usage: |
 
   - 运行测试脚本验证版本与核心向量检索
     ```
-    docker run --rm -v $(pwd)/tests:/tmp/eptest openeuler/lancedb:{Tag} bash /tmp/eptest/test.sh test_version
-    docker run --rm -v $(pwd)/tests:/tmp/eptest openeuler/lancedb:{Tag} bash /tmp/eptest/test.sh test_core_vector_search
+    docker run --rm -e EXPECTED_VERSION=0.42.1 -v $(pwd)/tests:/tmp/eptest openeuler/lancedb:{Tag} bash /tmp/eptest/test.sh test_version
+    docker run --rm -e EXPECTED_VERSION=0.42.1 -v $(pwd)/tests:/tmp/eptest openeuler/lancedb:{Tag} bash /tmp/eptest/test.sh test_core_vector_search
     ```
 
   - 启动参数
