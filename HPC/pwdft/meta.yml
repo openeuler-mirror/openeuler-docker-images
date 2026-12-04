@@ -23,3 +23,5 @@ af51c97-oe2403sp4:
   path: 4d8bf57/24.03-lts-sp4/Dockerfile
 8259536-oe2403sp4:
   path: 8259536/24.03-lts-sp4/Dockerfile
+a51bf4a-oe2403sp4:
+  path: a51bf4a/24.03-lts-sp4/Dockerfile

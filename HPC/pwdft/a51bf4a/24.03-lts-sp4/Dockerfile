@@ -1,0 +1,36 @@
+ARG BASE=openeuler/openeuler:24.03-lts-sp4
+FROM ${BASE}
+# autopilot: refresh dnf metadata
+RUN rm -rf /var/cache/dnf /var/cache/yum \
+    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
+    && mkdir -p /etc/dnf \
+    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
+        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
+
+ARG VERSION=a51bf4a
+
+RUN yum install -y gcc g++ gfortran cmake git openmpi-devel blas-devel lapack-devel && \
+    yum clean all
+
+WORKDIR /opt
+
+COPY aarch64.patch /tmp/aarch64.patch
+
+RUN ARCH=$(uname -m) && \
+    git clone https://github.com/ebylaska/PWDFT.git pwdft && \
+    cd pwdft && \
+    git checkout ${VERSION} && \
+    if [ "$ARCH" = "aarch64" ]; then \
+        git apply /tmp/aarch64.patch; \
+    fi && \
+    mkdir build && cd build && \
+    cmake -DNWPW_OPENMP=ON ../Nwpw && \
+    make -j$(nproc) && \
+    make install
+
+ENV PATH="/usr/local/bin:${PATH}"
+
+WORKDIR /opt/pwdft
+
+LABEL org.opencontainers.image.title="pwdft" \
+    org.opencontainers.image.version="${VERSION}"
