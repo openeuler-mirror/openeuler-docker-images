@@ -31,6 +31,10 @@ usage: |
     ```
     vina --version
     ```
+  - 运行镜像自带的测试脚本（test_version 校验版本，test_docking 校验基础对接流程）
+    ```
+    EXPECTED_VERSION=1.2.7 bash tests/test.sh
+    ```
 license: Apache-2.0 license
 similar_packages:
   - AutoDock-GPU: AutoDock的GPU加速版本,利用GPU进行大规模虚拟筛选

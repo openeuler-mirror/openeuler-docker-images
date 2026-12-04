@@ -40,17 +40,33 @@ app_version_output() {
     b="$(find_bin "plink")" && "$b" --version 2>&1 || true
 }
 
+# openEuler publishes this upstream 2.0.0 pre-release series under the
+# normalized package version 2.2.0 (see Others/plink/meta.yml), while the
+# binary self-reports the upstream tag version. Apply the same normalization
+# before comparing.
+oe_version_equiv() {
+    local v="$1"
+    case "${v}" in
+        2.0.0*) printf '2.2.0%s\n' "${v#2.0.0}" ;;
+        *) printf '%s\n' "${v}" ;;
+    esac
+}
+
 version_matches() {
-    local token="$1" part
+    local token="$1" part base
     token="${token#v}"; token="${token#V}"
     [ "${token}" = "${EXPECTED_VERSION}" ] && return 0
+    [ "$(oe_version_equiv "${token}")" = "${EXPECTED_VERSION}" ] && return 0
     while IFS= read -r part; do
         [ -n "${part}" ] || continue
         part="${part#v}"; part="${part#V}"
         [ "${part}" = "${EXPECTED_VERSION}" ] && return 0
+        [ "$(oe_version_equiv "${part}")" = "${EXPECTED_VERSION}" ] && return 0
     done < <(printf '%s\n' "${token}" | tr '/-' '\n')
-    if [[ "${token}" =~ ^([0-9]+(\.[0-9A-Za-z]+)+) ]] && [ "${BASH_REMATCH[1]}" = "${EXPECTED_VERSION}" ]; then
-        return 0
+    if [[ "${token}" =~ ^([0-9]+(\.[0-9A-Za-z]+)+) ]]; then
+        base="${BASH_REMATCH[1]}"
+        [ "${base}" = "${EXPECTED_VERSION}" ] && return 0
+        [ "$(oe_version_equiv "${base}")" = "${EXPECTED_VERSION}" ] && return 0
     fi
     return 1
 }
