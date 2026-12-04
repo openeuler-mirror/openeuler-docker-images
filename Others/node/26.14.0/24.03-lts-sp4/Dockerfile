@@ -22,6 +22,7 @@ WORKDIR /root
 RUN case "${TARGETARCH}" in \
         amd64) NODE_ARCH=x64 ;; \
         arm64) NODE_ARCH=arm64 ;; \
+        *) echo "Unsupported TARGETARCH: ${TARGETARCH}" >&2; exit 1 ;; \
     esac && \
     wget https://nodejs.org/download/release/v$VERSION/node-v$VERSION-linux-$NODE_ARCH.tar.gz && \
     wget https://nodejs.org/download/release/v$VERSION/SHASUMS256.txt && \
