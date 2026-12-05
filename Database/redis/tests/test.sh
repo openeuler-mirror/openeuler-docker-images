@@ -7,6 +7,8 @@ DATA_DIR="/data"
 PIDFILE="/data/redis-test.pid"
 LOG_FILE="/tmp/redis-test.log"
 STARTED_VIA_GOSU=0
+ALREADY_RUNNING=0
+SERVER_PID=""
 : "${EXPECTED_VERSION:?EXPECTED_VERSION is required}"
 
 redis_ping() {
@@ -28,9 +30,31 @@ wait_for_redis() {
     return 1
 }
 
+# An image started with its default entrypoint already runs redis-server (as
+# PID 1, dropped to the redis user via gosu). Wait briefly for that server so
+# we reuse it instead of starting a second one that cannot bind tcp/${PORT}.
+wait_for_existing_server() {
+    local timeout=15
+    local i
+    for ((i = 1; i <= timeout; i++)); do
+        if [ "$(redis_ping)" = "PONG" ]; then
+            return 0
+        fi
+        sleep 1
+    done
+    return 1
+}
+
 # The image's ENTRYPOINT normally drops privileges via gosu; the test runner
-# overrides it with bash, so start the server here and mirror that behaviour.
+# may override it with bash, so start the server here and mirror that behaviour.
 start_server() {
+    if wait_for_existing_server; then
+        ALREADY_RUNNING=1
+        STARTED_VIA_GOSU=1
+        SERVER_PID="$(pgrep -x redis-server 2>/dev/null | head -n1)"
+        echo "INFO: reusing already running redis-server (pid ${SERVER_PID:-unknown})"
+        return 0
+    fi
     echo "INFO: starting redis-server ..."
     local server_args=(
         --port "${PORT}"
@@ -50,6 +74,10 @@ start_server() {
 }
 
 stop_server() {
+    if [ "${ALREADY_RUNNING}" = "1" ]; then
+        echo "INFO: leaving pre-existing redis-server running ..."
+        return 0
+    fi
     echo "INFO: stopping redis-server ..."
     "${CLI}" -h 127.0.0.1 -p "${PORT}" SHUTDOWN NOSAVE >/dev/null 2>&1 || true
     local pid
@@ -116,9 +144,15 @@ test_set_get() {
 
 test_run_identity() {
     local pid uid ok=1 detail=""
-    pid="$(cat "${PIDFILE}" 2>/dev/null || true)"
+    pid="${SERVER_PID}"
     if [ -z "${pid}" ]; then
-        echo "FAIL: pidfile ${PIDFILE} missing or empty"
+        pid="$(cat "${PIDFILE}" 2>/dev/null || true)"
+    fi
+    if [ -z "${pid}" ]; then
+        pid="$(pgrep -x redis-server 2>/dev/null | head -n1)"
+    fi
+    if [ -z "${pid}" ]; then
+        echo "FAIL: cannot determine redis-server pid (pidfile ${PIDFILE} missing or empty)"
         return 1
     fi
     if [ -r "/proc/${pid}/status" ]; then
