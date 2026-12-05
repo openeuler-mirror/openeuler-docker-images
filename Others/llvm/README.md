@@ -20,6 +20,7 @@ The tag of each `llvm` docker image is consist of the version of `llvm` and the 
 |---------------------------------------------------------------------------------------------------------------------------------|----------------------------------------|---------------|
 |[21.1.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/llvm/21.1.5/24.03-lts-sp4/Dockerfile) | llvm 21.1.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[23.1.6-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/llvm/23.1.6/24.03-lts-sp4/Dockerfile) | llvm 23.1.6 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[23.1.7-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/llvm/23.1.7/24.03-lts-sp4/Dockerfile) | llvm 23.1.7 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[21.1.5-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/llvm/21.1.5/24.03-lts-sp2/Dockerfile) | llvm 21.1.5 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
 |[21.1.4-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/llvm/21.1.4/24.03-lts-sp2/Dockerfile) | llvm 21.1.4 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
 |[21.1.2-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/llvm/21.1.2/24.03-lts-sp2/Dockerfile) | llvm 21.1.2 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
