@@ -1,0 +1,109 @@
+name: xlite
+category: ai
+description: xlite 是 GVirt 的轻量化推理运行时，提供 C++ 模型构图与 AscendC/CCE 算子，并通过 xlite_graph_config 与 vLLM-Ascend 集成。本镜像面向 Atlas A2 / Ascend 910B，内置与 GLM-5.3-Flash xlite benchmark 一致的软件栈（vLLM 0.34.0、vLLM-Ascend 0.34.0、xlite 0.2.0rc7、torch_npu 2.10.0.post7、CANN 9.2.1），并默认开启 XLITE_SPARSE_MLA=1。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  xlite镜像的Tag由xlite版本、vLLM-Ascend版本和软件栈版本组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.2.0rc7-gf67cfb9-vllm_ascend0.34.0-torch_npu2.10.0.post7-cann9.2.1-python3.12-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/xlite/0.2.0rc7-gf67cfb9-vllm_ascend0.34.0-torch_npu2.10.0.post7-cann9.2.1-python3.12/24.03-lts-sp4/Dockerfile)| xlite 0.2.0rc7 (GVirt test f67cfb9) + vLLM 0.34.0 + vLLM-Ascend 0.34.0 (torch_npu 2.10.0.post7, CANN 9.2.1) on openEuler 24.03-LTS-SP4 | arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/xlite:{Tag}
+  ```
+
+usage: |
+  - 前置条件
+
+    示例使用Atlas A2 / Ascend 910B设备。运行前确认宿主机已安装Ascend驱动和固件：
+    ```bash
+    npu-smi info
+    ls /dev/davinci* /dev/davinci_manager /dev/devmm_svm /dev/hisi_hdc
+    ```
+    将`${device}`替换为实际NPU设备（例如`/dev/davinci0`），并按文档挂载驱动目录。没有NPU时无法执行推理。
+
+  - 启动容器
+    ```
+    docker run \
+        --name my-xlite \
+        --device ${device} \
+        --device /dev/davinci_manager \
+        --device /dev/devmm_svm \
+        --device /dev/hisi_hdc \
+        -v /usr/local/dcmi:/usr/local/dcmi \
+        -v /usr/local/bin/npu-smi:/usr/local/bin/npu-smi \
+        -v /usr/local/Ascend/driver/lib64/:/usr/local/Ascend/driver/lib64/ \
+        -v /usr/local/Ascend/driver/version.info:/usr/local/Ascend/driver/version.info \
+        -v /etc/ascend_install.info:/etc/ascend_install.info \
+        -p 8000:8000 \
+        -it openeuler/xlite:{Tag} bash
+    ```
+
+  - 容器测试
+
+    进入容器后验证软件栈与默认环境变量：
+    ```bash
+    docker exec -it my-xlite /bin/bash
+    python3 -c "import torch, torch_npu, vllm, vllm_ascend, xlite; print('xlite', xlite.__version__); print('npu available:', torch.npu.is_available())"
+    python3 -c "import os; print('XLITE_SPARSE_MLA =', os.environ.get('XLITE_SPARSE_MLA'))"
+    ```
+    `XLITE_SPARSE_MLA` 应输出 `1`。
+
+  - 使用 xlite 启动 GLM-5.3-Flash 服务
+
+    xlite 通过 vLLM-Ascend 的 `--additional-config` 开启，`full_mode` 同时覆盖 prefill 与 decode：
+    ```bash
+    export MODEL_PATH=/path/to/GLM-5.3-Flash-w8a8
+    export ASCEND_RT_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
+
+    vllm serve "$MODEL_PATH" \
+        --host 0.0.0.0 \
+        --port 8000 \
+        --served-model-name glm \
+        --tensor-parallel-size 8 \
+        --enable-expert-parallel \
+        --quantization ascend \
+        --trust-remote-code \
+        --max-model-len 81920 \
+        --max-num-seqs 64 \
+        --max-num-batched-tokens 8192 \
+        --gpu-memory-utilization 0.92 \
+        --kv-cache-dtype bfloat16 \
+        --block-size 128 \
+        --enable-chunked-prefill \
+        --async-scheduling \
+        --disable-prefix-caching \
+        --additional-config '{"xlite_graph_config":{"enabled":true,"full_mode":true}}'
+    ```
+
+    该 benchmark 配置不使用 MTP，请勿额外添加 `--speculative-config`。
+
+license: MulanPSL-2.0
+similar_packages:
+  - vLLM-Ascend: vLLM 的昇腾NPU硬件插件，提供昇腾后端、算子与模型适配。
+  - MindIE: 昇腾推理引擎，提供面向生产环境的模型服务能力。
+dependency:
+  - python3
+  - torch
+  - torch_npu
+  - vllm
+  - vllm-ascend
+  - xlite
+  - triton-ascend
+  - transformers
+  - ray
+
+homepage: https://atomgit.com/openeuler/GVirt
+upstream:
+  backend: AtomGit
+  version_url: qq_43570675/GVirt
+  version_prefix: v
+  version_filter: alpha;rc;candidate
+  version_scheme: RPM
