@@ -1,5 +1,11 @@
 ARG BASE=openeuler/openeuler:24.03-lts-sp4
 FROM ${BASE}
+# autopilot: refresh dnf metadata
+RUN rm -rf /var/cache/dnf /var/cache/yum \
+    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
+    && mkdir -p /etc/dnf \
+    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
+        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 
 ARG VERSION=4.8.1
 ARG TARGETARCH
@@ -24,7 +30,7 @@ ENV JASPERINC=/usr/local/include
 ENV JASPERLIB=/usr/local/lib64
 ENV LD_LIBRARY_PATH=$NETCDF/lib:$LD_LIBRARY_PATH
 
-RUN wget -O mpich-3.3.2.tar.gz http://www.mpich.org/static/downloads/3.3.2/mpich-3.3.2.tar.gz && \
+RUN wget -O mpich-3.3.2.tar.gz https://www.mpich.org/static/downloads/3.3.2/mpich-3.3.2.tar.gz && \
     tar zxf mpich-3.3.2.tar.gz && \
     cd mpich-3.3.2 && \
     ./configure \
@@ -77,13 +83,13 @@ RUN git clone -b v${VERSION} --recursive https://github.com/wrf-model/WRF.git /W
     if [ "$TARGETARCH" = "amd64" ]; then \
         ./configure <<< $'34\r1\r' ; \
     elif [ "$TARGETARCH" = "arm64" ]; then \
-        ./configure <<< $'4\r1\r'; \
+        ./configure <<< $'3\r1\r'; \
     fi; \
     ./compile -j "$(nproc)" em_real
 
 WORKDIR /WPS
 
-RUN wget -O WPS.tar.gz https://github.com/wrf-model/WPS/archive/refs/tags/v4.6.0.tar.gz && \
+RUN wget -O WPS.tar.gz https://github.com/wrf-model/WPS/archive/refs/tags/v4.7.0.tar.gz && \
     tar -zvxf WPS.tar.gz -C /WPS --strip-components=1 && \
     rm -f WPS.tar.gz
 
