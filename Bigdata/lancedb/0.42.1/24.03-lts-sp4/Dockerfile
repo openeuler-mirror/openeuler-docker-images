@@ -9,8 +9,8 @@ RUN rm -rf /var/cache/dnf /var/cache/yum \
 
 ARG VERSION=0.42.1
 
-RUN yum install -y python3 python3-pip && \
-    yum clean all
+RUN dnf install -y python3 python3-pip && \
+    dnf clean all
 
 RUN pip3 install --no-cache-dir lancedb==${VERSION}
 
