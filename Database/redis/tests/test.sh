@@ -1,5 +1,4 @@
 #!/bin/bash
-set -e; set -o pipefail
 
 BINARY="redis-server"
 CLI="redis-cli"
@@ -161,9 +160,9 @@ main() {
     test_run_identity || failures=$((failures + 1))
     if [ "${failures}" -eq 0 ]; then
         echo "ALL_TESTS_PASSED"
-        exit 0
+        return 0
     fi
     echo "TESTS_FAILED: ${failures} failures"
-    exit 1
+    return 1
 }
 main "$@"
