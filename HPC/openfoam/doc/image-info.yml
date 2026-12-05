@@ -12,6 +12,7 @@ tags: |
   |    Tag   |  Currently  |   Architectures  |
   |----------|-------------|------------------|
   |[20261113-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/openfoam/20261113/24.03-lts-sp4/Dockerfile) | openfoam 20261113 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+  |[20260907-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/openfoam/20260907/24.03-lts-sp4/Dockerfile) | openfoam 20260907 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
   |[2506-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/openfoam/2506/24.03-lts-sp4/Dockerfile) | openfoam 2506 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
   |[2506-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/openfoam/2506/24.03-lts-sp2/Dockerfile) | openfoam 2506 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
   |[2412-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/openfoam/2412/24.03-lts-sp1/Dockerfile)| OpenFOAM 2412 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
@@ -36,24 +37,17 @@ usage: |
 
   - 测试验证
 
-    进入 motorBike 教程目录并执行测试：
+    镜像测试脚本中的 test_version 校验 OpenFOAM 版本，test_cavity_case 在
+    legacy incompressible 的 icoFoam cavity 算例中依次执行 blockMesh 与
+    icoFoam 完成求解：
     ```
-    cd /opt/OpenFOAM-v{VERSION}/tutorials/incompressible/pisoFoam/LES/motorBike/motorBike
-    ./Allrun
+    cd /opt/OpenFOAM-v{VERSION}/tutorials/legacy/incompressible/icoFoam/cavity/cavity
+    blockMesh
+    icoFoam
     ```
-    得到如下类似的结果：
-    ```
-    [root@7ae3c3cbfedf motorBike]# ./Allrun
-    Running blockMesh on /opt/OpenFOAM-v2412/tutorials/incompressible/pisoFoam/LES/motorBike/motorBike
-    Running decomposePar on /opt/OpenFOAM-v2412/tutorials/incompressible/pisoFoam/LES/motorBike/motorBike
-    Running snappyHexMesh (8 processes) on /opt/OpenFOAM-v2412/tutorials/incompressible/pisoFoam/LES/motorBike/motorBike
-    Restore 0/ from 0.orig/  [processor dirs]
-    Running renumberMesh (8 processes) on /opt/OpenFOAM-v2412/tutorials/incompressible/pisoFoam/LES/motorBike/motorBike
-    Running potentialFoam (8 processes) on /opt/OpenFOAM-v2412/tutorials/incompressible/pisoFoam/LES/motorBike/motorBike
-    Running checkMesh (8 processes) on /opt/OpenFOAM-v2412/tutorials/incompressible/pisoFoam/LES/motorBike/motorBike
-    Running simpleFoam (8 processes) on /opt/OpenFOAM-v2412/tutorials/incompressible/pisoFoam/LES/motorBike/motorBike
-    ```
-    计算结束正常退出后，生成计算日志文件，执行vi log.simpleFoam打开log.simpleFoam。需要查看“log.simpleFoam”日志中的“ExecutionTime”数值，单位是“s”，数值越少性能越优。
+    正常结束时 `icoFoam` 日志以 `End` 结尾，即表示求解完成；也可先执行
+    `source /opt/OpenFOAM-v{VERSION}/etc/bashrc`，再检查 `WM_PROJECT_VERSION`
+    是否与目标版本一致。
 
 license: GNU General Public License  
 similar_packages:
