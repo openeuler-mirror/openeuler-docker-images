@@ -45,7 +45,7 @@ usage: |
     curl -u {username}:{password} http://localhost:21000/api/atlas/admin/version
 
     # 返回如下信息则正常
-    {"Description":"Metadata Management and Data Governance Platform over Hadoop","Version":"2.2.0","Name":"apache-atlas"}
+    {"Description":"Metadata Management and Data Governance Platform over Hadoop","Version":"2.5.0","Name":"apache-atlas"}
     ```
     默认登录用户名`{username}:{password}`为：`admin:admin`
 
@@ -54,7 +54,7 @@ usage: |
     浏览器地址栏输入：`http://localhost:21000`来可视化管理Altas, 默认登录用户名/密码：`admin/admin`。
 
   - 停止服务
-    
+
     使用如下命令停止Atlas服务：
     ```
     bin/atlas_stop.py
