@@ -72,6 +72,8 @@ ensure_workdir() {
 # rhmcTest.param keeps rat_file as a relative path, so it is overridden with
 # the absolute path of the file CMake installed into the build tree.  The
 # process is bounded and stopped right after check_rat() reports its result.
+# stdbuf keeps stdout line-buffered so the check_rat() verdict is not lost
+# when the process aborts on a driverless node before the buffer is flushed.
 run_probe() {
     if [ "${PROBE_STATUS}" = "done" ]; then
         return 0
@@ -94,7 +96,11 @@ run_probe() {
     fi
 
     : > "${PROBE_OUT}"
-    ( cd "${WORKDIR}" && exec "${RHMC_BIN}" "${PARAM_FILE}" "rat_file=${RAT_FILE}" ) \
+    local stdbuf_cmd=""
+    if command -v stdbuf >/dev/null 2>&1; then
+        stdbuf_cmd="stdbuf -oL"
+    fi
+    ( cd "${WORKDIR}" && exec ${stdbuf_cmd} "${RHMC_BIN}" "${PARAM_FILE}" "rat_file=${RAT_FILE}" ) \
         >"${PROBE_OUT}" 2>&1 &
     PROBE_PID=$!
 
