@@ -18,6 +18,7 @@ The tag of each `percona` docker image is consist of the version of `percona` an
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[8.4.10-10-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/percona/8.4.10-10/24.03-lts-sp4/Dockerfile) | Percona Server 8.4.10-10 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[26.7.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/percona/26.7.0/24.03-lts-sp4/Dockerfile) | Percona Server 26.7.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` and `container startup options` based on their requirements.
