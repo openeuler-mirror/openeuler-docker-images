@@ -187,6 +187,10 @@ test_etcd_client_roundtrip() {
     value="kunpengtest-curve-value-$$"
     mkdir -p "${WORKDIR}/etcd-data"
 
+    case "$(uname -m)" in
+        aarch64|arm64) export ETCD_UNSUPPORTED_ARCH=arm64 ;;
+    esac
+
     "${WORKDIR}/etcd" --name kt --data-dir "${WORKDIR}/etcd-data" \
         --listen-client-urls http://127.0.0.1:2379 \
         --advertise-client-urls http://127.0.0.1:2379 \
