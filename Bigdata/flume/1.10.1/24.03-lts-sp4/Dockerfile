@@ -16,7 +16,7 @@ ENV JAVA_HOME=/usr/lib/jvm/java-17-openjdk
 
 RUN curl -fSL -o /tmp/apache-flume-${VERSION}-bin.tar.gz https://archive.apache.org/dist/flume/${VERSION}/apache-flume-${VERSION}-bin.tar.gz && \
     curl -fSL -o /tmp/apache-flume-${VERSION}-bin.tar.gz.sha512 https://archive.apache.org/dist/flume/${VERSION}/apache-flume-${VERSION}-bin.tar.gz.sha512 && \
-    cd /tmp && sha512sum -c apache-flume-${VERSION}-bin.tar.gz.sha512 && \
+    cd /tmp && printf '%s  %s\n' "$(cut -d' ' -f1 apache-flume-${VERSION}-bin.tar.gz.sha512)" "apache-flume-${VERSION}-bin.tar.gz" | sha512sum -c - && \
     mkdir -p /usr/local/flume && \
     tar -zxf apache-flume-${VERSION}-bin.tar.gz -C /usr/local/flume --strip-components=1 && \
     rm -rf apache-flume-${VERSION}-bin.tar.gz apache-flume-${VERSION}-bin.tar.gz.sha512
