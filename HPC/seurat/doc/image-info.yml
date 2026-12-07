@@ -23,17 +23,21 @@ download: |
   ```
 usage: |
   - 确保已安装 Docker 环境。
-  - 从 DockerHub 获取 Seurat 镜像:
+  - 从 DockerHub 获取镜像:
     ```
     docker pull openeuler/seurat:{Tag}
     ```
-  - 启动容器进入 Seurat 环境
+  - 启动容器
     ```
     docker run -it openeuler/seurat:{Tag}
     ```
-  - 在容器内验证安装
+  - 在容器内验证实际提供的 pblat 可执行文件，无参数运行会打印 pblat-cluster 用法横幅
     ```
-    R -e "library(Seurat); packageVersion('Seurat')"
+    pblat
+    ```
+  - 运行功能测试，校验二进制存在、usage 输出与真实 PSL 比对
+    ```
+    bash tests/test.sh
     ```
 license: MIT License
 similar_packages:
