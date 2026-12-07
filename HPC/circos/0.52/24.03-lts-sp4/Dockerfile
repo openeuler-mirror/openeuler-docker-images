@@ -18,7 +18,7 @@ RUN dnf install -y \
 RUN curl -fSL -o /usr/local/bin/cpanm https://raw.githubusercontent.com/miyagawa/cpanminus/${CPANM_VERSION}/cpanm && \
     chmod +x /usr/local/bin/cpanm
 
-RUN cpanm --local-lib=/opt/perl5 --mirror https://mirrors.tuna.tsinghua.edu.cn/CPAN/ --notest SVG Math::Bezier Math::Round Math::VecStat Set::IntSpan Text::Format Statistics::Basic Statistics::Descriptive
+RUN cpanm --local-lib=/opt/perl5 --mirror https://www.cpan.org --notest SVG Math::Bezier Math::Round Math::VecStat Set::IntSpan Text::Format Statistics::Basic Statistics::Descriptive
 
 RUN mkdir -p /opt/circos && \
     curl -fSL https://github.com/vigsterkr/circos/archive/refs/tags/${VERSION}.tar.gz | tar xz --strip-components=1 -C /opt/circos && \

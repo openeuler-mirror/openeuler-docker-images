@@ -54,7 +54,10 @@ test_version() {
         return 1
     fi
 
-    out="$(PERL5LIB="${CIRCOS_LIB}" perl -MCircos -e 'print $Circos::VERSION' 2>/dev/null || true)"
+    # Keep the image-provided module path (multi-stage builds install the CPAN
+    # dependencies into /opt/perl5 and expose them via PERL5LIB) while making
+    # sure the Circos module itself is found first.
+    out="$(PERL5LIB="${CIRCOS_LIB}${PERL5LIB:+:${PERL5LIB}}" perl -MCircos -e 'print $Circos::VERSION' 2>/dev/null || true)"
     if [ "${out}" = "${EXPECTED_VERSION}" ]; then
         printf 'PASS: exact Circos module version %s\n' "${out}"
         return 0
