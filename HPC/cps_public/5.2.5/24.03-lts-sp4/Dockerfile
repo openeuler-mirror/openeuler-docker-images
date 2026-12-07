@@ -1,7 +1,14 @@
 ARG BASE=openeuler/openeuler:24.03-lts-sp4
 FROM ${BASE}
+# autopilot: refresh dnf metadata
+RUN rm -rf /var/cache/dnf /var/cache/yum \
+    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
+    && mkdir -p /etc/dnf \
+    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
+        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 
-ARG VERSION=5_2_5
+ARG VERSION=5.2.5
+ARG TAG=5_2_5
 ARG TARGETARCH
 
 RUN dnf install -y \
@@ -10,7 +17,7 @@ RUN dnf install -y \
     dnf clean all
 
 WORKDIR /build
-RUN git clone --depth 1 --branch v${VERSION} https://github.com/RBC-UKQCD/CPS_public.git && \
+RUN git clone --depth 1 --branch v${TAG} https://github.com/RBC-UKQCD/CPS_public.git && \
     mkdir -p cps-build && cd cps-build && \
     case ${TARGETARCH} in \
       amd64) BUILD_TRIPLE=x86_64-pc-linux-gnu ;; \
@@ -21,6 +28,7 @@ RUN git clone --depth 1 --branch v${VERSION} https://github.com/RBC-UKQCD/CPS_pu
     sed -i 's/^recurse: vml/recurse:/' Makefile && \
     make && \
     cp cps.a /usr/local/lib/ && \
-    cp -r ../CPS_public/cps_pp/include /usr/local/include/cps
+    cp -r ../CPS_public/cps_pp/include /usr/local/include/cps && \
+    cp config.h conf.h precision.h /usr/local/include/cps/
 
 WORKDIR /workspace
