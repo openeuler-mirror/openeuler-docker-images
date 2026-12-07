@@ -26,7 +26,7 @@
 
 CURVE_SRC="/opt/curve"
 ETCD_CLIENT_DIR="${CURVE_SRC}/thirdparties/etcdclient"
-PINNED_COMMIT="1a6ad49ba7d11b5b9dcb5c6beb537ca4b9e5044b"
+PINNED_COMMIT="0897e58fcec3c788d52e1f391592a2c9f6bdc8f6"
 
 WORKDIR=""
 ETCD_PID=""

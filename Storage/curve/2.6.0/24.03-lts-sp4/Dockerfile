@@ -60,7 +60,8 @@ RUN cd /opt/curve && \
     sed -i 's#patches = \["//:thirdparties/brpc/brpc.patch"\]#patches = ["//:thirdparties/brpc/brpc.patch", "//:thirdparties/brpc/fix-gcc11.patch", "//:thirdparties/brpc/arm64.patch", "//:thirdparties/brpc/root_BUILD.patch"]#' WORKSPACE && \
     sed -i '/"-DHAVE_SSE42",/d; /"-msse4.2",/d; /^    "-Werror",$/d' copts.bzl && \
     GOARCH="$(uname -m | sed 's/aarch64/arm64/;s/x86_64/amd64/')" && \
-    sed -i "s#linux-amd64#linux-${GOARCH}#g" thirdparties/etcdclient/Makefile
+    sed -i "s#linux-amd64#linux-${GOARCH}#g" thirdparties/etcdclient/Makefile && \
+    sed -i 's|#include <stdint.h>|#include <ctime>\n#include <stdint.h>|' src/common/timeutility.h nebd/src/common/timeutility.h
 
 RUN cd /opt/curve && \
     bash util/build.sh --stor=bs --only='^//(src|tools|nebd/src|nbd/src)(/|:)' --dep=1 --release=1
