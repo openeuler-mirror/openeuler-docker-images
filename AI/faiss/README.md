@@ -15,6 +15,7 @@ The tag of each faiss docker image is consist of the version of faiss and the ve
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[1.16.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/faiss/1.16.0/24.03-lts-sp4/Dockerfile) | faiss 1.16.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.16.1-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/faiss/1.16.1/24.03-lts-sp4/Dockerfile) | faiss 1.16.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.15.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/faiss/1.15.1/24.03-lts-sp4/Dockerfile) | faiss 1.15.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[20180223-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/faiss/20180223/24.03-lts-sp4/Dockerfile) | faiss 20180223 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[20180223-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/faiss/20180223/24.03-lts-sp3/Dockerfile) | faiss 20180223 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
