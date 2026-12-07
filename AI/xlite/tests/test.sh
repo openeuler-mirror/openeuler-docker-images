@@ -6,7 +6,7 @@
 # EXPECTED_VERSION (image version dir name), DOCKER_NAMESPACE, DOCKER_PACKAGE,
 # DOCKER_TAG, DOCKER_IMAGE.
 #
-# Each case prints exactly one PASS/FAIL line.
+# Each case prints exactly one PASS/FAIL/SKIP line.
 
 set -uo pipefail
 
@@ -45,7 +45,18 @@ check_sparse_mla_default() {
 }
 
 check_import() {
-    python3 -c "from xlite._C import Model; import xlite" || return 1
+    # torch 2.10 autoloads registered device backends on `import torch`, which
+    # imports torch_npu and requires the host Ascend driver (libascend_hal.so).
+    # Disabling autoload keeps `import torch` driver-independent.
+    TORCH_DEVICE_BACKEND_AUTOLOAD=0 python3 -c "from xlite._C import Model; import xlite" || return 1
+}
+
+# The host Ascend driver is volume-mounted at runtime, never baked into the
+# image. Without it torch_npu (and therefore a plain `import torch`) cannot be
+# imported, so the import case is skipped on driver-less hosts such as CI.
+have_ascend_driver() {
+    ldconfig -p 2>/dev/null | grep -q 'libascend_hal\.so' && return 0
+    find /usr/local/Ascend/driver -name libascend_hal.so -print -quit 2>/dev/null | grep -q .
 }
 
 run_case() {
@@ -63,9 +74,17 @@ run_case() {
     fi
 }
 
+run_skip() {
+    printf 'SKIP: %s (%s)\n' "$1" "$2"
+}
+
 run_case "xlite shared libraries" check_xlite_libs
 run_case "XLITE_SPARSE_MLA default" check_sparse_mla_default
-run_case "xlite import" check_import
+if have_ascend_driver; then
+    run_case "xlite import" check_import
+else
+    run_skip "xlite import" "no Ascend driver mounted; torch_npu import requires libascend_hal.so"
+fi
 
 if [ "${failures}" -eq 0 ]; then
     printf 'ALL_TESTS_PASSED\n'

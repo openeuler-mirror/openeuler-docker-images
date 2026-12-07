@@ -21,6 +21,8 @@ RUN_ID="${RUN_ID:-run_$(date +%Y%m%d_%H%M%S)}"
 RESULT_DIR="${RESULT_DIR:-/workspace/bench_results/${RUN_ID}}"
 HEALTH_TIMEOUT="${HEALTH_TIMEOUT:-1200}"
 HEALTH_INTERVAL="${HEALTH_INTERVAL:-10}"
+# 时分复用 sleep mode：默认开启（--enable-sleep-mode + VLLM_SERVER_DEV_MODE=1 暴露 /sleep /wake_up 端点），置 0 关闭
+ENABLE_SLEEP_MODE="${ENABLE_SLEEP_MODE:-1}"
 
 start_vllm() {
     mkdir -p "${RESULT_DIR}"
@@ -38,6 +40,13 @@ start_vllm() {
     export PYTHONHASHSEED=0
 
     unset http_proxy https_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY all_proxy || true
+
+    # 时分复用（sleep mode）：休眠时权重卸载到主机内存并释放 NPU 显存，唤醒后继续服务
+    local -a sleep_mode_args=()
+    if [ "${ENABLE_SLEEP_MODE}" = "1" ]; then
+        export VLLM_SERVER_DEV_MODE=1
+        sleep_mode_args+=(--enable-sleep-mode)
+    fi
 
     # enforce-eager 与无投机解码：规避 xlite KDA cache 报错
     # xlite_graph_config.full_mode=true：xlite full 模式
@@ -60,6 +69,7 @@ start_vllm() {
         --block-size 128 \
         --enable-chunked-prefill \
         --async-scheduling \
+        "${sleep_mode_args[@]}" \
         --additional-config '{"xlite_graph_config":{"enabled":true,"full_mode":true}}' \
         --api-server-count 1 \
         > "${RESULT_DIR}/server.log" 2>&1 &
