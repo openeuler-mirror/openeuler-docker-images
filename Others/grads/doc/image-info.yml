@@ -24,7 +24,7 @@ usage: |
   - 启动 GrADS 交互式会话：
   
     ```
-    docker run -it openeuler/grads:{Tag}
+    docker run -it openeuler/grads:{Tag} grads
     ```
   
   - 在批处理模式下运行 GrADS 脚本：
