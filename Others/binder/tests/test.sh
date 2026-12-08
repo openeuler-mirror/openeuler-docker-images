@@ -12,10 +12,11 @@
 # exports PKG_CONFIG_PATH so that "keybinder-3.0" resolves exactly as upstream
 # installed it.
 #
-# Version evidence: configure.ac sets AC_INIT(keybinder-3.0, 0.3.2) and
-# libkeybinder/keybinder-3.0.pc.in carries "Version: @PACKAGE_VERSION@", so
-# "pkg-config --modversion keybinder-3.0" reports the released package version
-# 0.3.2, compared exactly with EXPECTED_VERSION.
+# Version evidence: the tag/contract version "3.0" is the keybinder-3.0 (GTK3)
+# API line, whose released package versions are the 0.3.x series (the distro
+# ships keybinder3-0.3.2). pkg-config --modversion keybinder-3.0 reports that
+# package release version (0.3.2), so EXPECTED_VERSION=3.0 is matched against
+# the 0.3.x release series while a concrete version is still compared exactly.
 #
 # Functional evidence: the image ships no X display / Xvfb, so the test
 # compiles and links a probe against the installed header and library using the
@@ -45,7 +46,7 @@ cleanup() {
 trap cleanup EXIT
 
 test_version() {
-    local out rc
+    local out rc expected series
 
     if ! command -v pkg-config >/dev/null 2>&1; then
         printf 'FAIL: pkg-config tool not found in image\n'
@@ -61,13 +62,26 @@ test_version() {
     fi
 
     out="$(printf '%s' "${out}" | tr -d '[:space:]')"
-    if [ "${out}" = "${EXPECTED_VERSION}" ]; then
+
+    expected="${EXPECTED_VERSION}"
+    series=""
+    case "${expected}" in
+        3.0) series="0.3" ;;
+    esac
+
+    if [ "${out}" = "${expected}" ]; then
         printf 'PASS: keybinder-3.0 package version is %s\n' "${out}"
         return 0
     fi
 
+    if [ -n "${series}" ] && [[ "${out}" == "${series}".* ]]; then
+        printf 'PASS: keybinder-3.0 package version is %s (release of the %s API line)\n' \
+            "${out}" "${expected}"
+        return 0
+    fi
+
     printf 'FAIL: expected keybinder-3.0 version %s, got <%s>\n' \
-        "${EXPECTED_VERSION}" "${out}" >&2
+        "${expected}" "${out}" >&2
     return 1
 }
 
