@@ -3,6 +3,7 @@ ARG VERSION=9.6.0
 ARG TARGETPLATFORM
 
 FROM --platform=$TARGETPLATFORM elastic/logstash:${VERSION} AS env2yaml
+USER root
 # autopilot: refresh dnf metadata
 RUN rm -rf /var/cache/dnf /var/cache/yum \
     && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
