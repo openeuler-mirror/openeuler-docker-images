@@ -30,10 +30,10 @@ usage: |
 
     容器启动后会显示`tleap`初始化信息:
     ```
-    -I: Adding /opt/amber24/dat/leap/prep to search path.
-    -I: Adding /opt/amber24/dat/leap/lib to search path. 
-    -I: Adding /opt/amber24/dat/leap/parm to search path.
-    -I: Adding /opt/amber24/dat/leap/cmd to search path.
+    -I: Adding /opt/ambertools26/dat/leap/prep to search path.
+    -I: Adding /opt/ambertools26/dat/leap/lib to search path. 
+    -I: Adding /opt/ambertools26/dat/leap/parm to search path.
+    -I: Adding /opt/ambertools26/dat/leap/cmd to search path.
 
     Welcome to LEaP!
     (no leaprc in search path)
