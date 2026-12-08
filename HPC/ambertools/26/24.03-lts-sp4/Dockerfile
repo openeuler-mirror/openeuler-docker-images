@@ -27,6 +27,11 @@ RUN curl -fsSL --connect-timeout 30 --retry 3 --retry-delay 5 \
 RUN tar xf ambertools${VERSION}.tar.bz2 \
     && cd ambertools${VERSION}_src \
     && mv -f /opt/UseMiniconda.cmake ./cmake/UseMiniconda.cmake \
+    && printf '%s\n' \
+        'if(NOT APPLE AND CMAKE_SYSTEM_PROCESSOR STREQUAL "aarch64")' \
+        '    target_compile_options(resp PRIVATE -mcmodel=large)' \
+        '    set_target_properties(resp PROPERTIES LINK_FLAGS "-mcmodel=large")' \
+        'endif()' >> AmberTools/src/etc/CMakeLists.txt \
     && cd build \
     && ./run_cmake \
     && make install
