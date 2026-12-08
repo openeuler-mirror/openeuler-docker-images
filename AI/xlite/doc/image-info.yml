@@ -1,0 +1,177 @@
+name: xlite
+category: ai
+description: xlite 是 GVirt 的轻量化推理运行时前端，将模型执行路径移出 Python 并在并行流上运行独立算子，降低 host 侧开销、提升大模型 prefill 与 decode 阶段的利用率；提供 C++ 模型构图与 AscendC/CCE 算子，并通过 xlite_graph_config 与 vLLM-Ascend 集成。本镜像面向 Atlas A2 / Ascend 910B（仅 arm64），基于 openEuler 24.03-LTS-SP4 构建，内置与 GLM-5.3-Flash xlite benchmark 一致的软件栈（xlite 0.2.0rc7、vLLM 0.34.0、vLLM-Ascend 0.34.0、torch 2.10.0、torch_npu 2.10.0.post7、CANN 9.2.1、Python 3.12），并默认开启 XLITE_SPARSE_MLA=1 与 vLLM sleep mode（时分复用）。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  xlite镜像的Tag由xlite版本、vLLM-Ascend版本和软件栈版本组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |`0.2.0rc7-gf67cfb9-vllm_ascend0.34.0-torch_npu2.10.0.post7-cann9.2.1-python3.12-oe2403sp4`| xlite 0.2.0rc7（GVirt test 分支 f67cfb9）+ vLLM 0.34.0 + vLLM-Ascend 0.34.0，torch_npu 2.10.0.post7、CANN 9.2.1，基于 openEuler 24.03-LTS-SP4 构建 | arm64 |
+
+  该标签对应 Dockerfile：`https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/xlite/0.2.0rc7-gf67cfb9-vllm_ascend0.34.0-torch_npu2.10.0.post7-cann9.2.1-python3.12/24.03-lts-sp4/Dockerfile`
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/xlite:{Tag}
+  ```
+
+usage: |
+  - 前置条件
+
+    支持 Atlas A2 训练系列（Atlas 800T A2、Atlas 900 A2 PoD、Atlas 200T A2 Box16、Atlas 300T A2）与 Atlas 800I A2 推理系列。镜像面向 Ascend 910B 编译，不适用于 A3（910C）或 A5；A2 服务器为 aarch64，镜像仅发布 arm64。运行前确认宿主机已安装Ascend驱动和固件：
+    ```bash
+    npu-smi info
+    ls /dev/davinci* /dev/davinci_manager /dev/devmm_svm /dev/hisi_hdc
+    ```
+    将`${device}`替换为实际NPU设备（例如`/dev/davinci0`），并按文档挂载驱动目录。没有NPU时无法执行推理。
+
+  - 启动容器（交互式验证）
+
+    镜像入口为 `/workdir/msboost/start.sh`（默认命令 `up`），交互式进入容器需覆盖 entrypoint：
+    ```
+    docker run \
+        --name my-xlite \
+        --device ${device} \
+        --device /dev/davinci_manager \
+        --device /dev/devmm_svm \
+        --device /dev/hisi_hdc \
+        --shm-size=64g \
+        -v /usr/local/dcmi:/usr/local/dcmi \
+        -v /usr/local/bin/npu-smi:/usr/local/bin/npu-smi \
+        -v /usr/local/Ascend/driver/lib64/:/usr/local/Ascend/driver/lib64/ \
+        -v /usr/local/Ascend/driver/version.info:/usr/local/Ascend/driver/version.info \
+        -v /etc/ascend_install.info:/etc/ascend_install.info \
+        -p 8000:8000 \
+        -it --entrypoint bash openeuler/xlite:{Tag}
+    ```
+
+    `--shm-size=64g`：vLLM 多进程张量并行通过共享内存（`/dev/shm`）传输数据，容器默认共享内存（64M）不足会导致启动失败；也可改用 `--ipc=host`。
+
+  - 容器测试
+
+    进入容器后验证软件栈与默认环境变量：
+    ```bash
+    docker exec -it my-xlite /bin/bash
+    python3 -c "import torch, torch_npu, vllm, vllm_ascend, xlite; print('xlite', xlite.__version__); print('npu available:', torch.npu.is_available())"
+    python3 -c "import os; print('XLITE_SPARSE_MLA =', os.environ.get('XLITE_SPARSE_MLA'))"
+    ```
+    `XLITE_SPARSE_MLA` 应输出 `1`。
+
+  - 一键部署 GLM-5.3-Flash（默认入口，含 msboost 核隔离）
+
+    镜像默认入口为 `/workdir/msboost/start.sh`，默认命令 `up`：后台启动 `vllm serve`（TP8/DP1/EP8，xlite full mode，`--enforce-eager`，默认开启 sleep mode 时分复用，关闭投机解码），轮询 `/health` 直至就绪，再通过 `affinity_sched` 实施 msboost 核隔离并输出最终 CPU 亲和（`--device` 需显式挂载全部 8 张 NPU）：
+    ```bash
+    docker run -d --name xlite \
+        --device /dev/davinci0 \
+        --device /dev/davinci1 \
+        --device /dev/davinci2 \
+        --device /dev/davinci3 \
+        --device /dev/davinci4 \
+        --device /dev/davinci5 \
+        --device /dev/davinci6 \
+        --device /dev/davinci7 \
+        --device /dev/davinci_manager \
+        --device /dev/devmm_svm \
+        --device /dev/hisi_hdc \
+        --shm-size=64g \
+        -v /usr/local/dcmi:/usr/local/dcmi \
+        -v /usr/local/bin/npu-smi:/usr/local/bin/npu-smi \
+        -v /usr/local/Ascend/driver/lib64/:/usr/local/Ascend/driver/lib64/ \
+        -v /usr/local/Ascend/driver/version.info:/usr/local/Ascend/driver/version.info \
+        -v /etc/ascend_install.info:/etc/ascend_install.info \
+        -v /data1/models:/data1/models:ro \
+        -p 8000:8000 \
+        -e MODEL_PATH=/data1/models/GLM-5.3-Flash-w8a8 \
+        openeuler/xlite:{Tag}
+    ```
+
+    子命令（追加在镜像名之后）：
+
+    | 命令 | 动作 |
+    |---|---|
+    | `up`（默认） | 启动 vLLM，等待健康检查通过后实施核隔离 |
+    | `dry-run` | 仅打印亲和调度结果，不应用 |
+    | `status` | 打印匹配进程的当前亲和 |
+    | `verify` | 对所有 `VLLM::` 进程执行 `taskset -pc` |
+    | `restore` | 恢复进程/线程亲和、irqbalance 与 `kernel.numa_balancing` |
+
+    可通过环境变量覆盖：`MODEL_PATH`、`PORT`、`TP_SIZE`、`HEALTH_TIMEOUT`、`RESULT_DIR`、`RUN_ID`、`ASCEND_RT_VISIBLE_DEVICES`、`ENABLE_SLEEP_MODE`。完整的 `vllm serve` 启动参数见镜像内 `/workdir/msboost/start.sh`。
+
+    默认按 8 卡部署：启动脚本导出 `ASCEND_RT_VISIBLE_DEVICES=0,1,2,3,4,5,6,7` 并运行 `--tensor-parallel-size 8`，即假定整机 8 NPU 的 A2 服务器，`docker run` 需挂载全部 8 个 `/dev/davinci*` 设备。卡数不足的节点需同步缩减 `--device` 映射，并覆盖 `ASCEND_RT_VISIBLE_DEVICES` 与 `TP_SIZE`（例如 `2`）；msboost 亲和调度计划仅适配 TP8 进程布局，`TP_SIZE != 8` 时自动跳过。调度完成后 vLLM 内存页迁移至目标 NUMA 节点（`migratepages`）并关闭 `kernel.numa_balancing`，服务日志与进程号存放在 `/workspace/bench_results/<RUN_ID>/`。
+
+    时分复用（sleep mode）默认开启（`ENABLE_SLEEP_MODE=0` 关闭）：`start.sh` 以 `--enable-sleep-mode` 启动并设置 `VLLM_SERVER_DEV_MODE=1` 暴露管理端点，服务运行期间可释放 NPU 显存供其他任务使用、之后再唤醒恢复：
+    ```bash
+    curl -X POST "http://127.0.0.1:8000/sleep?level=1"   # 权重卸载到主机内存，丢弃 KV cache
+    curl -X GET  "http://127.0.0.1:8000/is_sleeping"     # 查询休眠状态
+    curl -X POST "http://127.0.0.1:8000/wake_up"         # 唤醒恢复服务
+    ```
+    level 1 将权重保留在主机内存，唤醒快，适合同一模型反复时分复用（需保证主机内存可容纳权重）；level 2 同时丢弃权重，适合切换/更新模型。管理端点仅限运维使用，请勿将 8000 端口直接暴露公网。
+
+  - 手动启动 vLLM 服务
+
+    `start.sh` 仅提供上文列出的固定参数与环境变量，不支持透传任意 `vllm serve` 参数（如 `--additional-config`、`--speculative-config`）。如需调整启动参数，请在容器内手动执行 `vllm serve`，以下命令与经验证的启动参数一致：
+    ```bash
+    export MODEL_PATH=/data1/models/GLM-5.3-Flash-w8a8
+    export ASCEND_RT_VISIBLE_DEVICES=0,1,2,3,4,5,6,7
+    export VLLM_SERVER_DEV_MODE=1   # 暴露 /sleep /wake_up 管理端点
+
+    vllm serve "$MODEL_PATH" \
+        --host 0.0.0.0 \
+        --port 8000 \
+        --served-model-name glm \
+        --data-parallel-size 1 \
+        --tensor-parallel-size 8 \
+        --enable-expert-parallel \
+        --enforce-eager \
+        --seed 1024 \
+        --quantization ascend \
+        --trust-remote-code \
+        --max-model-len 81920 \
+        --max-num-seqs 64 \
+        --max-num-batched-tokens 8192 \
+        --gpu-memory-utilization 0.92 \
+        --kv-cache-dtype bfloat16 \
+        --block-size 128 \
+        --enable-chunked-prefill \
+        --async-scheduling \
+        --enable-sleep-mode \
+        --api-server-count 1 \
+        --additional-config '{"xlite_graph_config":{"enabled":true,"full_mode":true}}'
+    ```
+
+    `--additional-config` 开启 xlite full 模式，手动启动时必须显式携带，否则 xlite 不会生效。不需要时分复用时，去掉 `--enable-sleep-mode` 与 `VLLM_SERVER_DEV_MODE` 即可。
+
+  - 注意事项
+
+    - `--additional-config '{"xlite_graph_config":{"enabled":true,"full_mode":true}}'` 用于开启 xlite 模型执行。入口脚本 `start.sh` 已默认携带该参数，上文 `up` 流程即运行于 xlite full 模式；但 vLLM 不会隐式启用该配置，手动执行 `vllm serve` 时必须显式添加（见上文手动启动示例）。
+    - 镜像默认设置 `XLITE_SPARSE_MLA=1`，GLM-5 混合 KDA 稀疏 MLA 层在 prefill 与 decode 阶段均使用 xlite 的 `XliteOpSparseMLA` 算子；设为 `0` 时改走 `flash_mla_v2` 路径。
+    - 短上下文或非 GLM-5 模型建议先不启用 `xlite_graph_config`，确认模型原生可运行后再开启 xlite。
+
+license: MulanPSL-2.0
+similar_packages:
+  - vLLM-Ascend: vLLM 的昇腾NPU硬件插件，提供昇腾后端、算子与模型适配。
+  - MindIE: 昇腾推理引擎，提供面向生产环境的模型服务能力。
+dependency:
+  - python3
+  - torch
+  - torch_npu
+  - vllm
+  - vllm-ascend
+  - xlite
+  - triton-ascend
+  - transformers
+  - ray
+
+homepage: https://atomgit.com/openeuler/GVirt
+upstream:
+  backend: AtomGit
+  version_url: qq_43570675/GVirt
+  version_prefix: v
+  version_filter: alpha;rc;candidate
+  version_scheme: RPM

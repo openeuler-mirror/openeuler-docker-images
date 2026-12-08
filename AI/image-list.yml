@@ -135,6 +135,7 @@ images:
   text-generation-inference-cpu: text-generation-inference-cpu
   vllm: vllm
   vllm-ascend: vllm-ascend
+  xlite: xlite
   langchain: langchain
   open-webui: open-webui
   caffe: caffe
