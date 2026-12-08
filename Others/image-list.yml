@@ -139,3 +139,4 @@ images:
   r: r
   shiny: shiny
   zlib: zlib
+  gnuplot: gnuplot
