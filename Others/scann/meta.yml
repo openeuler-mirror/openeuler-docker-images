@@ -29,3 +29,5 @@ cf993d2-oe2403sp4:
   path: 4a7bc8ab0bc770e71a259b7966c500496b99010a/24.03-lts-sp4/Dockerfile
 3f50d68-oe2403sp4:
   path: 3f50d68/24.03-lts-sp4/Dockerfile
+78dddb1-oe2403sp4:
+  path: 78dddb1/24.03-lts-sp4/Dockerfile
