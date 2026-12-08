@@ -1,0 +1,48 @@
+name: openhpc
+category: hpc
+description: OpenHPC是一套面向HPC系统的社区构建模块，提供部署和管理HPC Linux集群所需的大量通用预构建组件，涵盖系统部署工具、资源管理、I/O客户端、运行时、开发工具、容器以及多种科学计算库。OpenHPC通过dnf等标准包管理工具提供预编译二进制包，用户可通过安装ohpc-release软件包启用包含签名密钥与仓库地址的OpenHPC仓库，并结合ohpc-base与Lmod模块环境使用。4.x系列面向EL10与openEuler 24.03。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  OpenHPC镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[4.2.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/openhpc/4.2.1/24.03-lts-sp4/Dockerfile) | OpenHPC 4.2.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/openhpc:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 OpenHPC 镜像:
+    ```
+    docker pull openeuler/openhpc:{Tag}
+    ```
+  - 启动容器进入 OpenHPC 环境
+    ```
+    docker run -it openeuler/openhpc:{Tag}
+    ```
+  - 在容器内查看可用的 OpenHPC 模块
+    ```
+    module avail
+    ```
+license: Apache-2.0
+similar_packages:
+  - Spack: 多平台HPC软件包管理器,支持构建和安装多种版本与配置的软件
+  - EasyBuild: 用于在HPC系统上构建和安装科学软件的框架
+dependency:
+  - OpenHPC 4.x dnf repository
+  - ohpc-base
+  - lmod-ohpc
+  - munge
+homepage: https://openhpc.community/
+upstream:
+  backend: GitHub
+  version_url: openhpc/ohpc
+  version_prefix: v
+  version_filter: 
+  version_scheme: RPM
