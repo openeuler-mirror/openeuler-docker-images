@@ -1,0 +1,78 @@
+name: mindie-motor
+category: ai
+description: MindIE-Motor 是面向昇腾 NPU 的推理服务编排框架，基于 vLLM Ascend 提供 Prefill/Decode（P/D）分离部署、弹性伸缩与 KV Cache 管理，并通过 Kubernetes InferServiceSet 自定义资源进行编排。本镜像包含 MindIE-Motor 3.3.0b1、vLLM Ascend 0.32.0rc1、CANN 9.2.1 与 Python 3.12，基于 openEuler 24.03-LTS-SP4 构建。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  mindie-motor镜像的Tag由MindIE-Motor版本、vLLM Ascend版本、昇腾平台、Python版本和openEuler版本组成，详细内容如下
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[3.3.0b1-vllm_ascend0.32.0rc1-a5-python3.12-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/mindie-motor/3.3.0b1-vllm_ascend0.32.0rc1-a5-python3.12/24.03-lts-sp4/Dockerfile)| MindIE-Motor 3.3.0b1（vLLM Ascend 0.32.0rc1、CANN 9.2.1、Python 3.12）on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/mindie-motor:{Tag}
+  ```
+
+usage: |
+  - 启动容器
+    ```
+    docker run \
+        --name my-mindie-motor \
+        --device ${device} \
+        --device /dev/davinci_manager \
+        --device /dev/devmm_svm \
+        --device /dev/hisi_hdc \
+        -v /usr/local/Ascend/driver/lib64/:/usr/local/Ascend/driver/lib64/ \
+        -v /usr/local/Ascend/driver/version.info:/usr/local/Ascend/driver/version.info \
+        -it openeuler/mindie-motor:{Tag} bash
+    ```
+    用户可根据自身需求选择对应版本的`{Tag}`、对应的NPU设备`{device}`以及容器启动的其他参数配置。
+
+  - 参数说明
+    | 配置项 | 描述 |
+    |--|--|
+    | `--name my-mindie-motor` | 容器名称。|
+    | `--device /dev/davinci1` | NPU设备，X是芯片物理ID号，例如davinci1。|
+    | `--device /dev/davinci_manager` | davinci相关的管理设备。|
+    | `--device /dev/devmm_svm` | 内存管理相关设备。|
+    | `--device /dev/hisi_hdc` | hdc相关管理设备。|
+    | `-v /usr/local/Ascend/driver/lib64/:/usr/local/Ascend/driver/lib64/` | 将宿主机驱动目录挂载到容器中，请根据实际情况修改。|
+    | `-v /usr/local/Ascend/driver/version.info:/usr/local/Ascend/driver/version.info` | 将宿主机版本信息文件挂载到容器中，请根据实际情况修改。|
+    | `-it` | 以交互模式启动容器。|
+    | `openeuler/mindie-motor:{Tag}` | 指定要运行的镜像，其中`{Tag}`是需要替换的镜像标签。|
+
+  - 容器测试
+
+    查看运行日志
+    ```
+    docker logs -f my-mindie-motor
+    ```
+
+    使用shell交互
+    ```
+    docker exec -it my-mindie-motor /bin/bash
+    ```
+
+license: Mulan PSL v2
+similar_packages:
+  - vLLM: vLLM 是高性能的大语言模型推理引擎，MindIE-Motor 通过 vLLM Ascend 复用其推理能力，但本镜像提供的是 P/D 分离与 KV Cache 编排，而非推理内核本身。
+  - Ray Serve: Ray Serve 是通用分布式模型服务框架，支持多副本路由，但不提供昇腾 NPU 的 P/D 分离部署与 KV Cache 池化管理。
+dependency:
+  - fastapi
+  - uvicorn
+  - grpcio
+  - protobuf
+  - pydantic
+  - msgspec
+  - httpx
+  - kubernetes
+  - pyzmq
+  - uvloop
+  - anyio
+  - transformers
