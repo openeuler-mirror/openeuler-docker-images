@@ -29,9 +29,9 @@ usage: |
     ```
     docker run -it openeuler/fds:{Tag}
     ```
-  - 在容器内验证安装
+  - 在容器内验证安装与版本
     ```
-    which fds
+    fds -v
     ```
 license: NIST Public Domain
 similar_packages:
