@@ -14,6 +14,7 @@ The tag of each fbthrift docker image is consist of the version of fbthrift and 
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[2026.11.30.00-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/fbthrift/2026.11.30.00/24.03-lts-sp4/Dockerfile) | fbthrift 2026.11.30.00 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2026.12.07.00-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/fbthrift/2026.12.07.00/24.03-lts-sp4/Dockerfile) | fbthrift 2026.12.07.00 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2026.11.23.00-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/fbthrift/2026.11.23.00/24.03-lts-sp4/Dockerfile) | fbthrift 2026.11.23.00 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2026.11.16.00-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/fbthrift/2026.11.16.00/24.03-lts-sp4/Dockerfile) | fbthrift 2026.11.16.00 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2026.10.26.00-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/fbthrift/2026.10.26.00/24.03-lts-sp4/Dockerfile) | fbthrift 2026.10.26.00 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
