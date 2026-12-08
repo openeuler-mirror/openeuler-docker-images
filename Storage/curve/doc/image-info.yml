@@ -23,13 +23,13 @@ download: |
   ```
 
 usage: |
-  - 启动curve实例
+  - 启动curve实例并查看版本
 
     ```
-    docker run -it --name curve openeuler/curve:{Tag}
+    docker run --rm openeuler/curve:{Tag} curve --version
     ```
     `openeuler/curve`镜像用于验证上游curve版本和openEuler的集成。
-  
+
 license: Apache-2.0 license
 similar_packages:
   - GlusterFS：易于部署的分布式文件系统，适合海量小文件。

@@ -139,3 +139,7 @@ images:
   r: r
   shiny: shiny
   zlib: zlib
+  kebabs: kebabs
+  biovizbase: biovizbase
+  batchelor: batchelor
+  gnuplot: gnuplot

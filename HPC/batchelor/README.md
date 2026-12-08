@@ -17,6 +17,7 @@ The tag of each batchelor docker image is consist of the version of batchelor an
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[1.28.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/batchelor/1.28.0/24.03-lts-sp4/Dockerfile) | batchelor 1.28.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.30.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/batchelor/1.30.0/24.03-lts-sp4/Dockerfile) | batchelor 1.30.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 - Ensure that you have Docker installed, or are using Docker for Linux containers if on Windows.

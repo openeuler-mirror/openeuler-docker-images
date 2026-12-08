@@ -20,6 +20,7 @@ The tag of each `filebeat` docker image is consist of the version of `filebeat` 
 |----------|-------------------------------------------|------------------|
 |[9.5.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/filebeat/9.5.5/24.03-lts-sp4/Dockerfile)| Filebeat 9.5.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[9.5.7-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/filebeat/9.5.7/24.03-lts-sp4/Dockerfile)| Filebeat 9.5.7 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[9.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/filebeat/9.6.0/24.03-lts-sp4/Dockerfile)| Filebeat 9.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[9.0.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/filebeat/9.0.1/24.03-lts-sp4/Dockerfile)| Filebeat 9.0.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[9.0.1-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/filebeat/9.0.1/24.03-lts-sp1/Dockerfile)| Filebeat 9.0.1 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 

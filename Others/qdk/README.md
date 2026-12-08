@@ -14,6 +14,7 @@ The tag of each QDK docker image is consist of the version of QDK and the versio
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[2.5.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/qdk/2.5.3/24.03-lts-sp4/Dockerfile) | qdk 2.5.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2.5.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/qdk/2.5.4/24.03-lts-sp4/Dockerfile) | qdk 2.5.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.5.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/qdk/2.5.0/24.03-lts-sp4/Dockerfile) | QDK 2.5.0 on openEuler 24.03-lts-sp4 | amd64, arm64 |
 |[2.5.0-oe2403sp3](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/qdk/2.5.0/24.03-lts-sp3/Dockerfile) | QDK 2.5.0 on openEuler 24.03-lts-sp3 | amd64, arm64 |
 
