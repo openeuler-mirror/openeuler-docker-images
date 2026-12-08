@@ -1,0 +1,59 @@
+name: kokkos
+category: hpc
+description: Kokkos Core 以 C++ 实现了一套编程模型，用于编写面向主流 HPC 平台的性能可移植应用。为此，它同时提供了并行执行与数据管理的抽象。Kokkos 面向具有 N 级内存层次和多种执行资源的复杂节点体系结构，目前可使用 CUDA、HIP、SYCL、HPX、OpenMP 和 C++ 线程作为后端编程模型，另有若干后端正在开发中。Kokkos Core 是 Kokkos C++ 性能可移植编程生态的一部分。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  kokkos镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[5.3.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/kokkos/5.3.1/24.03-lts-sp4/Dockerfile)| Kokkos 5.3.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/kokkos:{Tag}
+  ```
+
+usage: |
+  - 启动一个交互式容器
+    ```
+    docker run -it --name my-kokkos openeuler/kokkos:{Tag}
+    ```
+  - 基于已安装的Kokkos编译程序
+
+    Kokkos已安装在`/usr/local`目录下。项目可通过`find_package(Kokkos REQUIRED)`定位它，并使用CMake构建：
+    ```
+    cmake -S . -B build -DCMAKE_PREFIX_PATH=/usr/local
+    cmake --build build -j"$(nproc)"
+    ./build/hello_world
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-kokkos
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it my-kokkos bash
+    ```
+
+license: Apache-2.0 WITH LLVM-exception
+similar_packages:
+  - OpenMP: 共享内存并行编程模型
+  - HPX: 面向分布式与大规模并行的C++运行时系统
+dependency:
+  - gcc-c++
+  - cmake
+  - make
+  - libgomp
+homepage: https://kokkos.org
+upstream:
+  backend: GitHub
+  version_url: kokkos/kokkos
+  version_prefix: 
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: semantic
