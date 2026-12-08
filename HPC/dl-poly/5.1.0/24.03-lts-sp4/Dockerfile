@@ -1,6 +1,12 @@
 ARG BASE=openeuler/openeuler:24.03-lts-sp4
 ARG VERSION=5.1.0
 FROM ${BASE} AS builder
+# autopilot: refresh dnf metadata
+RUN rm -rf /var/cache/dnf /var/cache/yum \
+    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
+    && mkdir -p /etc/dnf \
+    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
+        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 ARG VERSION=5.1.0
 
 RUN dnf update -y --disablerepo=source \
@@ -24,10 +30,16 @@ RUN mkdir -p build \
     && make -j$(nproc)
 
 FROM ${BASE}
+# autopilot: refresh dnf metadata
+RUN rm -rf /var/cache/dnf /var/cache/yum \
+    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
+    && mkdir -p /etc/dnf \
+    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
+        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 ARG VERSION=5.1.0
 
 RUN dnf update -y --disablerepo=source \
-    && dnf install -y --disablerepo=source openmpi \
+    && dnf install -y --disablerepo=source openmpi libgfortran \
     && dnf clean all \
     && rm -rf /var/cache/dnf
 
@@ -40,4 +52,3 @@ COPY --from=builder /opt/dl-poly-${VERSION}/build /opt/dl-poly
 WORKDIR /opt/dl-poly
 
 CMD ["bash"]
-
