@@ -19,6 +19,7 @@ The tag of each `lustre` docker image is consist of the version of `lustre` and 
 | Tag                                                                                                                                  | Currently                                 | Architectures |
 |--------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------|---------------|
 |[2.17.62-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/lustre/2.17.62/24.03-lts-sp4/Dockerfile) | lustre 2.17.62 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2.17.63-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/lustre/2.17.63/24.03-lts-sp4/Dockerfile) | lustre 2.17.63 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.17.58-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/lustre/2.17.58/24.03-lts-sp4/Dockerfile) | lustre 2.17.58 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.17.51-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/lustre/2.17.51/24.03-lts-sp4/Dockerfile) | lustre 2.17.51 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.17.51-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/lustre/2.17.51/24.03-lts-sp3/Dockerfile) | lustre 2.17.51 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
