@@ -1,0 +1,22 @@
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -1,5 +1,5 @@
+-MACHTYPE=x86_64
++MACHTYPE=aarch64
+ 
+ CC=mpicc
+ CFLAGS=-O -Wall
+ HG_INC=-I./inc -I./htslib
+diff --git a/lib/htmshell.c b/lib/htmshell.c
+--- a/lib/htmshell.c
++++ b/lib/htmshell.c
+@@ -711,7 +711,7 @@
+ puts("Status: 400\r");
+ puts("Content-Type: text/plain; charset=UTF-8\r");
+ puts("\r");
+-if (format != NULL && args != NULL)
++if (format != NULL)
+     {
+     vfprintf(stdout, format, args);
+     fprintf(stdout, "\n");
