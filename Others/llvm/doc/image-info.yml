@@ -55,6 +55,13 @@ usage: |
     /usr/local/llvm/bin/clang -c /tmp/hello.c -o /tmp/hello.o
     ```
     选项 `-c` 表示 `clang` 编译后停止，生成目标文件。
+
+  - 运行版本测试（test_version）:
+
+    镜像自带的测试入口为 `test_version`，用于校验 `clang --version` 输出的版本与镜像标签一致：
+    ```
+    bash tests/test.sh test_version
+    ```
  
 
 license: Apache-2.0 License
