@@ -20,6 +20,7 @@ The tag of each `rsyslog` docker image is consist of the version of `rsyslog` an
 |----------|-------------|------------------|
 |[8.2610.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/rsyslog/8.2610.0/24.03-lts-sp4/Dockerfile) | rsyslog 8.2610.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[8.2612.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/rsyslog/8.2612.0/24.03-lts-sp4/Dockerfile) | rsyslog 8.2612.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[8.2612.1-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/rsyslog/8.2612.1/24.03-lts-sp4/Dockerfile) | rsyslog 8.2612.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[8.2608.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/rsyslog/8.2608.0/24.03-lts-sp4/Dockerfile) | rsyslog 8.2608.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[8.2604.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/rsyslog/8.2604.0/24.03-lts-sp4/Dockerfile) | rsyslog 8.2604.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[8.2604.0-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/rsyslog/8.2604.0/24.03-lts-sp3/Dockerfile) | rsyslog 8.2604.0 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
