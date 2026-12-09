@@ -19,3 +19,4 @@ images:
   kvrocks: kvrocks
   percona: percona
   rocksdb: rocksdb
+  mongodb: mongodb
