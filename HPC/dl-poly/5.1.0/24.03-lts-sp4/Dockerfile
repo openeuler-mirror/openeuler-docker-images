@@ -8,9 +8,9 @@ RUN rm -rf /var/cache/dnf /var/cache/yum \
     && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
         || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 ARG VERSION=5.1.0
+ARG DLPOLY_SHA256=6a916dfb854a859b1efa415d2f216a723748fdf0c5af4ecb0c14121fbd34cb16
 
-RUN dnf update -y --disablerepo=source \
-    && dnf install -y --disablerepo=source gcc-gfortran cmake make wget openmpi-devel \
+RUN dnf install -y --disablerepo=source gcc-gfortran cmake make wget openmpi-devel \
     && dnf clean all \
     && rm -rf /var/cache/dnf
 
@@ -19,6 +19,7 @@ ENV PATH="/usr/lib64/openmpi/bin:${PATH}"
 WORKDIR /opt
 
 RUN wget https://github.com/ccp5UK/dl-poly/archive/refs/tags/${VERSION}.tar.gz \
+    && echo "${DLPOLY_SHA256}  ${VERSION}.tar.gz" | sha256sum -c - \
     && tar -xzf ${VERSION}.tar.gz \
     && rm -f ${VERSION}.tar.gz
 
@@ -38,8 +39,7 @@ RUN rm -rf /var/cache/dnf /var/cache/yum \
         || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 ARG VERSION=5.1.0
 
-RUN dnf update -y --disablerepo=source \
-    && dnf install -y --disablerepo=source openmpi libgfortran \
+RUN dnf install -y --disablerepo=source openmpi libgfortran \
     && dnf clean all \
     && rm -rf /var/cache/dnf
 
