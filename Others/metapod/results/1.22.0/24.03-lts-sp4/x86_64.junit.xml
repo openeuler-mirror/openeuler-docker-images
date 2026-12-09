@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="metapod-x86_64" tests="1" failures="0" errors="0" time="282.058"><testcase classname="native-image-validation" name="build-runtime-tests" time="282.058" /></testsuite>
