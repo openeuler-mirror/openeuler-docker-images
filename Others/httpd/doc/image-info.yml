@@ -56,6 +56,11 @@ usage: |
     docker exec -it my-httpd /bin/bash
     ```
 
+    版本测试（对应 tests/test.sh 的 test_version）
+    ```
+    bash tests/test.sh test_version
+    ```
+
 license: Apache-2.0 license
 similar_packages:
   - Nginx: Nginx 是一个高性能的、轻量级的 Web 服务器和反向代理服务器。它以其出色的性能和可扩展性而闻名，并且在处理高并发请求时表现出色。
