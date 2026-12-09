@@ -149,3 +149,4 @@ images:
   monocle: monocle
   star: star
   fastseg: fastseg
+  dnacopy: dnacopy
