@@ -22,6 +22,7 @@ The tag of each `spring-cloud-gateway` docker image consists of the version of S
 
 | Tag | Currently | Architectures |
 |-----|-----------|---------------|
+|[5.1.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/spring-cloud-gateway/5.1.0/24.03-lts-sp4/Dockerfile) | Spring Cloud Gateway 5.1.0 (train 2026.0.0) on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[5.0.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/spring-cloud-gateway/5.0.4/24.03-lts-sp4/Dockerfile) | Spring Cloud Gateway 5.0.4 (train 2025.1.4) on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
