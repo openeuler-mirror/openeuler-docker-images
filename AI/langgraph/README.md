@@ -15,6 +15,7 @@ The tag of each langgraph docker image is consist of the version of langgraph an
 |--|--|--|
 |[1.2.24-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/langgraph/1.2.24/24.03-lts-sp4/Dockerfile) | langgraph 1.2.24 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.2.25-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/langgraph/1.2.25/24.03-lts-sp4/Dockerfile) | langgraph 1.2.25 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.3.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/langgraph/1.3.0/24.03-lts-sp4/Dockerfile) | langgraph 1.3.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.2.22-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/langgraph/1.2.22/24.03-lts-sp4/Dockerfile) | langgraph 1.2.22 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.2.21-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/langgraph/1.2.21/24.03-lts-sp4/Dockerfile) | langgraph 1.2.21 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.2.20-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/langgraph/1.2.20/24.03-lts-sp4/Dockerfile) | langgraph 1.2.20 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
