@@ -15,15 +15,123 @@ DATA_DIR="/data/db"
 # serverSelectionTimeoutMS bounds client-side connection waits so the test
 # never blocks indefinitely on an unresponsive server.
 MONGO_URI="mongodb://${HOST}:${PORT}/?serverSelectionTimeoutMS=15000"
+# Short timeout used by the readiness probe so polling stays fast.
+PROBE_URI="mongodb://${HOST}:${PORT}/?serverSelectionTimeoutMS=1000&connectTimeoutMS=1000"
 
 WORK_DIR=""
+MONGO_PID=""
+MONGO_LOG=""
+STARTED_SERVER=0
 
 cleanup() {
     if [ -n "${WORK_DIR}" ] && [ -d "${WORK_DIR}" ]; then
         rm -rf "${WORK_DIR}"
     fi
 }
-trap cleanup EXIT
+
+stop_server() {
+    # Only tear down a mongod that this script started; a server launched by
+    # the image ENTRYPOINT must be left untouched.
+    if [ "${STARTED_SERVER}" != "1" ]; then
+        return 0
+    fi
+    if [ -n "${MONGO_PID}" ] && kill -0 "${MONGO_PID}" 2>/dev/null; then
+        kill -TERM "${MONGO_PID}" 2>/dev/null || true
+        local i
+        for ((i = 1; i <= 30; i++)); do
+            kill -0 "${MONGO_PID}" 2>/dev/null || break
+            sleep 1
+        done
+        kill -KILL "${MONGO_PID}" 2>/dev/null || true
+    fi
+    if [ -n "${MONGO_PID}" ]; then
+        wait "${MONGO_PID}" 2>/dev/null || true
+    fi
+    if [ -n "${MONGO_LOG}" ]; then
+        rm -f "${MONGO_LOG}" 2>/dev/null || true
+    fi
+    return 0
+}
+
+trap 'stop_server; cleanup' EXIT
+
+find_mongod_pid() {
+    local d
+    for d in /proc/[0-9]*; do
+        if [ -r "${d}/comm" ] && [ "$(cat "${d}/comm" 2>/dev/null)" = "${BINARY}" ]; then
+            printf '%s' "${d##*/}"
+            return 0
+        fi
+    done
+    return 1
+}
+
+port_open() {
+    (exec 3<>"/dev/tcp/${HOST}/${PORT}") 2>/dev/null
+}
+
+server_ready() {
+    local out
+    out="$("${CLIENT}" --quiet "${PROBE_URI}" --eval 'db.adminCommand({ping:1}).ok' 2>/dev/null)" || return 1
+    [ "${out}" = "1" ]
+}
+
+wait_for_server() {
+    local timeout="$1" i
+
+    for ((i = 1; i <= timeout; i++)); do
+        if port_open && server_ready; then
+            printf 'PASS: mongod is accepting connections on %s:%s\n' "${HOST}" "${PORT}"
+            return 0
+        fi
+        if [ "${STARTED_SERVER}" = "1" ] && [ -n "${MONGO_PID}" ] \
+            && ! kill -0 "${MONGO_PID}" 2>/dev/null; then
+            printf 'FAIL: mongod exited before accepting connections\n' >&2
+            if [ -n "${MONGO_LOG}" ] && [ -s "${MONGO_LOG}" ]; then
+                printf 'mongod log:\n' >&2
+                cat "${MONGO_LOG}" >&2
+            fi
+            return 1
+        fi
+        sleep 1
+    done
+
+    printf 'FAIL: mongod did not accept connections on %s:%s within %ss\n' \
+        "${HOST}" "${PORT}" "${timeout}" >&2
+    if [ -n "${MONGO_LOG}" ] && [ -s "${MONGO_LOG}" ]; then
+        printf 'mongod log:\n' >&2
+        cat "${MONGO_LOG}" >&2
+    fi
+    return 1
+}
+
+start_server() {
+    # The image's ENTRYPOINT already runs "mongod --bind_ip_all", but the test
+    # runner may override it with bash to execute this script, so start the
+    # daemon here when it is not running and reuse it otherwise.
+    if server_ready; then
+        printf 'INFO: reusing already running mongod\n'
+        return 0
+    fi
+
+    local existing
+    if existing="$(find_mongod_pid)"; then
+        printf 'INFO: detected starting mongod (pid %s), waiting for it\n' "${existing}"
+        wait_for_server 60
+        return
+    fi
+
+    MONGO_LOG="$(mktemp "/tmp/mongod-selftest.XXXXXX.log" 2>/dev/null)" \
+        || MONGO_LOG="/tmp/mongod-selftest.$$.log"
+    printf 'INFO: starting mongod on %s:%s with dbpath %s\n' \
+        "${HOST}" "${PORT}" "${DATA_DIR}"
+    "${BINARY}" --dbpath "${DATA_DIR}" --bind_ip "${HOST}" --port "${PORT}" \
+        >"${MONGO_LOG}" 2>&1 &
+    MONGO_PID=$!
+    STARTED_SERVER=1
+
+    wait_for_server 60
+}
 
 test_binaries() {
     if ! command -v "${BINARY}" >/dev/null 2>&1; then
@@ -66,12 +174,10 @@ test_version() {
 }
 
 setup_workdir() {
-    if ! mkdir -p "${DATA_DIR}/.oe-mongodb-selftest.$$" 2>/dev/null; then
-        printf 'FAIL: cannot create a working directory under %s\n' "${DATA_DIR}" >&2
+    if ! WORK_DIR="$(mktemp -d "/tmp/mongodb-selftest.XXXXXX" 2>/dev/null)"; then
+        printf 'FAIL: cannot create a temporary working directory\n' >&2
         return 1
     fi
-    WORK_DIR="${DATA_DIR}/.oe-mongodb-selftest.$$"
-    printf 'PASS: data directory %s is writable\n' "${DATA_DIR}"
 }
 
 run_mongo_eval() {
@@ -92,18 +198,23 @@ run_mongo_eval() {
 }
 
 test_data_dir() {
-    local probe="${WORK_DIR}/probe.txt"
+    local probe="${DATA_DIR}/.oe-mongodb-selftest.$$"
     local marker="openeuler-mongodb-persistence"
     local readback
 
     if ! printf '%s\n' "${marker}" > "${probe}"; then
-        printf 'FAIL: cannot write into data dir %s\n' "${DATA_DIR}" >&2
+        printf 'FAIL: cannot create a working file under %s\n' "${DATA_DIR}" >&2
         return 1
     fi
+    printf 'PASS: data directory %s is writable\n' "${DATA_DIR}"
+
     if ! readback="$(cat "${probe}")"; then
+        rm -f "${probe}" 2>/dev/null || true
         printf 'FAIL: cannot read back from data dir %s\n' "${DATA_DIR}" >&2
         return 1
     fi
+    rm -f "${probe}" 2>/dev/null || true
+
     if [ "${readback}" != "${marker}" ]; then
         printf 'FAIL: data dir read-back mismatch: expected=<%s> actual=<%s>\n' \
             "${marker}" "${readback}" >&2
@@ -147,15 +258,9 @@ test_write_then_read() {
 }
 
 test_runtime_identity() {
-    local d pid="" uid expected_uid="" owner
+    local pid="" uid expected_uid="" owner
 
-    for d in /proc/[0-9]*; do
-        if [ -r "${d}/comm" ] && [ "$(cat "${d}/comm" 2>/dev/null)" = "${BINARY}" ]; then
-            pid="${d##*/}"
-            break
-        fi
-    done
-    if [ -z "${pid}" ]; then
+    if ! pid="$(find_mongod_pid)"; then
         printf 'FAIL: cannot locate a running %s process under /proc\n' "${BINARY}" >&2
         return 1
     fi
@@ -209,13 +314,16 @@ main() {
 
     if setup_workdir; then
         test_data_dir || failures=$((failures + 1))
-        test_ping || failures=$((failures + 1))
-        test_write_then_read || failures=$((failures + 1))
+        if start_server; then
+            test_ping || failures=$((failures + 1))
+            test_write_then_read || failures=$((failures + 1))
+            test_runtime_identity || failures=$((failures + 1))
+        else
+            failures=$((failures + 1))
+        fi
     else
         failures=$((failures + 1))
     fi
-
-    test_runtime_identity || failures=$((failures + 1))
 
     if (( failures > 0 )); then
         printf 'TESTS_FAILED: %s failure(s)\n' "${failures}" >&2
