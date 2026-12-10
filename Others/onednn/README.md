@@ -15,6 +15,7 @@ The tag of each oneDNN docker image is consist of the version of oneDNN and the 
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[3.13-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/onednn/3.13/24.03-lts-sp4/Dockerfile) | oneDNN 3.13 on openEuler 24.03-lts-sp4 | amd64, arm64 |
+|[3.15-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/onednn/3.15/24.03-lts-sp4/Dockerfile) | oneDNN 3.15 on openEuler 24.03-lts-sp4 | amd64, arm64 |
 
 # Usage
 
