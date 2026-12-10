@@ -27,7 +27,21 @@ usage: |
     docker run -it --rm openeuler/dl-poly:{Tag} bash
     ```
     `openeuler/dl-poly`镜像用于验证上游dl-poly版本和openEuler的集成。
-  
+
+  - 验证镜像完整性（与 tests/test.sh 对齐）
+
+    测试脚本 `tests/test.sh` 中 `test_os_identity` 校验 `/etc/os-release` 的 `ID=openeuler`，`test_package_database` 使用 `rpm` 校验包数据库非空。
+
+    ```
+    docker run -it --rm -e EXPECTED_VERSION=5.1.0 -v /path/to/HPC/dl-poly/tests:/tests openeuler/dl-poly:{Tag} bash /tests/test.sh
+    ```
+
+    也可直接手工核对：
+
+    ```
+    docker run --rm openeuler/dl-poly:{Tag} bash -c '. /etc/os-release; echo $ID; rpm -qa | wc -l'
+    ```
+
   - 使用自己的输入文件运行模拟
 
     DL_POLY需要三个输入文件：CONTROL、CONFIG和FIELD，三者需要放在同一个工作目录中。

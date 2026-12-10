@@ -17,6 +17,7 @@ The tag of each `kibana` docker image is consist of the version of Kibana and th
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[9.5.7-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Bigdata/kibana/9.5.7/24.03-lts-sp4/Dockerfile) | kibana 9.5.7 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[9.6.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Bigdata/kibana/9.6.0/24.03-lts-sp4/Dockerfile) | kibana 9.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[9.5.6-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Bigdata/kibana/9.5.6/24.03-lts-sp4/Dockerfile) | kibana 9.5.6 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[9.5.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/kibana/9.5.5/24.03-lts-sp4/Dockerfile) | kibana 9.5.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[9.5.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/kibana/9.5.4/24.03-lts-sp4/Dockerfile) | kibana 9.5.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |

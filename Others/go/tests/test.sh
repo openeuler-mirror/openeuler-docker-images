@@ -40,18 +40,23 @@ test_version() {
 test_core_function() {
     local dir out build_out
 
-    dir="$(mktemp -d "${TMPDIR:-/tmp}/go-test.XXXXXX")"
+    dir="$(mktemp -d "${TMPDIR:-/tmp}/go-test.XXXXXX")" || {
+        echo "FAIL: could not create temporary directory"
+        return 1
+    }
     WORKDIR="${dir}"
 
-    cat > "${dir}/main.go" <<'EOF'
-package main
-
-import "fmt"
-
-func main() {
-    fmt.Println("Hello from Go")
-}
-EOF
+    printf '%s\n' \
+        'package main' \
+        '' \
+        'import "fmt"' \
+        '' \
+        'func main() {' \
+        '    fmt.Println("Hello from Go")' \
+        '}' > "${dir}/main.go" || {
+        echo "FAIL: could not write main.go"
+        return 1
+    }
 
     if ! build_out="$(cd "${dir}" && GOCACHE="${dir}/gocache" go mod init example.com/hello 2>&1)"; then
         echo "FAIL: go mod init failed: ${build_out}"

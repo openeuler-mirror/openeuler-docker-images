@@ -9,11 +9,12 @@
 # The image builds the demo `demo.NettyDemo` (a Netty echo server) against the
 # published `io.netty:netty-all:${VERSION}.Final` Maven artifact. Its CMD runs
 #   java -cp target/netty-demo-1.0-SNAPSHOT.jar demo.NettyDemo
-# which listens on port 8080 and echoes back any bytes it receives. The service
-# does not auto-start under `--entrypoint bash`, so this test (1) reads the
-# exact netty library version bundled in the shaded jar and (2) starts the
-# server in the background, polls for readiness and asserts a real TCP echo
-# round-trip.
+# which listens on port 8080 and echoes back any bytes it receives. Depending on
+# how the runtime container is launched, that CMD may already be serving port
+# 8080 (PID 1); when it is, this test reuses it instead of binding a second
+# instance. Otherwise it starts the server in the background. In both cases the
+# test (1) reads the exact netty library version bundled in the shaded jar and
+# (2) asserts a real TCP echo round-trip on port 8080.
 
 : "${EXPECTED_VERSION:?EXPECTED_VERSION is required}"
 
@@ -31,6 +32,11 @@ cleanup() {
     fi
 }
 trap cleanup EXIT
+
+# Returns success if something is already accepting TCP connections on port 8080.
+port_listening() {
+    (exec 3<>/dev/tcp/127.0.0.1/8080) 2>/dev/null
+}
 
 # The shaded demo jar embeds the whole netty-all library. Netty's canonical
 # runtime version API is io.netty.util.Version.identify(), which reports the
@@ -97,27 +103,37 @@ test_echo_server() {
         return 1
     fi
 
-    java -cp "${JAR}" demo.NettyDemo > "${WORKDIR}/server.log" 2>&1 &
-    SERVER_PID=$!
+    # If the image CMD already runs the echo server on 8080 (common when the
+    # runtime container is started normally), do not start a second instance:
+    # a second bind fails with "Address already in use". Just use the existing
+    # listener for the round-trip check.
+    if port_listening; then
+        echo "INFO: echo server already listening on port 8080"
+        ready=1
+    else
+        java -cp "${JAR}" demo.NettyDemo > "${WORKDIR}/server.log" 2>&1 &
+        SERVER_PID=$!
 
-    # The demo prints "Echo server started on port 8080" right after the server
-    # socket is bound, which is the documented readiness signal (see README).
-    ready=0
-    i=0
-    while [ "${i}" -lt 30 ]; do
-        i=$((i + 1))
-        if grep -q "Echo server started on port 8080" "${WORKDIR}/server.log" 2>/dev/null; then
-            ready=1
-            break
-        fi
-        if ! kill -0 "${SERVER_PID}" 2>/dev/null; then
-            break
-        fi
-        sleep 1
-    done
+        # The demo prints "Echo server started on port 8080" right after the
+        # server socket is bound, which is the documented readiness signal
+        # (see README).
+        ready=0
+        i=0
+        while [ "${i}" -lt 30 ]; do
+            i=$((i + 1))
+            if grep -q "Echo server started on port 8080" "${WORKDIR}/server.log" 2>/dev/null; then
+                ready=1
+                break
+            fi
+            if ! kill -0 "${SERVER_PID}" 2>/dev/null; then
+                break
+            fi
+            sleep 1
+        done
+    fi
 
     if [ "${ready}" -ne 1 ]; then
-        if ! kill -0 "${SERVER_PID}" 2>/dev/null; then
+        if [ -n "${SERVER_PID}" ] && ! kill -0 "${SERVER_PID}" 2>/dev/null; then
             echo "FAIL: echo server exited before becoming ready on port 8080"
         else
             echo "FAIL: echo server did not become ready on port 8080 within 30s"

@@ -112,3 +112,6 @@ images:
   fsl: fsl
   batchelor: batchelor
   genomation: genomation
+  kokkos: kokkos
+  phonopy: phonopy
+  openhpc: openhpc

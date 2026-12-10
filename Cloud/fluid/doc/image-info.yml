@@ -21,22 +21,37 @@ download: |
   ```
 
 usage: |
+  - 查看四个组件的版本（`version --short` 输出 `version: v1.0.8`）
+
+    ```
+    docker run -it --rm openeuler/fluid:{Tag} dataset-controller version --short
+    docker run -it --rm openeuler/fluid:{Tag} fluidapp-controller version --short
+    docker run -it --rm openeuler/fluid:{Tag} fluid-webhook version --short
+    docker run -it --rm openeuler/fluid:{Tag} fluid-csi version --short
+    ```
+
   - 启动 dataset-controller
 
     ```
     docker run -it --rm openeuler/fluid:{Tag} dataset-controller start
     ```
 
+  - 启动 fluidapp-controller
+
+    ```
+    docker run -it --rm openeuler/fluid:{Tag} fluidapp-controller start
+    ```
+
   - 启动 fluid-webhook
 
     ```
-    docker run -it --rm openeuler/fluid:{Tag} fluid-webhook
+    docker run -it --rm openeuler/fluid:{Tag} fluid-webhook start
     ```
 
   - 启动 fluid-csi 驱动
 
     ```
-    docker run -it --rm --privileged openeuler/fluid:{Tag} fluid-csi
+    docker run -it --rm --privileged openeuler/fluid:{Tag} fluid-csi start --nodeid=<node-id> --endpoint=<endpoint>
     ```
 
   - 交互式 shell 启动进入容器

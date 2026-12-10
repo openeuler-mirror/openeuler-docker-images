@@ -20,6 +20,7 @@ The tag of each Go docker image is consist of the version of Go and the version 
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[1.27.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/go/1.27.4/24.03-lts-sp4/Dockerfile) | go 1.27.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.27.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/go/1.27.5/24.03-lts-sp4/Dockerfile) | go 1.27.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.25.6-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/go/1.25.6/24.03-lts-sp4/Dockerfile) | go 1.25.6 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.25.6-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/go/1.25.6/24.03-lts-sp3/Dockerfile) | go 1.25.6 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[1.25.4-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/go/1.25.4/24.03-lts-sp2/Dockerfile) | go 1.25.4 on openEuler 24.03-LTS-SP2 | amd64, arm64 |

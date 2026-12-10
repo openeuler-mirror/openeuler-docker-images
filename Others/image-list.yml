@@ -139,3 +139,15 @@ images:
   r: r
   shiny: shiny
   zlib: zlib
+  kebabs: kebabs
+  biovizbase: biovizbase
+  batchelor: batchelor
+  gnuplot: gnuplot
+  methylkit: methylkit
+  re2: re2
+  geneselectmmd: geneselectmmd
+  monocle: monocle
+  star: star
+  fastseg: fastseg
+  dnacopy: dnacopy
+  metapod: metapod

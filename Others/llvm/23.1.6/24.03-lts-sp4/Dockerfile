@@ -7,7 +7,6 @@ RUN rm -rf /var/cache/dnf /var/cache/yum \
     && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
         || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 ARG TARGETARCH
-ARG BUILDARCH
 ARG VERSION=23.1.6
 
 RUN dnf install -y wget xz glibc-devel \

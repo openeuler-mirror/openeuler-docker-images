@@ -24,12 +24,25 @@ download: |
   ```
 
 usage: |
-  - 启动容器
+  - 启动容器（默认输出 Flume 版本）
 
     ```bash
-    docker run -it \
-      --name flume \
-      openeuler/flume:{Tag}
+    docker run --rm openeuler/flume:{Tag}
+    ```
+
+  - 直接验证 flume-ng 版本
+
+    ```bash
+    docker run --rm --entrypoint flume-ng openeuler/flume:{Tag} version
+    ```
+
+  - 运行 CI 版本测试（test_version）
+
+    ```bash
+    docker run --rm --entrypoint bash \
+      -v $PWD/tests:/tmp/eptest:ro \
+      -e EXPECTED_VERSION=1.10.1 \
+      openeuler/flume:{Tag} /tmp/eptest/test.sh test_version
     ```
 
 license: Apache-2.0 license

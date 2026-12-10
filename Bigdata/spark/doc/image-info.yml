@@ -78,6 +78,11 @@ usage: |
 
   - 容器测试
 
+    校验镜像内 Spark 版本（对应 `tests/test.sh` 的 `test_version` 用例，执行 `spark-submit --version` 并比对 `EXPECTED_VERSION`）
+    ```
+    docker run --rm --entrypoint bash openeuler/spark:{Tag} -c 'spark-submit --version'
+    ```
+
     查看运行日志
     ```
     docker logs -f my-spark

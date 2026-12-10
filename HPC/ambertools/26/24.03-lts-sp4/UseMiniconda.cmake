@@ -168,15 +168,11 @@ function(download_and_use_miniconda)
         # So, to fix this, we make sure Miniconda is not using MKL.
         execute_process(COMMAND ${CONDA} install -y nomkl)
 
-        execute_process(COMMAND ${CONDA} install -y -c conda-forge f90nml mrcfile pdb2pqr)
-        execute_process(COMMAND ${CONDA} install -y pandas)
-
-        execute_process(COMMAND ${CONDA} install -y -q conda-build numpy scipy cython ipython notebook pytest mock
+        execute_process(COMMAND ${CONDA} install -y -c conda-forge f90nml mrcfile pdb2pqr pandas numba gemmi rdkit conda-build numpy=1.26.4 scipy cython ipython notebook pytest mock biopython rich freesasa scikit-learn sympy pydantic psutil networkx
                 RESULT_VARIABLE PACKAGE_INSTALL_RETVAL)
         if(NOT ${PACKAGE_INSTALL_RETVAL} EQUAL 0)
                 message(FATAL_ERROR "Installation of packages failed!  Please fix what's wrong, or disable Miniconda.")
         endif()
-        execute_process(COMMAND ${CONDA} install -y -c conda-forge rdkit)
 
         # Use pip to install matplotlib so we don't have to pull in the entire Qt
         # dependency. And cache inside the Miniconda directory, since we don't want to

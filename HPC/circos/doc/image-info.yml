@@ -31,12 +31,12 @@ usage: |
 
   - 显示 Circos 版本信息：
     ```
-    docker run -it --rm openeuler/circos:{Tag} circos -help
+    docker run --rm openeuler/circos:{Tag} circos -help
     ```
 
   - 使用自定义数据生成 Circos 图表：需自行准备 `circos.conf`、karyotype 文件和数据文件，并将所在目录挂载到容器后运行：
     ```
-    docker run -it --rm -v $(pwd):/data -w /data openeuler/circos:{Tag} circos -conf circos.conf
+    docker run --rm -v $(pwd):/data -w /data openeuler/circos:{Tag} circos -conf circos.conf
     ```
 
 license: GPL-2.0
