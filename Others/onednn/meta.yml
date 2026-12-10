@@ -1,2 +1,4 @@
 3.13-oe2403sp4:
   path: 3.13/24.03-lts-sp4/Dockerfile
+3.15-oe2403sp4:
+  path: 3.15/24.03-lts-sp4/Dockerfile
