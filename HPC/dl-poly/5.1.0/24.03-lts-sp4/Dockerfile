@@ -47,7 +47,7 @@ ENV PATH="/usr/lib64/openmpi/bin:${PATH}"
 ENV OMPI_ALLOW_RUN_AS_ROOT=1
 ENV OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1
 
-COPY --from=builder /opt/dl-poly-${VERSION}/build /opt/dl-poly
+COPY --from=builder /opt/dl-poly-${VERSION}/build/bin/DLPOLY.Z /opt/dl-poly/bin/DLPOLY.Z
 
 WORKDIR /opt/dl-poly
 
