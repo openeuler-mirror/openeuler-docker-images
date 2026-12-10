@@ -18,6 +18,7 @@ The tag of each `zstd` docker image is consist of the version of `zstd` and the 
 |    Tag   |  Currently  |   Architectures  |
 |----------|-------------|------------------|
 |[1.5.7-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/zstd/1.5.7/24.03-lts-sp4/Dockerfile) | zstd 1.5.7 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/zstd/1.6.0/24.03-lts-sp4/Dockerfile) | zstd 1.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` based on their requirements.
