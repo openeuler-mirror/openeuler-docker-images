@@ -10,3 +10,5 @@
 
 4.48-oe2403sp4:
   path: 4.48/24.03-lts-sp4/Dockerfile
+4.48.309-oe2403sp4:
+  path: 4.48.309/24.03-lts-sp4/Dockerfile
