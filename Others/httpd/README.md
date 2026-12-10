@@ -19,6 +19,7 @@ The tag of each `httpd` docker image is consist of the version of `httpd` and th
 |----------|-------------|------------------|
 |[2.4.68-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/httpd/2.4.68/24.03-lts-sp4/Dockerfile) | httpd 2.4.68 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.4.71-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/httpd/2.4.71/24.03-lts-sp4/Dockerfile) | httpd 2.4.71 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2.4.72-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/httpd/2.4.72/24.03-lts-sp4/Dockerfile) | httpd 2.4.72 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.4.66-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/httpd/2.4.66/24.03-lts-sp4/Dockerfile) | httpd 2.4.66 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.4.66-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/httpd/2.4.66/24.03-lts-sp2/Dockerfile) | httpd 2.4.66 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
 |[2.4.51-oe2203lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/httpd/2.4.51/22.03-lts/Dockerfile)| Apache HTTP Server 2.4.51 on openEuler 22.03-LTS | amd64, arm64 |
