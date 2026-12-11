@@ -1,5 +1,4 @@
 ARG BASE=openeuler/openeuler:24.03-lts-sp4
-ARG VERSION=5.1.0
 FROM ${BASE} AS builder
 # autopilot: refresh dnf metadata
 RUN rm -rf /var/cache/dnf /var/cache/yum \
