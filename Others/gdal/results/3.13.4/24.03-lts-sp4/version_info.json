@@ -1,0 +1,13 @@
+{
+  "Model": "x86_64=hwyx86-upgrade-1; aarch64=oe-image-arm64",
+  "architecture": "x86_64,aarch64",
+  "cpu_cores": 32,
+  "cpu_model": "x86_64=0; aarch64=0",
+  "kernel": "x86_64=6.6.0-112.0.0.104.oe2403.x86_64; aarch64=6.6.0-132.0.0.111.oe2403sp3.aarch64",
+  "numpy_version": "x86_64=not-installed; aarch64=not-installed",
+  "os": "x86_64=openEuler 24.03 (LTS); aarch64=openEuler 24.03 (LTS-SP3)",
+  "python_version": "x86_64=3.11.6; aarch64=3.11.6",
+  "software_name": "gdal",
+  "software_version": "3.13.4",
+  "test_time": "2026-12-11T18:21:48Z"
+}
