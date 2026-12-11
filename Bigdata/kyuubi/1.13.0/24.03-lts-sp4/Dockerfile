@@ -70,6 +70,6 @@ EXPOSE 10009
 
 WORKDIR ${KYUUBI_HOME}
 
-HEALTHCHECK --interval=30s --timeout=5s CMD curl -f http://localhost:10009/ || exit 1
+HEALTHCHECK --interval=30s --timeout=5s CMD /opt/kyuubi/bin/kyuubi status >/dev/null 2>&1 || exit 1
 
 ENTRYPOINT ["/bin/bash", "-c", "bin/kyuubi start && exec tail -f /dev/null"]
