@@ -20,6 +20,7 @@ The tag of each `docker` docker image is consist of the version of `docker` and 
 |----------------------------------------------------------------------------------------------------------------------------------|------------------------------------------|---------------|
 | [28.2.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/docker/28.2.1/24.03-lts-sp4/Dockerfile) | Docker 28.2.1 on openEuler 24.03-LTS-SP4 | amd64, arm64  |
 | [29.10.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/docker/29.10.1/24.03-lts-sp4/Dockerfile) | Docker 29.10.1 on openEuler 24.03-LTS-SP4 | amd64, arm64  |
+| [29.10.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/docker/29.10.2/24.03-lts-sp4/Dockerfile) | Docker 29.10.2 on openEuler 24.03-LTS-SP4 | amd64, arm64  |
 | [28.2.1-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/docker/28.2.1/24.03-lts-sp1/Dockerfile) | Docker 28.2.1 on openEuler 24.03-LTS-SP1 | amd64, arm64  |
 
 # Usage
