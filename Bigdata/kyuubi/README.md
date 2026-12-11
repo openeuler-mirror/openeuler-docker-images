@@ -18,6 +18,7 @@ The tag of each kyuubi docker image is consist of the version of kyuubi and the 
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[1.12.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/kyuubi/1.12.0/24.03-lts-sp4/Dockerfile) | kyuubi 1.12.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.13.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/kyuubi/1.13.0/24.03-lts-sp4/Dockerfile) | kyuubi 1.13.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.11.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/kyuubi/1.11.1/24.03-lts-sp4/Dockerfile) | kyuubi 1.11.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.11.1-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/kyuubi/1.11.1/24.03-lts-sp3/Dockerfile) | kyuubi 1.11.1 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[1.10.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/kyuubi/1.10.0/24.03-lts-sp1/Dockerfile)| kyuubi 1.10.0 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
