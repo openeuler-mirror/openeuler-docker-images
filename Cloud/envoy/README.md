@@ -28,6 +28,7 @@ The tag of each `envoy` docker image is consist of the version of `envoy` and th
 |[1.37.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/envoy/1.37.1/24.03-lts-sp4/Dockerfile) | envoy 1.37.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.37.1-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/envoy/1.37.1/24.03-lts-sp3/Dockerfile) | envoy 1.37.1 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[1.36.4-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/envoy/1.36.4/24.03-lts-sp2/Dockerfile) | envoy 1.36.4 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
+|[1.35.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/envoy/1.35.0/24.03-lts-sp1/Dockerfile) | envoy 1.35.0 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 | [1.34.1-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/envoy/1.34.1/24.03-lts-sp1/Dockerfile) | Envoy 1.34.1 on openEuler 24.03-LTS-SP1 | amd64, arm64  |
 
 # Usage
