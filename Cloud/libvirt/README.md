@@ -31,6 +31,7 @@ The tag of each `libvirt` docker image is consist of the version of `libvirt` an
 |[12.3.0-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/libvirt/12.3.0/24.03-lts-sp3/Dockerfile) | libvirt 12.3.0 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[12.0.0-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/libvirt/12.0.0/24.03-lts-sp3/Dockerfile) | libvirt 12.0.0 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[11.7.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/libvirt/11.7.0/24.03-lts-sp1/Dockerfile) | libvirt 11.7.0 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
+|[11.6.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/libvirt/11.6.0/24.03-lts-sp1/Dockerfile) | libvirt 11.6.0 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 | [11.3.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/libvirt/11.3.0/24.03-lts-sp1/Dockerfile) | Libvirt 11.3.0 on openEuler 24.03-LTS-SP1 | amd64, arm64  |
 
 # Usage
