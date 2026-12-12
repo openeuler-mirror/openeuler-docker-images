@@ -151,3 +151,4 @@ images:
   fastseg: fastseg
   dnacopy: dnacopy
   metapod: metapod
+  gdal: gdal
