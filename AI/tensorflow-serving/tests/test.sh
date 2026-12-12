@@ -69,8 +69,9 @@ test_version() {
     fi
 
     # The public deb is built from the release tag without trimming the
-    # "+dev.sha.<revision>" build metadata, so compare MAJOR.MINOR.PATCH only.
-    if [[ "${line}" =~ ^TensorFlow\ ModelServer:\ ([0-9]+\.[0-9]+\.[0-9]+)(\+dev\.sha\.[0-9A-Za-z_.-]+)?$ ]]; then
+    # "+dev.sha.<revision>" build metadata, and a source build can report a
+    # "-dev" suffix, so compare MAJOR.MINOR.PATCH only.
+    if [[ "${line}" =~ ^TensorFlow\ ModelServer:\ ([0-9]+\.[0-9]+\.[0-9]+)([+.-][0-9A-Za-z_.+-]+)?$ ]]; then
         reported="${BASH_REMATCH[1]}"
     else
         fail "unexpected model server version format: '${line}'"

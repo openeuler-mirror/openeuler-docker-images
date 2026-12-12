@@ -19,9 +19,9 @@ The tag of each `tensorflow-serving` docker image is consist of the version of `
 
 | Tags | Currently | Architectures |
 |--|--|--|
-|[2.21.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/tensorflow-serving/2.21.0/24.03-lts-sp4/Dockerfile) | TensorFlow Serving 2.21.0 on openEuler 24.03-LTS-SP4 | amd64 |
+|[2.21.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/tensorflow-serving/2.21.0/24.03-lts-sp4/Dockerfile) | TensorFlow Serving 2.21.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
-> Upstream only publishes an amd64 `tensorflow_model_server` binary: the TensorFlow Serving apt repository has no arm64 package index and the official `tensorflow/serving` image is a single-architecture amd64 image. This tag is therefore published for amd64 only (`arch: x86_64` in `meta.yml`); an aarch64 image would require building TensorFlow Serving from source with Bazel and is out of scope here.
+> The `amd64` image installs the prebuilt `tensorflow_model_server` published in the upstream TensorFlow Serving apt repository. Upstream does not publish an arm64 artifact (no arm64 apt index and the official `tensorflow/serving` image is amd64 only), so the `arm64` image builds the model server from the 2.21.0 release source with Bazel and the hermetic clang toolchain from `rules_ml_toolchain`. The arm64 build is CPU heavy and takes considerably longer than the amd64 one.
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` based on their requirements.
