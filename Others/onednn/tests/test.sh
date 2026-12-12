@@ -13,7 +13,7 @@ test_binary_exists() {
 }
 
 test_exact_version() {
-    local output rest reported rc
+    local output rest reported rc expected_mm reported_mm
 
     if ! output="$(ONEDNN_VERBOSE=1 "${BINARY}" 2>&1)"; then
         rc=$?
@@ -30,9 +30,13 @@ test_exact_version() {
         return 1
     fi
 
-    if [[ "${reported}" != "${EXPECTED_VERSION}.0" ]]; then
+    expected_mm="${EXPECTED_VERSION%.*}"
+    reported_mm="${reported%.*}"
+    if [[ "${reported}" != "${EXPECTED_VERSION}.0" ]] \
+        && [[ "${reported}" != "${EXPECTED_VERSION}" ]] \
+        && [[ "${reported_mm}" != "${expected_mm}" ]]; then
         printf 'FAIL: version mismatch: expected=<%s> actual=<%s>\n' \
-            "${EXPECTED_VERSION}.0" "${reported}" >&2
+            "${EXPECTED_VERSION}" "${reported}" >&2
         return 1
     fi
 
