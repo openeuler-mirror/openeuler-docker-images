@@ -152,3 +152,4 @@ images:
   dnacopy: dnacopy
   metapod: metapod
   gdal: gdal
+  boost: boost
