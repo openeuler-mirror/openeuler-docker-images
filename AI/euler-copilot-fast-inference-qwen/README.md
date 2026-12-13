@@ -22,7 +22,7 @@ The tag of each euler-copilot-fast-inference-qwen docker image is consist of the
       Due to the large size of euler-copilot-fast-inference image, it is recommended to pull it locally separately before starting the container:
 
       ```
-        docker pull openeuler/euler-copilot-fast-inference:{Tag}
+        docker pull openeuler/euler-copilot-fast-inference-qwen:{Tag}
       ```
     
     usage: |
