@@ -146,14 +146,14 @@ llmModule.generate("Hello, how are you?", 128, object : LlmCallback {
 })
 ```
 
-For multimodal models (vision, audio), use the [MultiModal runner API](extension/llm/runner) which extends the LLM runner to handle image and audio inputs alongside text. See [Llava](examples/models/llava/README.md) and [Voxtral](examples/models/voxtral/README.md) examples.
+For multimodal models (vision, audio), use the [MultiModal runner API](https://github.com/pytorch/executorch/tree/main/extension/llm/runner) which extends the LLM runner to handle image and audio inputs alongside text. See [Llava](https://github.com/pytorch/executorch/blob/main/examples/models/llava/README.md) and [Voxtral](https://github.com/pytorch/executorch/blob/main/examples/models/voxtral/README.md) examples.
 
-See [examples/models/llama](examples/models/llama/README.md) for complete workflow including quantization, mobile deployment, and advanced options.
+See [examples/models/llama](https://github.com/pytorch/executorch/blob/main/examples/models/llama/README.md) for complete workflow including quantization, mobile deployment, and advanced options.
 
 **Next Steps:**
 - 📖 [Step-by-step tutorial](https://docs.pytorch.org/executorch/main/getting-started.html) — Complete walkthrough for your first model
 - ⚡ [Colab notebook](https://colab.research.google.com/drive/1qpxrXC3YdJQzly3mRg-4ayYiOjC6rue3?usp=sharing) — Try ExecuTorch instantly in your browser
-- 🤖 [Deploy Llama models](examples/models/llama/README.md) — LLM workflow with quantization and mobile demos
+- 🤖 [Deploy Llama models](https://github.com/pytorch/executorch/blob/main/examples/models/llama/README.md) — LLM workflow with quantization and mobile demos
 
 # Question and answering
 
