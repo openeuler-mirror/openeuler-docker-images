@@ -154,3 +154,4 @@ images:
   gdal: gdal
   boost: boost
   megahit: megahit
+  django: django
