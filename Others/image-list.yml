@@ -155,3 +155,4 @@ images:
   boost: boost
   megahit: megahit
   clipkit: clipkit
+  django: django
