@@ -28,9 +28,10 @@ usage: |
     ```
     docker run -it openeuler/dealii:{Tag}
     ```
-  -在容器内验证安装
+  - 在容器内验证安装（与 tests/test.sh 一致：读取 config.h 中的精确版本，并用 ldd 检查动态链接与 MPI 运行时）
     ```
-    ls /opt/dealii/bin/ && ls /opt/dealii/lib/
+    grep DEAL_II_PACKAGE_VERSION /opt/dealii/include/deal.II/base/config.h
+    ldd /opt/dealii/lib/libdeal_II.so | grep mpi
     ```
 license: Apache-2.0
 similar_packages:
