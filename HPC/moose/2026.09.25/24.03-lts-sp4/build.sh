@@ -15,6 +15,7 @@ WASP_GIT=cf46fbd0d224cc2a70edbc668d3e65d45bec9e16
 TRIBITS_GIT=4dba8aad15b170d92f69a41f51a465ca802d886e
 TESTFRAMEWORK_GIT=2aafc1d21c5d38d63f9c3943bb81f20138cde05e
 MOOSE_TAG=2025-09-05-release
+EIGEN_VER=3.4.0
 
 NPROC="$(nproc)"
 BUILD=/opt/moose-build
@@ -34,6 +35,7 @@ curl -fsSL -o nanoflann.tar.gz         "https://github.com/jlblancoc/nanoflann/a
 curl -fsSL -o wasp.tar.gz              "https://github.com/ornl-neams-workbench/wasp/archive/${WASP_GIT}.tar.gz"
 curl -fsSL -o tribits.tar.gz           "https://github.com/lefebvre/TriBITS/archive/${TRIBITS_GIT}.tar.gz"
 curl -fsSL -o moose.tar.gz             "https://github.com/idaholab/moose/archive/refs/tags/${MOOSE_TAG}.tar.gz"
+curl -fsSL -o eigen.tar.gz             "https://gitlab.com/libeigen/eigen/-/archive/${EIGEN_VER}/eigen-${EIGEN_VER}.tar.gz"
 
 # testframework: github codeload is unreliable for this repo, use a git checkout
 git clone --quiet https://github.com/lefebvre/testframework.git testframework
@@ -84,6 +86,13 @@ cd "${BUILD}"
 echo "/usr/lib64/slepc/lib" > /etc/ld.so.conf.d/slepc.conf
 ldconfig
 
+echo "==> installing Eigen ${EIGEN_VER} (openEuler eigen3-devel 3.3.8 lacks IndexedView)"
+mkdir -p eigen && tar -xzf eigen.tar.gz -C eigen --strip-components=1
+mkdir -p /usr/local/include/eigen3
+cp -a eigen/Eigen /usr/local/include/eigen3/
+cp -a eigen/unsupported /usr/local/include/eigen3/
+cp -a eigen/signature_of_eigen3_matrix_library /usr/local/include/eigen3/ 2>/dev/null || true
+
 echo "==> building libMesh ${LIBMESH_GIT}"
 mkdir -p libmesh && tar -xzf libmesh.tar.gz -C libmesh --strip-components=1
 cd libmesh
@@ -112,7 +121,7 @@ rm -rf contrib/nanoflann/nanoflann
 mkdir -p contrib/nanoflann/nanoflann
 tar -xzf "${BUILD}/nanoflann.tar.gz" --strip-components=1 -C contrib/nanoflann/nanoflann
 
-# netgen/eigen are not provided; eigen comes from the system (eigen3-devel)
+# netgen is not provided; eigen 3.4 comes from /usr/local (system eigen3-devel is 3.3.8)
 rm -rf contrib/netgen/netgen contrib/eigen/git
 
 export PETSC_DIR=/usr/lib64/petsc
@@ -130,7 +139,7 @@ export SLEPC_DIR=/usr/lib64/slepc
   --enable-xdr-required \
   --with-xdr-include=/usr/include/tirpc \
   --enable-netcdf=v492 \
-  --with-eigen-include=/usr/include/eigen3 \
+  --with-eigen-include=/usr/local/include/eigen3 \
   --with-future-timpi-dir=/usr \
   --with-cxx-std-min=2014 \
   --without-gdb-command \
