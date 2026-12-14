@@ -1,4 +1,5 @@
 #!/bin/bash
+#abinit test
 set -euo pipefail
 
 : "${EXPECTED_VERSION:?EXPECTED_VERSION is required}"
