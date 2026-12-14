@@ -14,6 +14,7 @@ The tag of each rabbitmq docker image is consist of the version of rabbitmq and 
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[4.4.1-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Cloud/rabbitmq/4.4.1/24.03-lts-sp4/Dockerfile) | rabbitmq 4.4.1 on openEuler 24.03-lts-sp4 | amd64, arm64 |
+|[4.4.2-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Cloud/rabbitmq/4.4.2/24.03-lts-sp4/Dockerfile) | rabbitmq 4.4.2 on openEuler 24.03-lts-sp4 | amd64, arm64 |
 |[3.9.10-oe2203lts](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Cloud/rabbitmq/3.9.10/22.03-lts/Dockerfile) | rabbitmq 3.9.10 on openEuler 22.03-lts | amd64, arm64 |
 |[3.9.10-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Cloud/rabbitmq/3.9.10/24.03-lts-sp4/Dockerfile) | rabbitmq 3.9.10 on openEuler 24.03-lts-sp4 | amd64, arm64 |
 
