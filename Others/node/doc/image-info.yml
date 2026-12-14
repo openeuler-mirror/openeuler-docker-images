@@ -66,7 +66,7 @@ usage: |
 
   - 版本校验
 
-    测试脚本中的 test_version 用例通过 node --version 校验版本：
+    测试脚本通过 test_version 用例校验版本，实际执行命令为 node --version：
     ```
     node --version
     ```
