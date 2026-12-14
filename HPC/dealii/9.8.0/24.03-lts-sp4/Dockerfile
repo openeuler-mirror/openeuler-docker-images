@@ -1,5 +1,11 @@
 ARG BASE=openeuler/openeuler:24.03-lts-sp4
 FROM $BASE
+# autopilot: refresh dnf metadata
+RUN rm -rf /var/cache/dnf /var/cache/yum \
+    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
+    && mkdir -p /etc/dnf \
+    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
+        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 ARG VERSION=9.8.0
 ARG TAG=v${VERSION}
 RUN yum install -y \
@@ -27,7 +33,14 @@ RUN git clone --branch ${TAG} --depth=1 https://github.com/dealii/dealii.git /de
     make install && \
     cd / && rm -rf /dealii-src
 FROM $BASE
+# autopilot: refresh dnf metadata
+RUN rm -rf /var/cache/dnf /var/cache/yum \
+    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
+    && mkdir -p /etc/dnf \
+    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
+        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 RUN yum install -y \
+        gcc gcc-c++ make cmake openmpi-devel \
         openmpi openblas lapack zlib libgomp && \
     yum clean all && rm -rf /var/cache/yum
 ENV PATH=/usr/lib64/openmpi/bin:/opt/dealii/bin:$PATH
