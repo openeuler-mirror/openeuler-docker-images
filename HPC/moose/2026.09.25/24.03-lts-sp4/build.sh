@@ -86,6 +86,12 @@ cd "${BUILD}"
 echo "/usr/lib64/slepc/lib" > /etc/ld.so.conf.d/slepc.conf
 ldconfig
 
+# aarch64: PETSc configure misdetects __float128, but GCC on arm64 only provides _Float128,
+# so petsccxxcomplexfix.h fails for any C++ consumer (e.g. libMesh). Drop the bogus define.
+if [ "$(uname -m)" = "aarch64" ]; then
+  sed -i 's|^#define PETSC_HAVE_REAL___FLOAT128 1|/* #undef PETSC_HAVE_REAL___FLOAT128 */|' /usr/lib64/petsc/include/petscconf.h
+fi
+
 echo "==> installing Eigen ${EIGEN_VER} (openEuler eigen3-devel 3.3.8 lacks IndexedView)"
 mkdir -p eigen && tar -xzf eigen.tar.gz -C eigen --strip-components=1
 mkdir -p /usr/local/include/eigen3
