@@ -28,7 +28,7 @@ usage: |
     ```
   - 在容器内运行输入文件
     ```
-    moose_test-opt -i diffusion.i
+    /usr/bin/moose_test-opt -i diffusion.i
     ```
   - 查看容器运行日志
     ```
