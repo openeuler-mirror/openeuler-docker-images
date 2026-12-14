@@ -1,4 +1,5 @@
 #!/bin/bash
+#suricata test
 set -euo pipefail
 
 : "${EXPECTED_VERSION:?EXPECTED_VERSION is required}"
