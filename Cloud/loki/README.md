@@ -37,6 +37,7 @@ The tag of each `loki` docker image is consist of the version of `loki` and the 
 |[3.3.2-oe2403lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/loki/3.3.2/24.03-lts/Dockerfile)| Grafana Loki 3.3.2 on openEuler 24.03-LTS | amd64, arm64 |
 |[3.5.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/loki/3.5.0/24.03-lts-sp1/Dockerfile)| Grafana Loki 3.5.0 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 |[3.5.5-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/loki/3.5.5/24.03-lts-sp2/Dockerfile)| Grafana Loki 3.5.5 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
+|[3.5.3-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/loki/3.5.3/24.03-lts-sp1/Dockerfile)| Grafana Loki 3.5.3 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` and `container startup options` based on their requirements.
