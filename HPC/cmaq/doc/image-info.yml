@@ -47,6 +47,15 @@ usage: |
       mpirun -np 4 /opt/cmaq/CCTM/scripts/BLD_CCTM_v6_gcc_cb6r5_ae7_aq/CCTM_v6.exe
     ```
 
+  - 镜像内置 Fortran/MPI/netCDF-fortran/I/O API 构建栈，可运行仓库中的测试脚本自检：
+    ```
+    EXPECTED_VERSION=6.0 bash tests/test.sh
+    ```
+    脚本会调用 `gfortran`、`mpirun`，并执行 `test_source_provenance`、
+    `test_cmaq_source_tree`、`test_fortran_toolchain`、
+    `test_netcdf_fortran_roundtrip`、`test_ioapi_roundtrip`、
+    `test_mpi_launcher`，覆盖 Fortran 编译、netCDF 与 I/O API 读写往返及 MPI 启动。
+
 license: MIT
 similar_packages:
   - WRF: Weather Research and Forecasting model，为 CMAQ 提供气象驱动场的数值天气预报模式
