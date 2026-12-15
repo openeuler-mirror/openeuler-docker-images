@@ -86,7 +86,7 @@ images:
   comfyui: comfyui
   graphrag-react-ui: opea/graphrag-react-ui
   stable-diffusion-webui: stable-diffusion-webui
-  dataprep: opea/dataprep  
+  dataprep: opea/dataprep
   diffsynth-studio: diffsynth-studio
   dataprep-redis: opea/dataprep-redis
   vbench: vbench
@@ -172,3 +172,4 @@ images:
   llamafactory: llamafactory
   mindie-motor: mindie-motor
   tensorflow-serving: tensorflow-serving
+  scanpy: scanpy
