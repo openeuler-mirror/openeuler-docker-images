@@ -34,9 +34,11 @@ usage: |
     ```
     docker exec -it my-tinker bash
     ```
-  - 在容器内验证安装
+  - 在容器内验证安装（与 tests/test.sh 一致，使用 analyze/xyzedit 并通过 cp 准备输入）
     ```
-    which analyze
+    cp /opt/tinker/example/water.xyz /tmp/water.xyz
+    printf 'parameters /opt/tinker/params/water03\n' > /tmp/water.key
+    analyze /tmp/water.xyz E
     ```
 license: Tinker License Agreement (free for academic and non-profit use)
 similar_packages:
