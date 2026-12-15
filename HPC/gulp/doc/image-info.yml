@@ -1,0 +1,55 @@
+name: gulp
+category: hpc
+description: gulp 是一个基于 Node.js 的流式构建工具，用于自动化开发和部署工作流中繁琐或耗时的任务。它通过 gulpfile.js 中的任务组织 src()/dest() 文件管线，支持代码检查、文件拷贝、编译、监听等常见前端与 Node.js 工程流程。原始主页为 https://gulpjs.com/。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  gulp镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[5.0.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/gulp/5.0.1/24.03-lts-sp4/Dockerfile) | gulp 5.0.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/gulp:{Tag}
+  ```
+
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 Docker Hub 获取 gulp 镜像:
+    ```
+    docker pull openeuler/gulp:{Tag}
+    ```
+  - 启动容器进入 gulp 环境:
+    ```
+    docker run -it --rm openeuler/gulp:{Tag} /bin/bash
+    ```
+  - 在容器内验证已安装的 gulp 版本（镜像已设置 NODE_PATH 指向全局 node_modules，可直接解析到 gulp 包）:
+    ```
+    /opt/gulp/bin/gulp --version
+    ```
+  - 在项目目录中使用 gulp 执行 gulpfile.js 中导出的任务:
+    ```
+    /opt/gulp/bin/gulp copy
+    ```
+
+license: MIT
+similar_packages:
+  - grunt: 基于配置的任务运行器，通过 Gruntfile 定义构建任务
+  - webpack: 前端模块打包工具，侧重依赖图与资源打包
+  - rollup: JavaScript 模块打包器，适合库与应用构建
+dependency:
+  - Node.js
+  - npm
+homepage: https://github.com/gulpjs/gulp
+upstream:
+  backend: GitHub
+  version_url: gulpjs/gulp
+  version_prefix:
+  version_filter:
+  version_scheme: RPM
