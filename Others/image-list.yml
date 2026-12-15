@@ -156,3 +156,4 @@ images:
   megahit: megahit
   clipkit: clipkit
   django: django
+  pcre2: pcre2
