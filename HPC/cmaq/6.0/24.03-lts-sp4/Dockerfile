@@ -8,6 +8,7 @@ RUN rm -rf /var/cache/dnf /var/cache/yum \
         || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 
 ARG VERSION=6.0
+ARG TAG=CMAQv6.0_9Oct2026
 ARG NETCDF_FORTRAN_VERSION=4.5.3
 ARG IOAPI_VERSION=20200828
 
@@ -64,7 +65,7 @@ RUN curl -fSL -o ioapi.tar.gz \
     cp ioapi/*.EXT /usr/local/ioapi/include/ && \
     rm -rf /tmp/ioapi
 
-RUN git clone -b CMAQv${VERSION}_9Oct2026 --depth 1 https://github.com/USEPA/CMAQ.git /opt/cmaq
+RUN git clone -b ${TAG} --depth 1 https://github.com/USEPA/CMAQ.git /opt/cmaq
 
 RUN sed -i \
       -e 's#ioapi_inc_gcc#/usr/local/ioapi/include#' \
