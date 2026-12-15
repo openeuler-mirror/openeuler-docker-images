@@ -17,6 +17,7 @@ The tag of each doris docker image is consist of the version of doris and the ve
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[4.1.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/doris/4.1.5/24.03-lts-sp4/Dockerfile) | doris 4.1.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[4.2.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/doris/4.2.0/24.03-lts-sp4/Dockerfile) | doris 4.2.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[4.1.4.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/doris/4.1.4.1/24.03-lts-sp4/Dockerfile) | doris 4.1.4.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[4.1.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/doris/4.1.4/24.03-lts-sp4/Dockerfile) | doris 4.1.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[4.1.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/doris/4.1.1/24.03-lts-sp4/Dockerfile) | doris 4.1.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
