@@ -34,6 +34,11 @@ usage: |
     docker run --rm -v $PWD:/workspace -w /workspace openeuler/su2:{Tag} mpirun -np 4 SU2_CFD inv_channel.cfg
     ```
     其中`4`为使用的MPI进程数。
+  - 校验容器内Python数值依赖
+    SU2的Python工具链与后处理依赖numpy、scipy，可用python3确认已安装版本：
+    ```
+    docker run --rm openeuler/su2:{Tag} python3 -c "import numpy, scipy; print(numpy.__version__, scipy.__version__)"
+    ```
   - 查看运行中容器的日志
     ```
     docker logs <container>
