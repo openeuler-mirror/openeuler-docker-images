@@ -19,20 +19,7 @@ ENV OPENVIKING_TREE_SITTER_CACHE_DIR=/root/.cache/tree-sitter-language-pack
 RUN python3 - <<'PY'
 import os
 from typing import get_args
-# autopilot: refresh dnf metadata
-RUN rm -rf /var/cache/dnf /var/cache/yum \
-    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
-    && mkdir -p /etc/dnf \
-    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
-        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
-
 from tree_sitter_language_pack import (
-# autopilot: refresh dnf metadata
-RUN rm -rf /var/cache/dnf /var/cache/yum \
-    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
-    && mkdir -p /etc/dnf \
-    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
-        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
     PackConfig,
     SupportedLanguage,
     configure,
