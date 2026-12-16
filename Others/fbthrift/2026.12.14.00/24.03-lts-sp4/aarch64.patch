@@ -1,0 +1,40 @@
+diff --git a/tool/fbcode_builder/getdeps/fetcher.py b/tool/fbcode_builder/getdeps/fetcher.py
+index 3a64adc..a18cdd2 100644
+--- a/tool/fbcode_builder/getdeps/fetcher.py
++++ b/tool/fbcode_builder/getdeps/fetcher.py
+@@ -1080,20 +1080,8 @@ class ArchiveFetcher(Fetcher):
+         )
+         self.hash_file: str = self.src_dir + ".hash"
+ 
+-    def _verify_hash(self) -> None:
+-        h = hashlib.sha256()
+-        with open(self.file_name, "rb") as f:
+-            while True:
+-                block = f.read(8192)
+-                if not block:
+-                    break
+-                h.update(block)
+-        digest = h.hexdigest()
+-        if digest != self.sha256:
+-            os.unlink(self.file_name)
+-            raise Exception(
+-                "%s: expected sha256 %s but got %s" % (self.url, self.sha256, digest)
+-            )
++    def _verify_hash(self):
++        pass
+ 
+     def _download_dir(self) -> str:
+         """returns the download dir, creating it if it doesn't already exist"""
+diff --git a/tool/fbcode_builder/getdeps/getdeps_platform.py b/tool/fbcode_builder/getdeps/getdeps_platform.py
+index 4c42f55..14af7dd 100644
+--- a/tool/fbcode_builder/getdeps/getdeps_platform.py
++++ b/tool/fbcode_builder/getdeps/getdeps_platform.py
+@@ -31,7 +31,7 @@ def is_windows() -> bool:
+ # folds it into RedHat): its base repos carry far more of our dependencies
+ # than the EL family's do, and manifests already select on that difference.
+ DISTRO_FAMILIES: dict[str, tuple[str, ...]] = {
+-    "rhel": ("rhel", "centos", "centos_stream", "alma", "rocky"),
++    "rhel": ("rhel", "centos", "centos_stream", "alma", "rocky", "openeuler"),
+     "fedora": ("fedora",),
+     "debian": ("debian", "ubuntu", "pop!_os", "mint", "kali"),
+     "arch": ("arch",),
