@@ -116,3 +116,4 @@ images:
   phonopy: phonopy
   openhpc: openhpc
   salmon: salmon
+  apptainer: apptainer
