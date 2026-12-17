@@ -1,0 +1,55 @@
+name: imagej2
+category: others
+description: ImageJ2 是对原始 ImageJ 的重写，面向多维图像数据，重点关注科学成像。其核心目标是突破原始 ImageJ 应用的限制，支持更广泛的多维科学图像数据。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  imagej2镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.18.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/imagej2/2.18.0/24.03-lts-sp4/Dockerfile) | ImageJ2 2.18.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/imagej2:{Tag}
+  ```
+
+usage: |
+  - 无界面运行 ImageJ2 脚本
+    ```
+    docker run --rm -v "$PWD":/data openeuler/imagej2:{Tag} --headless --run /data/script.py
+    ```
+
+  - 启动 ImageJ2 容器用于探索
+    ```
+    docker run -d --name my-imagej2 --entrypoint sleep openeuler/imagej2:{Tag} infinity
+    ```
+
+  - 查看容器运行日志
+    ```
+    docker logs -f my-imagej2
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-imagej2 /bin/bash
+    ```
+
+license: BSD-2-Clause
+similar_packages:
+  - Fiji: Fiji 是基于 ImageJ2 构建的图像处理发行版。
+dependency:
+  - openjdk
+
+homepage: https://github.com/imagej/imagej2
+upstream:
+  backend: GitHub
+  version_url: imagej/imagej2
+  version_prefix: imagej-
+  version_filter: beta;rc
+  version_scheme: RPM
