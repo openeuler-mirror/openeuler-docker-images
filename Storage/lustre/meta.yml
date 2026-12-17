@@ -17,3 +17,5 @@
   path: 2.17.62/24.03-lts-sp4/Dockerfile
 2.17.63-oe2403sp4:
   path: 2.17.63/24.03-lts-sp4/Dockerfile
+2.17.90-oe2403sp4:
+  path: 2.17.90/24.03-lts-sp4/Dockerfile
