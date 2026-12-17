@@ -24,8 +24,11 @@ DATA_DIR="${TDAI_DATA_DIR:-/data/tdai-memory}"
 WORKDIR=""
 TEST_SESSION_ID=""
 TEST_MARKER=""
+SERVER_PID=""
+SERVER_LOG="/tmp/${APP_NAME}-gateway-test.log"
 
 cleanup() {
+    stop_service
     if [ -n "${WORKDIR}" ] && [ -d "${WORKDIR}" ]; then
         rm -rf "${WORKDIR}"
     fi
@@ -217,6 +220,56 @@ test_data_persistence() {
     printf 'PASS: conversation persisted under %s and vector store exists\n' "${conv_dir}"
 }
 
+start_service() {
+    local attempts=150
+
+    if ! command -v node >/dev/null 2>&1; then
+        fail "node runtime not found in image"
+        return 1
+    fi
+    if [[ ! -f /app/src/gateway/server.ts ]]; then
+        fail "gateway entrypoint not found: /app/src/gateway/server.ts"
+        return 1
+    fi
+
+    (cd /app && exec node --import tsx src/gateway/server.ts) \
+        >"${SERVER_LOG}" 2>&1 &
+    SERVER_PID=$!
+
+    while (( attempts > 0 )); do
+        if ! kill -0 "${SERVER_PID}" 2>/dev/null; then
+            fail "gateway process exited before becoming ready"
+            if [[ -f "${SERVER_LOG}" ]]; then
+                cat "${SERVER_LOG}" >&2 || true
+            fi
+            return 1
+        fi
+        if curl --silent --show-error --fail --max-time 2 --output /dev/null \
+            --header 'Authorization: Bearer tdai-test-token' \
+            --header 'x-tdai-service-id: default' \
+            "${BASE_URL}/health" 2>/dev/null; then
+            printf 'PASS: gateway service is ready on %s\n' "${BASE_URL}"
+            return 0
+        fi
+        sleep 0.2
+        attempts=$((attempts - 1))
+    done
+
+    fail "gateway service did not become ready on ${BASE_URL}"
+    if [[ -f "${SERVER_LOG}" ]]; then
+        cat "${SERVER_LOG}" >&2 || true
+    fi
+    return 1
+}
+
+stop_service() {
+    if [[ -n "${SERVER_PID}" ]] && kill -0 "${SERVER_PID}" 2>/dev/null; then
+        kill "${SERVER_PID}" 2>/dev/null || true
+        wait "${SERVER_PID}" 2>/dev/null || true
+    fi
+    SERVER_PID=""
+}
+
 main() {
     local failures=0
 
@@ -226,9 +279,14 @@ main() {
     }
 
     require_tools || failures=$((failures + 1))
-    test_health || failures=$((failures + 1))
-    test_conversation_roundtrip || failures=$((failures + 1))
-    test_data_persistence || failures=$((failures + 1))
+    if start_service; then
+        test_health || failures=$((failures + 1))
+        test_conversation_roundtrip || failures=$((failures + 1))
+        test_data_persistence || failures=$((failures + 1))
+        stop_service
+    else
+        failures=$((failures + 1))
+    fi
 
     if (( failures > 0 )); then
         printf 'TESTS_FAILED: %s failure(s)\n' "${failures}" >&2
