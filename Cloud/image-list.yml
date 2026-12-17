@@ -52,3 +52,4 @@ images:
   spring-cloud-gateway: spring-cloud-gateway
   spring-cloud-kubernetes: spring-cloud-kubernetes
   spring-cloud-vault: spring-cloud-vault
+  firecracker: firecracker
