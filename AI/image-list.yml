@@ -173,3 +173,4 @@ images:
   mindie-motor: mindie-motor
   tensorflow-serving: tensorflow-serving
   scanpy: scanpy
+  agentenv: agentenv
