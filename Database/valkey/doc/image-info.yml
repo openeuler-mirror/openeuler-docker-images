@@ -1,0 +1,70 @@
+name: valkey
+category: database
+description: Valkey是一个高性能的数据结构服务器，主要提供键值工作负载服务。它支持多种原生数据结构和可扩展的插件系统，用于添加新的数据结构和访问模式。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  valkey镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[9.2.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/valkey/9.2.2/24.03-lts-sp4/Dockerfile) | valkey 9.2.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/valkey:{Tag}
+  ```
+
+usage: |
+  - 启动valkey实例
+
+    ```bash
+    docker run -d --name my-valkey -p 6379:6379 openeuler/valkey:{Tag}
+    ```
+
+  - 使用持久化存储
+
+    创建docker volume，并将数据目录挂载到容器上。
+    ```bash
+    docker volume create valkey_data
+    docker run -d --name my-valkey -p 6379:6379 --volume valkey_data:/data openeuler/valkey:{Tag}
+    ```
+
+  - 连接valkey实例
+
+    ```bash
+    valkey-cli -h 127.0.0.1 -p 6379
+    ```
+
+  - 容器测试
+
+    查看运行日志
+    ```
+    docker logs -f my-valkey
+    ```
+
+    使用shell交互
+    ```
+    docker exec -it my-valkey /bin/bash
+    ```
+
+license: BSD-3-Clause license
+similar_packages:
+  - Redis: Valkey源自开源Redis项目，在Redis变更许可证之前从该项目分支发展而来。
+dependency:
+  - gcc
+  - gcc-c++
+  - make
+  - openssl-devel
+
+homepage: https://github.com/valkey-io/valkey
+upstream:
+  version_url: valkey-io/valkey
+  backend: GitHub
+  version_scheme: RPM
+  version_prefix:
+  version_filter:
