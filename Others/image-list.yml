@@ -157,3 +157,4 @@ images:
   clipkit: clipkit
   django: django
   pcre2: pcre2
+  optee_os: optee_os
