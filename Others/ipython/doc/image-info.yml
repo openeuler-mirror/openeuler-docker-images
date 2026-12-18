@@ -1,0 +1,58 @@
+name: "ipython"
+category: "others"
+description: "IPython 是面向交互式计算的增强 Python shell。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  ipython镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[9.19.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ipython/9.19.1/24.03-lts-sp4/Dockerfile) | IPython 9.19.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/ipython:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/ipython:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/ipython:{Tag} ipython --version
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/ipython:{Tag} ipython -c "print('Hello from IPython')"
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-ipython openeuler/ipython:{Tag} sleep infinity
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-ipython ipython
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-ipython
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-ipython bash
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - N/A
+homepage: "https://ipython.org/"
+upstream:
+  backend: GitHub
+  version_url: "ipython/ipython"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
