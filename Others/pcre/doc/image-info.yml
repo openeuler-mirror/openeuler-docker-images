@@ -46,7 +46,7 @@ usage: |
       ```bash
       	docker exec -it my-pcre2 bash
       ```
-license: "See upstream repository"
+license: "BSD-3-Clause WITH PCRE2-exception"
 similar_packages: []
 dependency:
   - "gcc"
