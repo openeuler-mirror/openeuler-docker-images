@@ -38,7 +38,7 @@ usage: |
       ```bash
       	docker exec -it my-clamav /bin/bash
       ```
-license: "See upstream repository"
+license: "GPL-2.0 license"
 similar_packages: []
 dependency:
   - "shadow-utils"
