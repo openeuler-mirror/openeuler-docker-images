@@ -66,7 +66,7 @@ usage: |
       ```bash
       	docker exec -it my-fcgi bash
       ```
-license: "See upstream repository"
+license: "FastCGI license (Open Market)"
 similar_packages: []
 dependency:
   - "gcc"
