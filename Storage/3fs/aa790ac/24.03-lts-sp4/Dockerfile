@@ -43,16 +43,19 @@ RUN git config --global http.postBuffer 524288000 && \
         ln -sf "$f" "/usr/lib64/clang/18/lib/linux/$(basename $f)" 2>/dev/null || true; \
     done && \
     ln -sf /usr/lib64/clang/18/lib/${ARCH}-openEuler-linux-gnu/libclang_rt.builtins.a /usr/lib64/clang/18/lib/linux/libclang_rt.builtins-${ARCH}.a && \
-    cmake -S /tmp/3fs -B /tmp/3fs/build \
+    JOBS=$(nproc) && \
+    if [ "$JOBS" -lt 8 ]; then JOBS=8; fi && \
+    if [ "$JOBS" -gt 16 ]; then JOBS=16; fi && \
+    cmake -S /tmp/3fs -B /tmp/3fs/build -G Ninja \
         -DCMAKE_CXX_COMPILER=/usr/bin/clang++-18 \
         -DCMAKE_C_COMPILER=/usr/bin/clang-18 \
-        -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+        -DCMAKE_BUILD_TYPE=Release \
         -DCMAKE_EXPORT_COMPILE_COMMANDS=ON \
         -DBUILD_TESTING=OFF \
         -DHF3FS_SHUFFLE_METHOD=g++11 \
-        -DHF3FS_DEPENDENCY_BUILD_JOBS=4 \
-        -DHF3FS_ARROW_BUILD_JOBS=4 && \
-    cmake --build /tmp/3fs/build -j 8 && \
+        -DHF3FS_DEPENDENCY_BUILD_JOBS="$JOBS" \
+        -DHF3FS_ARROW_BUILD_JOBS="$JOBS" && \
+    cmake --build /tmp/3fs/build -j "$JOBS" && \
     mkdir -p /opt/3fs/bin /opt/3fs/etc /opt/3fs/lib /var/log/3fs && \
     cp /tmp/3fs/build/bin/* /opt/3fs/bin/ && \
     cp /tmp/3fs/build/third_party/jemalloc/lib/libjemalloc.so.2 /opt/3fs/lib/ && \
