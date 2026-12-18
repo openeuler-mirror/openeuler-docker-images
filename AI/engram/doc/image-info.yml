@@ -1,0 +1,48 @@
+name: "engram"
+category: "ai"
+description: "Engram 提供条件记忆与可扩展查找相关研究的官方实现。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  engram镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[7299a05-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/engram/7299a05/24.03-lts-sp4/Dockerfile)| Engram 7299a05 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/engram:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/engram:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -itd --name my-engram openeuler/engram:{Tag}
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-engram
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-engram /bin/bash
+      	python3 engram_demo_v1.py
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - "python3-numpy"
+  - "python3-sympy"
+homepage: "https://github.com/deepseek-ai/Engram"
+upstream:
+  backend: GitHub
+  version_url: "deepseek-ai/Engram"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
