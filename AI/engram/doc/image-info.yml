@@ -35,7 +35,7 @@ usage: |
       	docker exec -it my-engram /bin/bash
       	python3 engram_demo_v1.py
       ```
-license: "See upstream repository"
+license: "Apache-2.0 license"
 similar_packages: []
 dependency:
   - "python3-numpy"
