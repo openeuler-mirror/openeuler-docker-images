@@ -72,7 +72,7 @@ usage: |
       	docker run --rm -v "$(pwd)":/work -w /work openeuler/modsecurity:{Tag} \
       	    sh -c 'gcc $(pkg-config --cflags modsecurity) example.c -o example $(pkg-config --libs modsecurity) && ./example'
       ```
-license: "See upstream repository"
+license: "Apache-2.0 license"
 similar_packages: []
 dependency:
   - "gcc"
