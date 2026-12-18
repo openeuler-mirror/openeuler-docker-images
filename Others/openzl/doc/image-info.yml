@@ -47,7 +47,7 @@ usage: |
       ```bash
       	docker exec -it my-openzl bash
       ```
-license: "See upstream repository"
+license: "BSD-3-Clause license"
 similar_packages: []
 dependency:
   - N/A
