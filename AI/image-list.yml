@@ -174,3 +174,4 @@ images:
   tensorflow-serving: tensorflow-serving
   scanpy: scanpy
   memos: memos
+  vllm-omni: vllm-omni

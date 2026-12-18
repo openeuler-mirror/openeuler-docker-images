@@ -1,0 +1,67 @@
+name: vllm-omni
+category: ai
+description: vLLM-Omni是一个扩展vLLM能力的全模态模型推理与服务框架，支持文本、图像、音频、视频和动作数据处理，支持Diffusion Transformers等非自回归架构，并提供异构输出、流水线阶段并行、分布式推理、流式输出和OpenAI兼容API服务。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  vllm-omni镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[0.34.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/vllm-omni/0.34.0/24.03-lts-sp4/Dockerfile) | vLLM-Omni 0.34.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/vllm-omni:{Tag}
+  ```
+
+usage: |
+  用户可根据自身需求选择对应的`{Tag}`。
+
+  - 验证vLLM-Omni版本
+    ```
+    docker run --rm openeuler/vllm-omni:{Tag} python3 -c "import vllm_omni; print(vllm_omni.__version__)"
+    ```
+
+  - 启动OpenAI兼容API服务
+    ```
+    docker run --rm --name my-vllm-omni -p 8091:8091 openeuler/vllm-omni:{Tag} vllm serve Qwen/Qwen2.5-Omni-7B --omni --host 0.0.0.0 --port 8091
+    ```
+    API服务地址为`http://localhost:8091`，健康检查端点位于`http://localhost:8091/health`，模型列表位于`http://localhost:8091/v1/models`。
+
+  - 查看容器日志
+    ```
+    docker logs -f my-vllm-omni
+    ```
+
+  - 进入容器交互式shell
+    ```
+    docker exec -it my-vllm-omni /bin/bash
+    ```
+
+license: Apache-2.0 license
+similar_packages:
+  - name: vLLM
+    description: vLLM是一个高性能、易于使用的大语言模型推理与服务库，vLLM-Omni在其基础上扩展了全模态模型推理与服务能力。
+    homepage: https://github.com/vllm-project/vllm
+dependency:
+  - python3
+  - vllm
+  - torch
+  - transformers
+  - diffusers
+  - accelerate
+  - safetensors
+  - onnxruntime
+
+homepage: https://github.com/vllm-project/vllm-omni
+upstream:
+  version_url: vllm-project/vllm-omni
+  backend: GitHub
+  version_scheme: RPM
+  version_filter: rc
+  version_prefix: v
