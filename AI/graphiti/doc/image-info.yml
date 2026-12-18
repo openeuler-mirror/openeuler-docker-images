@@ -37,7 +37,7 @@ usage: |
       ```bash
       	docker exec -it my-graphiti /bin/bash
       ```
-license: "See upstream repository"
+license: "Apache-2.0 license"
 similar_packages: []
 dependency:
   - "python3"
