@@ -1,0 +1,52 @@
+name: "deepep"
+category: "ai"
+description: "DeepEP 是面向混合专家（MoE）与专家并行的通信库，提供高吞吐、低延迟的 GPU 通信内核，并支持 FP8 等低精度操作。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  deepep镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[1.2.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/deepep/1.2.1/24.03-lts-sp4/Dockerfile)| DeepEP 1.2.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/deepep:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/deepep:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -dit --name my-deepep --gpus all openeuler/deepep:{Tag}
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-deepep
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-deepep /bin/bash
+      	python3 -c "import torch, deep_ep; print(torch.__version__)"
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - "python3"
+  - "python3-pip"
+  - "libgomp"
+  - "libibverbs"
+  - "librdmacm"
+  - "ca-certificates"
+homepage: "https://github.com/deepseek-ai/DeepEP"
+upstream:
+  backend: GitHub
+  version_url: "deepseek-ai/DeepEP"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
