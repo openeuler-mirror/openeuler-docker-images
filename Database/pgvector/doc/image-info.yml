@@ -41,7 +41,7 @@ usage: |
       ```bash
       	docker exec -it my-pgvector /bin/bash
       ```
-license: "See upstream repository"
+license: "PostgreSQL license"
 similar_packages: []
 dependency:
   - "postgresql"
