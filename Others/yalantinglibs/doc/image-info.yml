@@ -1,0 +1,102 @@
+name: yalantinglibs
+category: others
+description: yaLanTingLibs 是一个现代 C++ 工具库集合，目前包含 struct_pack、struct_json、struct_xml、struct_yaml、struct_pb、easylog、coro_rpc、coro_io、coro_http 和 async_simple，未来还会加入更多库。yaLanTingLibs 的目标是为开发者提供非常简单且高性能的现代 C++ 库，帮助快速构建高性能应用。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  yalantinglibs镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.0.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/yalantinglibs/2.0.1/24.03-lts-sp4/Dockerfile) | yaLanTingLibs 2.0.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/yalantinglibs:{Tag}
+  ```
+
+usage: |
+  - 使用交互式Shell运行
+
+    启动一个带交互式Shell的容器，使用yaLanTingLibs编译并运行自己的代码。
+    ```
+    docker run -it --rm --name my-yalantinglibs openeuler/yalantinglibs:{Tag} bash
+    ```
+
+  - 示例代码
+
+    test.cpp
+    ```cpp
+    #include <iostream>
+    #include <vector>
+    #include <ylt/struct_pack.hpp>
+
+    struct person {
+      int64_t id;
+      std::string name;
+      int age;
+      double salary;
+    };
+
+    int main() {
+      person person1{.id = 1, .name = "hello struct pack", .age = 20, .salary = 1024.42};
+      std::vector<char> buffer = struct_pack::serialize(person1);
+      auto person2 = struct_pack::deserialize<person>(buffer);
+      if (!person2) {
+        return 1;
+      }
+      std::cout << person2.value().id << " " << person2.value().name << " "
+                << person2.value().age << " " << person2.value().salary << std::endl;
+      return 0;
+    }
+    ```
+
+  - 编译指令
+
+    使用C++20和线程支持编译程序：
+    ```
+    g++ -std=c++20 -I/usr/local/include test.cpp -pthread -ldl -o test_ylt
+    ```
+
+  - 运行程序
+
+    ```
+    ./test_ylt
+    ```
+
+    预期输出:
+    ```
+    1 hello struct pack 20 1024.42
+    ```
+
+  - 查看容器运行日志
+
+    ```
+    docker logs -f my-yalantinglibs
+    ```
+
+  - 在运行中的容器内获取交互式Shell
+
+    ```
+    docker exec -it my-yalantinglibs /bin/bash
+    ```
+
+license: Apache-2.0
+similar_packages:
+  - protobuf: Google 开发的结构化数据序列化库，struct_pack 在 README 中与 protobuf 进行性能对比
+dependency:
+  - gcc-c++
+  - cmake
+  - make
+
+homepage: https://alibaba.github.io/yalantinglibs/
+upstream:
+  backend: GitHub
+  version_url: alibaba/yalantinglibs
+  version_prefix: lts
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
