@@ -43,7 +43,7 @@ usage: |
       ```bash
       	docker exec -it my-svt-av1 bash
       ```
-license: "See upstream repository"
+license: "BSD-3-Clause-Clear license"
 similar_packages: []
 dependency:
   - N/A
