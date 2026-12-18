@@ -1,0 +1,80 @@
+name: pdfplumber
+category: others
+description: pdfplumber 用于解析 PDF，获取每个文本字符、矩形和线条的详细信息，并支持表格提取和可视化调试。它最适合处理机器生成的 PDF，而非扫描版 PDF，基于 pdfminer.six 构建。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  pdfplumber镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.11.11-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/pdfplumber/0.11.11/24.03-lts-sp4/Dockerfile) | pdfplumber 0.11.11 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/pdfplumber:{Tag}
+  ```
+
+usage: |
+  - 查看 pdfplumber 命令行帮助
+    ```
+    docker run --rm openeuler/pdfplumber:{Tag} pdfplumber --help
+    ```
+
+  - 提取当前目录下 PDF 的信息
+
+    将 PDF 文件（例如 `background-checks.pdf`）放在当前目录并运行：
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/pdfplumber:{Tag} \
+        pdfplumber background-checks.pdf > background-checks.csv
+    ```
+
+    如需输出纯文本，可使用 `--format text`：
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/pdfplumber:{Tag} \
+        pdfplumber background-checks.pdf --format text
+    ```
+
+  - 使用 pdfplumber Python 库
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/pdfplumber:{Tag} \
+        python3 -c 'import pdfplumber; pdf = pdfplumber.open("background-checks.pdf"); print(pdf.pages[0].extract_text()); pdf.close()'
+    ```
+
+  - 启动一个长期运行的容器用于探索
+    ```
+    docker run -d --name my-pdfplumber openeuler/pdfplumber:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-pdfplumber
+    ```
+
+  - 获取交互式 Shell
+    ```
+    docker exec -it my-pdfplumber bash
+    ```
+
+license: MIT
+similar_packages:
+  - pdfminer.six: pdfplumber 的基础依赖，主要专注于解析 PDF、分析布局和对象位置以及提取文本
+  - PyPDF2: 纯 Python 的 PDF 处理库，支持拆分、合并、裁剪和转换页面
+  - pymupdf: 速度更快的 PDF 处理库，可生成和修改 PDF
+  - camelot: 专注于从 PDF 中提取表格的库
+  - tabula-py: 专注于从 PDF 中提取表格的库
+dependency:
+  - pdfminer.six
+  - Pillow
+  - pypdfium2
+homepage: https://github.com/jsvine/pdfplumber
+upstream:
+  backend: GitHub
+  version_url: jsvine/pdfplumber
+  version_prefix: v
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
