@@ -1,0 +1,72 @@
+name: "lmcache-ascend"
+category: "ai"
+description: "LMCache-Ascend 是在昇腾 NPU 上运行 LMCache 的社区维护插件。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  lmcache-ascend镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[0.5.9-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/lmcache-ascend/0.5.9/24.03-lts-sp4/Dockerfile)| LMCache-Ascend 0.5.9 (LMCache 0.5.6, vLLM-Ascend 0.23.0, CANN 9.1.0) on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/lmcache-ascend:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/lmcache-ascend:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -it \
+      		--name my-lmcache-ascend \
+      		--device /dev/davinci0 \
+      		--device /dev/davinci_manager \
+      		--device /dev/devmm_svm \
+      		--device /dev/hisi_hdc \
+      		-v /usr/local/dcmi:/usr/local/dcmi \
+      		-v /usr/local/bin/npu-smi:/usr/local/bin/npu-smi \
+      		-v /usr/local/Ascend/driver/lib64/:/usr/local/Ascend/driver/lib64/ \
+      		-v /usr/local/Ascend/driver/version.info:/usr/local/Ascend/driver/version.info \
+      		-v /etc/ascend_install.info:/etc/ascend_install.info \
+      		-p 8000:8000 \
+      		-e ASCEND_RT_VISIBLE_DEVICES=0 \
+      		-e VLLM_TARGET_DEVICE=npu \
+      		openeuler/lmcache-ascend:{Tag} bash
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-lmcache-ascend
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-lmcache-ascend /bin/bash
+      ```
+    - 常用示例
+      ```bash
+      	python3 -c "import importlib.metadata as m; print(m.version('lmcache')); print(m.version('lmcache-ascend'))"
+      	python3 -c "import lmcache_ascend"
+      ```
+    - 常用示例
+      ```bash
+      	lmcache server \
+      		--chunk-size 128 \
+      		--l1-size-gb 50 \
+      		--eviction-policy LRU
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - N/A
+homepage: "https://github.com/LMCache/LMCache-Ascend"
+upstream:
+  backend: GitHub
+  version_url: "LMCache/LMCache-Ascend"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
