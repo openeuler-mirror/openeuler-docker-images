@@ -46,7 +46,7 @@ usage: |
       ```bash
       	docker exec -it my-gmssl bash
       ```
-license: "See upstream repository"
+license: "Apache-2.0 license"
 similar_packages: []
 dependency:
   - N/A
