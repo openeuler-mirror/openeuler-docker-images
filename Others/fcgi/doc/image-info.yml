@@ -1,0 +1,93 @@
+name: fcgi
+category: others
+description: FastCGI 开发者工具包（FastCGI Developer's Kit），提供 FastCGI 应用开发库和 cgi-fcgi 工具。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  fcgi镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.4.11-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/fcgi/2.4.11/24.03-lts-sp4/Dockerfile) | fcgi 2.4.11 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/fcgi:{Tag}
+  ```
+
+usage: |
+  - 使用交互式Shell运行:
+
+    启动一个带交互式Shell的容器，使用fcgi运行自己的代码。
+    ```
+    docker run -it --rm openeuler/fcgi:{Tag} bash
+    ```
+
+  - 查看已安装的 fcgi 库版本
+
+    ```
+    pkg-config --modversion fcgi
+    ```
+
+  - 编译 FastCGI 应用
+
+    创建 `echo.c` 文件，内容如下：
+    ```
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <fcgi_stdio.h>
+
+    int main(void)
+    {
+        while (FCGI_Accept() >= 0) {
+            printf("Content-type: text/html\r\n"
+                   "\r\n"
+                   "<title>FastCGI echo</title>"
+                   "<h1>FastCGI echo</h1>\n");
+        }
+        return 0;
+    }
+    ```
+
+    编译程序：
+    ```
+    gcc echo.c -o echo $(pkg-config --cflags --libs fcgi)
+    ```
+
+  - 启动一个长期运行的容器以便探索
+
+    ```
+    docker run -d --name my-fcgi openeuler/fcgi:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+
+    ```
+    docker logs -f my-fcgi
+    ```
+
+  - 进入交互式Shell
+
+    ```
+    docker exec -it my-fcgi bash
+    ```
+
+license: Open Market License
+similar_packages:
+  - N/A
+dependency:
+  - libc
+  - gcc
+  - pkg-config
+
+homepage: https://github.com/FastCGI-Archives/fcgi2
+upstream:
+  backend: GitHub
+  version_url: FastCGI-Archives/fcgi2
+  version_prefix: 
+  version_filter: alpha;beta;rc;candidate
+  version_scheme: RPM
