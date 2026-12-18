@@ -1,0 +1,46 @@
+name: "swe-rex"
+category: "ai"
+description: "SWE-ReX 是用于在沙箱 shell 环境中执行命令的运行时接口，支持本地或远程容器等执行环境。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  swe-rex镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  | [1.4.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/swe-rex/1.4.0/24.03-lts-sp4/Dockerfile) | SWE-ReX 1.4.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/swe-rex:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/swe-rex:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name swe-rex -p 8000:8000 openeuler/swe-rex:{Tag} swerex-remote --host 0.0.0.0 --port 8000 --auth-token <token>
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f swe-rex
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it swe-rex /bin/bash
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - "python3"
+homepage: "https://swe-rex.com/latest/"
+upstream:
+  backend: GitHub
+  version_url: "SWE-agent/SWE-ReX"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
