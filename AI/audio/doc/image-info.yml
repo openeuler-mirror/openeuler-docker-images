@@ -42,7 +42,7 @@ usage: |
       ```bash
       	docker exec -it my-audio /bin/bash
       ```
-license: "See upstream repository"
+license: "BSD-2-Clause license"
 similar_packages: []
 dependency:
   - "python3-pip"
