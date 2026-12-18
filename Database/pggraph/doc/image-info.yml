@@ -1,0 +1,61 @@
+name: "pggraph"
+category: "database"
+description: "pgGraph 是 PostgreSQL 图查询扩展，支持图搜索、遍历、最短路径和关系查询。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  pggraph镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.2.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/pggraph/1.2.1/24.03-lts-sp4/Dockerfile) | pgGraph 1.2.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/pggraph:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/pggraph:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name pggraph -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=graph -p 5432:5432 openeuler/pggraph:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker volume create pggraph_data
+      	docker run -d --name pggraph -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=graph -p 5432:5432 --volume pggraph_data:/var/lib/pgsql/data openeuler/pggraph:{Tag}
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec pggraph psql -U postgres -d graph -c "SELECT extname, extversion FROM pg_extension WHERE extname IN ('graph', 'pg_cron');"
+      ```
+    - 常用示例
+      ```bash
+      	psql -h localhost -U postgres -d graph
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f pggraph
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it pggraph /bin/bash
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - "postgresql-${PG_MAJOR}"
+  - "postgresql-${PG_MAJOR}-server"
+  - "shadow-utils"
+homepage: "https://docs.evokoa.com/pggraph/"
+upstream:
+  backend: GitHub
+  version_url: "Evokoa/pgGraph"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
