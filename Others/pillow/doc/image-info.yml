@@ -42,7 +42,7 @@ usage: |
       ```bash
       	docker exec -it my-pillow bash
       ```
-license: "See upstream repository"
+license: "MIT-CMU license"
 similar_packages: []
 dependency:
   - N/A
