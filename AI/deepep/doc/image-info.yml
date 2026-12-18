@@ -35,7 +35,7 @@ usage: |
       	docker exec -it my-deepep /bin/bash
       	python3 -c "import torch, deep_ep; print(torch.__version__)"
       ```
-license: "See upstream repository"
+license: "MIT license"
 similar_packages: []
 dependency:
   - "python3"
