@@ -40,7 +40,7 @@ usage: |
       	make kernelversion
       	file vmlinux
       ```
-license: "See upstream repository"
+license: "GPL-2.0 license"
 similar_packages: []
 dependency:
   - "gcc"
