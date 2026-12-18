@@ -38,7 +38,7 @@ usage: |
       ```bash
       	docker exec my-daft-mmops python3 -c "import mmops, daft, pyarrow; print(daft.__version__, pyarrow.__version__)"
       ```
-license: "See upstream repository"
+license: "Apache-2.0 license"
 similar_packages: []
 dependency:
   - "python3-pip"
