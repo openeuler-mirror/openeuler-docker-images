@@ -1,0 +1,65 @@
+name: "tokenizers"
+category: "ai"
+description: "Tokenizers 提供高性能、通用性强的主流分词器实现。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  tokenizers镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[0.23.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/tokenizers/0.23.3/24.03-lts-sp4/Dockerfile)| tokenizers 0.23.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/tokenizers:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/tokenizers:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-tokenizers openeuler/tokenizers:{Tag} sleep infinity
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/tokenizers:{Tag} python3 -c "import tokenizers; print(tokenizers.__version__)"
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-tokenizers python3
+      ```
+    - 常用示例
+      ```python
+      	from tokenizers import Tokenizer
+      	from tokenizers.models import BPE
+      	from tokenizers.pre_tokenizers import Whitespace
+
+      	tokenizer = Tokenizer(BPE())
+      	tokenizer.pre_tokenizer = Whitespace()
+      	output = tokenizer.encode("Hello, y'all! How are you 😁 ?")
+      	print(output.tokens)
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-tokenizers
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-tokenizers /bin/bash
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - N/A
+homepage: "https://huggingface.co/docs/tokenizers/index"
+upstream:
+  backend: GitHub
+  version_url: "huggingface/tokenizers"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
