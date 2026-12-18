@@ -40,7 +40,7 @@ usage: |
       ```bash
       	docker exec -it my-gigatoken /bin/bash
       ```
-license: "See upstream repository"
+license: "MIT license"
 similar_packages: []
 dependency:
   - "python3-pip"
