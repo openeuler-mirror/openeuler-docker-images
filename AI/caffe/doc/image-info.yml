@@ -28,60 +28,43 @@ usage: |
     docker run -it --rm openeuler/caffe:{Tag} bash
     ```
 
-  - 使用 BVLC Caffe（CPU/GPU）训练 MNIST 上的 LeNet
+  - 运行 Caffe 自检与 CPU 前向/反向基准测试
 
-    - 手动下载 MNIST 数据集（镜像源）
-  
-        进入mnist目录：
-        ```
-        cd /opt/caffe/data/mnist
-        ```
-        
-        从可靠的公开镜像下载文件：
-        ```
-        wget https://ossci-datasets.s3.amazonaws.com/mnist/train-images-idx3-ubyte.gz
-        wget https://ossci-datasets.s3.amazonaws.com/mnist/train-labels-idx1-ubyte.gz
-        wget https://ossci-datasets.s3.amazonaws.com/mnist/t10k-images-idx3-ubyte.gz
-        wget https://ossci-datasets.s3.amazonaws.com/mnist/t10k-labels-idx1-ubyte.gz
-        ```
-      
-        解压文件：
-        ```
-        gzip -d *.gz
-        ```
-    
-    - 转换数据集为 LMDB
-    
-        切换到 Caffe 根目录，然后运行
-        ```
-        cd /opt/caffe
-        ./examples/mnist/create_mnist.sh
-        ```
-        这个脚本会把原始的 MNIST 文件转换为 Caffe 训练所需的 LMDB 格式。
-  
-    - 检查 solver 配置
-        
-        打开 solver 配置文件：
-        ```
-        vi ./examples/mnist/lenet_solver.prototxt
-        ```
-  
-        确保最后一行与你的构建模式匹配：
-        ```
-        solver_mode: CPU   # For CPU-only Caffe builds
-        ```
-        或者:
-        ```
-        solver_mode: GPU   # For Caffe built with CUDA/cuDNN
-        ```
-      
-    - 训练模型
-    
-        执行训练命令：
-        ```
-        ./build/tools/caffe train --solver=examples/mnist/lenet_solver.prototxt
-        ```
-        Caffe 将开始在 MNIST 数据集上训练 LeNet 模型。
+    检查 caffe 二进制是否可用：
+    ```
+    caffe
+    ```
+
+    使用测试脚本中的 smoke net 运行一次前向/反向 benchmark：
+    ```
+    cat > /tmp/smoke_net.prototxt <<'EOF'
+    name: "smoke_test_net"
+    layer {
+      name: "data"
+      type: "Input"
+      top: "data"
+      input_param { shape { dim: 1 dim: 1 dim: 1 dim: 16 } }
+    }
+    layer {
+      name: "fc"
+      type: "InnerProduct"
+      bottom: "data"
+      top: "fc"
+      inner_product_param {
+        num_output: 4
+        weight_filler { type: "xavier" }
+        bias_filler { type: "constant" }
+      }
+    }
+    layer {
+      name: "relu"
+      type: "ReLU"
+      bottom: "fc"
+      top: "fc"
+    }
+    EOF
+    caffe time -model /tmp/smoke_net.prototxt -iterations 1
+    ```
 
 license: BSD 2-Clause license
 similar_packages:
