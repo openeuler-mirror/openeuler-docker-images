@@ -1,0 +1,55 @@
+name: "svt-av1"
+category: "others"
+description: "SVT-AV1 是符合 AV1 标准的开源软件编码器库，面向从点播到实时编解码的广泛应用场景。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  svt-av1镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[4.3.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/svt-av1/4.3.1/24.03-lts-sp4/Dockerfile) | SVT-AV1 4.3.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/svt-av1:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/svt-av1:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/svt-av1:{Tag} SvtAv1EncApp --version
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -v "$PWD":/workspace openeuler/svt-av1:{Tag} \
+      	    SvtAv1EncApp -i input.yuv -w 1920 -h 1080 --crf 30 --preset 11 -b output.ivf
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-svt-av1 openeuler/svt-av1:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-svt-av1
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-svt-av1 bash
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - N/A
+homepage: "https://github.com/AOMediaCodec/SVT-AV1"
+upstream:
+  backend: GitHub
+  version_url: "AOMediaCodec/SVT-AV1"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
