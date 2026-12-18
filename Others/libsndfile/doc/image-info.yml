@@ -1,0 +1,94 @@
+name: "libsndfile"
+category: "others"
+description: "libsndfile 是用于读写采样音频文件的 C 语言库。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  libsndfile镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.2.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/libsndfile/1.2.2/24.03-lts-sp4/Dockerfile) | libsndfile 1.2.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/libsndfile:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/libsndfile:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -it --rm openeuler/libsndfile:{Tag} bash
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/libsndfile:{Tag} pkg-config --modversion sndfile
+      ```
+    - 常用示例
+      ```c
+      	#include <stdio.h>
+      	#include <sndfile.h>
+
+      	int main(void)
+      	{
+      	  SF_INFO info;
+      	  SNDFILE *file;
+      	  short data[100];
+      	  sf_count_t frames;
+
+      	  info.format = 0;
+      	  file = sf_open("example.wav", SFM_READ, &info);
+      	  if (file == NULL)
+      	  {
+      	    fprintf(stderr, "%s\n", sf_strerror(NULL));
+      	    return 1;
+      	  }
+
+      	  printf("rate=%d channels=%d frames=%lld\n",
+      	         info.samplerate, info.channels, (long long) info.frames);
+      	  frames = sf_readf_short(file, data, 100);
+      	  sf_close(file);
+      	  return frames > 0 ? 0 : 1;
+      	}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -v "$(pwd)":/work -w /work openeuler/libsndfile:{Tag} \
+      	    sh -c 'gcc $(pkg-config --cflags sndfile) example.c -o example $(pkg-config --libs sndfile)'
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -v "$(pwd)":/work openeuler/libsndfile:{Tag} sndfile-info /work/example.wav
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-libsndfile openeuler/libsndfile:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-libsndfile
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-libsndfile bash
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - "libsndfile-${VERSION}*"
+  - "libsndfile-devel-${VERSION}*"
+  - "libsndfile-utils-${VERSION}*"
+  - "gcc"
+  - "pkgconf"
+homepage: "https://libsndfile.github.io/libsndfile/"
+upstream:
+  backend: GitHub
+  version_url: "libsndfile/libsndfile"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
