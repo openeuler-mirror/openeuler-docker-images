@@ -1,0 +1,52 @@
+name: "gigatoken"
+category: "ai"
+description: "Gigatoken 是面向语言建模的高速分词器，支持多种 CPU 硬件。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  gigatoken镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[a001507-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/gigatoken/a001507/24.03-lts-sp4/Dockerfile)| Gigatoken a001507 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/gigatoken:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/gigatoken:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run \
+      		--name my-gigatoken \
+      		-itd openeuler/gigatoken:{Tag} bash
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-gigatoken python3 -c 'import gigatoken; tokens = list(gigatoken.pretokenizer(b"Hello, world!")); assert b"".join(tokens) == b"Hello, world!", tokens'
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-gigatoken
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-gigatoken /bin/bash
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - "python3-pip"
+homepage: "https://github.com/marcelroed/gigatoken"
+upstream:
+  backend: GitHub
+  version_url: "marcelroed/gigatoken"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
