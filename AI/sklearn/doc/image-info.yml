@@ -38,7 +38,7 @@ usage: |
       ```bash
       	python3 -c "import importlib.metadata as m; print(m.version('scikit-learn'))"
       ```
-license: "See upstream repository"
+license: "BSD-3-Clause license"
 similar_packages: []
 dependency:
   - N/A
