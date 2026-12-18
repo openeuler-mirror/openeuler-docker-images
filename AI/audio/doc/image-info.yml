@@ -1,0 +1,55 @@
+name: "audio"
+category: "ai"
+description: "torchaudio 将 PyTorch 应用于音频领域，提供 GPU 加速与可训练特征支持。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  audio镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[2.11.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/audio/2.11.1/24.03-lts-sp4/Dockerfile) | torchaudio 2.11.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/audio:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/audio:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -it --name my-audio openeuler/audio:{Tag} python3
+      ```
+    - 常用示例
+      ```python
+      	import torch
+      	import torchaudio
+
+      	print(torch.__version__)
+      	print(torchaudio.__version__)
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs my-audio
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-audio /bin/bash
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - "python3-pip"
+  - "python3-numpy"
+homepage: "https://pytorch.org/audio/2.11/"
+upstream:
+  backend: GitHub
+  version_url: "pytorch/audio"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
