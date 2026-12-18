@@ -1,0 +1,55 @@
+ARG BASE=openeuler/openeuler:24.03-lts-sp4
+FROM ${BASE} AS builder
+
+ARG VERSION=1.3.1
+
+RUN dnf install -y \
+      python3-pip \
+      gcc gcc-c++ \
+      python3-devel \
+      libffi-devel \
+      openssl-devel && \
+    dnf clean all
+
+WORKDIR /build
+
+RUN curl -fSL --connect-timeout 30 --retry 3 --retry-delay 5 \
+      -o opensandbox.tar.gz \
+      https://github.com/opensandbox-group/OpenSandbox/archive/refs/tags/release-${VERSION}.tar.gz && \
+    tar -xzf opensandbox.tar.gz --strip-components=1 && \
+    rm -f opensandbox.tar.gz
+
+RUN SETUPTOOLS_SCM_PRETEND_VERSION=${VERSION} \
+    pip3 install --no-cache-dir --root=/install --prefix=/usr \
+      -i https://pypi.tuna.tsinghua.edu.cn/simple \
+      --extra-index-url https://pypi.org/simple \
+      --retries 5 --timeout 60 \
+      ./server
+
+FROM ${BASE}
+
+ARG VERSION=1.3.1
+
+LABEL author="openEuler CloudNative SIG" description="OpenSandbox lifecycle server for AI agent sandboxes"
+
+ENV SANDBOX_CONFIG_PATH=/etc/opensandbox/config.toml \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY --from=builder /install/usr /usr
+COPY --from=builder /build/server/LICENSE /app/LICENSE
+COPY config.toml /etc/opensandbox/config.toml
+
+RUN mkdir -p /var/lib/opensandbox
+
+EXPOSE 8080
+
+HEALTHCHECK --interval=30s --timeout=10s --start-period=30s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:8080/health || exit 1
+
+USER root
+
+ENTRYPOINT ["opensandbox-server"]
+CMD ["--config", "/etc/opensandbox/config.toml"]
