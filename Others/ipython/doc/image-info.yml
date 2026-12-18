@@ -46,7 +46,7 @@ usage: |
       ```bash
       	docker exec -it my-ipython bash
       ```
-license: "See upstream repository"
+license: "BSD-3-Clause license"
 similar_packages: []
 dependency:
   - N/A
