@@ -42,7 +42,7 @@ usage: |
       ```bash
       	docker exec -it my-ptyprocess bash
       ```
-license: "See upstream repository"
+license: "ISC license"
 similar_packages: []
 dependency:
   - "python3-ptyprocess-${VERSION}"
