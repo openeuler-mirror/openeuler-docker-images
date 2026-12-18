@@ -1,0 +1,78 @@
+name: playwright
+category: cloud
+description: Playwright 是一个用于 Web 自动化和测试的框架。它通过单一 API 驱动 Chromium、Firefox 和 WebKit，可用于测试、脚本以及 AI 智能体工具。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  playwright镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.66.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/playwright/1.66.1/24.03-lts-sp4/Dockerfile) | Playwright 1.66.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/playwright:{Tag}
+  ```
+
+usage: |
+  - 使用交互式 shell 运行容器
+
+    ```
+    docker run -it --rm --ipc=host openeuler/playwright:{Tag} /bin/bash
+    ```
+
+  - 查看已安装的 Playwright 版本
+
+    ```
+    docker run --rm openeuler/playwright:{Tag} playwright --version
+    ```
+
+  - 在当前工作目录中运行 Playwright 测试
+
+    ```
+    docker run --rm --ipc=host -v $(pwd):/workspace -w /workspace openeuler/playwright:{Tag} npx playwright test
+    ```
+
+  - 启动 Playwright Server 并连接到该服务
+
+    ```
+    docker run -d --name playwright-server -p 3000:3000 --init --ipc=host openeuler/playwright:{Tag} playwright run-server --port 3000 --host 0.0.0.0
+    ```
+
+    在测试中连接到该服务：
+
+    ```
+    PW_TEST_CONNECT_WS_ENDPOINT=ws://127.0.0.1:3000/ npx playwright test
+    ```
+
+  - 查看 Playwright Server 容器的日志
+
+    ```
+    docker logs playwright-server
+    ```
+
+  - 进入运行中的 Playwright Server 容器打开 shell
+
+    ```
+    docker exec -it playwright-server /bin/bash
+    ```
+
+license: Apache-2.0 license
+similar_packages:
+  - N/A
+dependency:
+  - nodejs
+  - npm
+
+homepage: https://github.com/microsoft/playwright
+upstream:
+  version_url: microsoft/playwright
+  version_prefix: v
+  version_filter: alpha;beta;rc;canary;next
+  backend: GitHub
+  version_scheme: RPM
