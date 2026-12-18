@@ -1,0 +1,62 @@
+name: "perftest"
+category: "hpc"
+description: "perftest 是基于 uverbs 的性能微基准测试集合，用于带宽、延迟与功能测试。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  perftest镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[26.10.10-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/perftest/26.10.10/24.03-lts-sp4/Dockerfile)| Perftest 26.10.10 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/perftest:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/perftest:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -it --name my-perftest openeuler/perftest:{Tag}
+      ```
+    - 常用示例
+      ```bash
+      	ib_send_bw --version
+      ```
+    - 常用示例
+      ```bash
+      	ib_send_bw --help
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm --network host openeuler/perftest:{Tag} ib_send_bw
+      	docker run --rm --network host openeuler/perftest:{Tag} ib_send_bw <server IP address>
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-perftest
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-perftest bash
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - "libibverbs"
+  - "librdmacm"
+  - "libibumad"
+  - "pciutils"
+homepage: "https://github.com/linux-rdma/perftest"
+upstream:
+  backend: GitHub
+  version_url: "linux-rdma/perftest"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
