@@ -1,0 +1,81 @@
+name: "abseil-cpp"
+category: "others"
+description: "Abseil 是开源的 C++ 基础库集合，提供常用基础组件。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  abseil-cpp镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[20260817.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/abseil-cpp/20260817.0/24.03-lts-sp4/Dockerfile) | abseil-cpp 20260817.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/abseil-cpp:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/abseil-cpp:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -it --rm openeuler/abseil-cpp:{Tag} bash
+      ```
+    - 常用示例
+      ```cpp
+      	#include <iostream>
+      	#include <string>
+      	#include <vector>
+      	#include "absl/strings/str_join.h"
+
+      	int main() {
+      	  std::vector<std::string> v = {"foo", "bar", "baz"};
+      	  std::string s = absl::StrJoin(v, "-");
+      	  std::cout << "Joined string: " << s << "\n";
+      	  return 0;
+      	}
+      ```
+    - 常用示例
+      ```cmake
+      	cmake_minimum_required(VERSION 3.16)
+      	project(absl_example CXX)
+      	set(CMAKE_CXX_STANDARD 17)
+      	find_package(absl REQUIRED)
+      	add_executable(absl_example main.cc)
+      	target_link_libraries(absl_example absl::strings)
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -v "$(pwd)":/work -w /work openeuler/abseil-cpp:{Tag} \
+      	  bash -c "cmake -S . -B build && cmake --build build && ./build/absl_example"
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-abseil-cpp openeuler/abseil-cpp:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-abseil-cpp
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-abseil-cpp /bin/bash
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "gcc-c++"
+  - "make"
+  - "cmake"
+homepage: "https://abseil.io/"
+upstream:
+  backend: GitHub
+  version_url: "abseil/abseil-cpp"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
