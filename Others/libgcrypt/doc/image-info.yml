@@ -42,7 +42,7 @@ usage: |
       ```bash
       	docker exec -it my-libgcrypt bash
       ```
-license: "See upstream repository"
+license: "LGPL-2.1-or-later license"
 similar_packages: []
 dependency:
   - "gcc"
