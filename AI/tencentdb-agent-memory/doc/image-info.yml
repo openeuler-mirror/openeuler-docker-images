@@ -1,0 +1,57 @@
+name: "tencentdb-agent-memory"
+category: "ai"
+description: "TencentDB Agent Memory 的 MemoryCore 提供面向智能体的记忆与元数据存储及 API。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  tencentdb-agent-memory镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[2.0.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/tencentdb-agent-memory/2.0.4/24.03-lts-sp4/Dockerfile) | TencentDB Agent Memory 2.0.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/tencentdb-agent-memory:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/tencentdb-agent-memory:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-tencentdb-agent-memory \
+      	  -p 8420:8420 \
+      	  -e TDAI_LLM_API_KEY="your-api-key" \
+      	  -e TDAI_LLM_BASE_URL="https://api.openai.com/v1" \
+      	  -e TDAI_LLM_MODEL="gpt-4o-mini" \
+      	  -v memory-core-data:/data/tdai-memory \
+      	  openeuler/tencentdb-agent-memory:{Tag}
+      ```
+    - 常用示例
+      ```bash
+      	curl http://127.0.0.1:8420/health
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-tencentdb-agent-memory
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-tencentdb-agent-memory /bin/bash
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - "ca-certificates"
+  - "curl"
+homepage: "https://tencentdb-agent-memory.com/"
+upstream:
+  backend: GitHub
+  version_url: "TencentCloud/TencentDB-Agent-Memory"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
