@@ -42,7 +42,7 @@ usage: |
       ```bash
       	docker exec -it my-qperf bash
       ```
-license: "See upstream repository"
+license: "GPL-2.0 license"
 similar_packages: []
 dependency:
   - "libibverbs"
