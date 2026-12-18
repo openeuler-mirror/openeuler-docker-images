@@ -1,0 +1,71 @@
+name: "linux"
+category: "others"
+description: "Linux 内核是 Linux 操作系统的核心，负责管理硬件、系统资源与进程。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  linux镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[7.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/linux/7.3/24.03-lts-sp4/Dockerfile) | Linux 7.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/linux:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/linux:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-linux openeuler/linux:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs my-linux
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-linux bash
+      ```
+    - 常用示例
+      ```bash
+      	cd /opt/linux-7.3
+      	make kernelversion
+      	file vmlinux
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "make"
+  - "binutils"
+  - "bc"
+  - "bison"
+  - "flex"
+  - "openssl"
+  - "openssl-devel"
+  - "elfutils-libelf-devel"
+  - "perl"
+  - "gawk"
+  - "git"
+  - "patch"
+  - "diffutils"
+  - "findutils"
+  - "tar"
+  - "gzip"
+  - "bzip2"
+  - "xz"
+  - "cpio"
+homepage: "https://github.com/torvalds/linux"
+upstream:
+  backend: GitHub
+  version_url: "torvalds/linux"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
