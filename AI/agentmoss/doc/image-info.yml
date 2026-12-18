@@ -40,7 +40,7 @@ usage: |
       ```bash
       	docker exec my-agentmoss cat /home/agentmoss/.config/agentmoss/auth_token
       ```
-license: "See upstream repository"
+license: "MIT license"
 similar_packages: []
 dependency:
   - "shadow-utils"
