@@ -1,0 +1,60 @@
+name: "pcre"
+category: "others"
+description: "PCRE2 是重新设计的 Perl 兼容正则表达式库，提供全新的 API。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  pcre镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[10.50-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/pcre/10.50/24.03-lts-sp4/Dockerfile) | pcre 10.50 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/pcre:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/pcre:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/pcre:{Tag} pcre2-config --version
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/pcre:{Tag} pcre2-config --cflags --libs8
+      ```
+    - 启动容器
+      ```bash
+      	echo 'abc 123 def 456' | docker run --rm -i openeuler/pcre:{Tag} pcre2grep -o '[0-9]+'
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-pcre2 openeuler/pcre:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-pcre2
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-pcre2 bash
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "make"
+  - "pkgconf"
+homepage: "https://www.pcre.org/"
+upstream:
+  backend: GitHub
+  version_url: "PCRE2Project/pcre2"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
