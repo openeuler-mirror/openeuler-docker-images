@@ -1,0 +1,100 @@
+name: gozstd
+category: others
+description: gozstd - go wrapper for zstd，提供 zstd 的 Go 语言封装，内置未经修改的上游 zstd 源码，支持块与流式压缩/解压以及字典压缩。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  gozstd镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.28.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/gozstd/1.28.1/24.03-lts-sp4/Dockerfile) | gozstd 1.28.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/gozstd:{Tag}
+  ```
+
+usage: |
+  - 查看镜像内安装的 gozstd 版本
+  ```
+  docker run --rm openeuler/gozstd:{Tag} cat /usr/local/share/gozstd/VERSION
+  ```
+
+  - 启动交互式容器编译并运行示例
+
+  在容器内创建 go.mod 和 main.go：
+  ```
+  docker run -it --rm openeuler/gozstd:{Tag} bash
+  ```
+  在容器内执行：
+  ```
+  mkdir -p /tmp/demo && cd /tmp/demo
+  cat > go.mod <<'EOF'
+  module example.com/demo
+
+  go 1.24
+
+  require github.com/valyala/gozstd v1.28.1
+
+  replace github.com/valyala/gozstd => /usr/local/src/gozstd
+  EOF
+  cat > main.go <<'EOF'
+  package main
+
+  import (
+      "fmt"
+
+      "github.com/valyala/gozstd"
+  )
+
+  func main() {
+      data := []byte("hello gozstd")
+      compressed := gozstd.Compress(nil, data)
+      decompressed, err := gozstd.Decompress(nil, compressed)
+      if err != nil {
+          panic(err)
+      }
+      fmt.Println(string(decompressed))
+  }
+  EOF
+  go run .
+  ```
+  预期输出：
+  ```
+  hello gozstd
+  ```
+
+  - 启动常驻容器用于调试
+  ```
+  docker run -d --name my-gozstd openeuler/gozstd:{Tag} sleep infinity
+  ```
+
+  - 查看容器日志
+  ```
+  docker logs -f my-gozstd
+  ```
+
+  - 进入运行中的容器
+  ```
+  docker exec -it my-gozstd bash
+  ```
+
+license: MIT license
+similar_packages:
+  - klauspost/compress: Go 语言的高性能压缩库，包含 zstd 实现。
+  - DataDog/zstd: zstd 的 Go 语言绑定。
+dependency:
+  - zstd
+
+homepage: https://github.com/valyala/gozstd
+upstream:
+  backend: GitHub
+  version_url: valyala/gozstd
+  version_prefix: v
+  version_filter: alpha;beta;rc;candidate
+  version_scheme: RPM
