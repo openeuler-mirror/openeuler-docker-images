@@ -1,0 +1,64 @@
+name: "python-pptx"
+category: "others"
+description: "python-pptx 是用于创建、读取和更新 PowerPoint（.pptx）文件的 Python 库。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  python-pptx镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[1.0.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/python-pptx/1.0.2/24.03-lts-sp4/Dockerfile) | python-pptx 1.0.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/python-pptx:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/python-pptx:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/python-pptx:{Tag} python3 -c "import pptx; print(pptx.__version__)"
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -v "$PWD":/workspace -w /workspace openeuler/python-pptx:{Tag} python3 -c "
+      	from pptx import Presentation
+      	prs = Presentation()
+      	title_slide_layout = prs.slide_layouts[0]
+      	slide = prs.slides.add_slide(title_slide_layout)
+      	title = slide.shapes.title
+      	subtitle = slide.placeholders[1]
+      	title.text = 'Hello, World!'
+      	subtitle.text = 'python-pptx was here!'
+      	prs.save('test.pptx')
+      	"
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-python-pptx openeuler/python-pptx:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-python-pptx
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-python-pptx python3
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - N/A
+homepage: "https://python-pptx.readthedocs.io/en/latest/"
+upstream:
+  backend: GitHub
+  version_url: "scanny/python-pptx"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
