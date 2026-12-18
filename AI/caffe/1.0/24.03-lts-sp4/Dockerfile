@@ -37,8 +37,7 @@ RUN yum install -y \
         openblas-devel \
         patch \
         doxygen \
-        ghostscript \
-        texlive && \
+        ghostscript && \
     yum clean all
 
 ENV CAFFE_ROOT=/opt/caffe
@@ -65,9 +64,9 @@ RUN cd $CAFFE_ROOT && \
     cmake -DCPU_ONLY=1 -Dpython_version=3 -DPYTHON_EXECUTABLE=/usr/bin/python3 .. && \
     make -j"$(nproc)"
 
-ENV PYCAFFE_ROOT $CAFFE_ROOT/python
-ENV PYTHONPATH $PYCAFFE_ROOT:$PYTHONPATH
-ENV PATH $CAFFE_ROOT/build/tools:$PYCAFFE_ROOT:$PATH
+ENV PYCAFFE_ROOT=${CAFFE_ROOT}/python
+ENV PYTHONPATH=${PYCAFFE_ROOT}${PYTHONPATH:+:${PYTHONPATH}}
+ENV PATH=${CAFFE_ROOT}/build/tools:${PYCAFFE_ROOT}:${PATH}
 RUN echo "$CAFFE_ROOT/build/lib" >> /etc/ld.so.conf.d/caffe.conf && ldconfig
 
 WORKDIR /workspace
