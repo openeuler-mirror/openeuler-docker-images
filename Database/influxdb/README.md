@@ -18,6 +18,7 @@ The tag of each `influxdb` docker image is consist of the version of `influxdb` 
 |    Tag   |  Currently  |   Architectures  |
 |----------|-------------|------------------|
 |[3.12.3-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Database/influxdb/3.12.3/24.03-lts-sp4/Dockerfile) | influxdb 3.12.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[3.12.4-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Database/influxdb/3.12.4/24.03-lts-sp4/Dockerfile) | influxdb 3.12.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[3.12.2-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Database/influxdb/3.12.2/24.03-lts-sp4/Dockerfile) | influxdb 3.12.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[3.12.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/influxdb/3.12.1/24.03-lts-sp4/Dockerfile) | influxdb 3.12.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[3.12.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/influxdb/3.12.0/24.03-lts-sp4/Dockerfile) | influxdb 3.12.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
