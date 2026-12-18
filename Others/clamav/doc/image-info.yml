@@ -1,0 +1,50 @@
+name: "clamav"
+category: "others"
+description: "ClamAV 是用于检测木马、病毒、恶意软件等威胁的开源反病毒引擎。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  clamav镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[1.5.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/clamav/1.5.5/24.03-lts-sp4/Dockerfile) | ClamAV 1.5.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/clamav:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/clamav:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-clamav -p 3310:3310 openeuler/clamav:{Tag}
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-clamav clamdscan --ping 1
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-clamav
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-clamav /bin/bash
+      ```
+license: "See upstream repository"
+similar_packages: []
+dependency:
+  - "shadow-utils"
+homepage: "https://www.clamav.net/"
+upstream:
+  backend: GitHub
+  version_url: "Cisco-Talos/clamav"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
