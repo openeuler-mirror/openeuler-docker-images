@@ -29,7 +29,7 @@ RUN if [ ${TARGETARCH} = "amd64" ]; then \
     curl -fSL ${FLANNEL_URL} -o flannel.tar.gz && \
     tar -xzf flannel.tar.gz && \
     cd flannel-* && \
-    CGO_ENABLED=${CGOFLAG} go build && \
+    CGO_ENABLED=${CGOFLAG} go build -ldflags "-X github.com/flannel-io/flannel/pkg/version.Version=v${VERSION}" && \
     cp flannel /usr/bin/ && \
     cd /app && \
     rm -rf flannel-* flannel.tar.gz && \
