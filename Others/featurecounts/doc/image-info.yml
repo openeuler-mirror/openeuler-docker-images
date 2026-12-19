@@ -1,0 +1,64 @@
+name: featurecounts
+category: others
+description: RustQC 是一套用 Rust 编写的快速测序数据质量控制工具，编译为单个静态二进制文件且无运行时依赖；它包含与 featureCounts 兼容的基因水平读段计数和生物类型汇总功能。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  featurecounts镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.0.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/featurecounts/1.0.0/24.03-lts-sp4/Dockerfile) | featurecounts 1.0.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/featurecounts:{Tag}
+  ```
+
+usage: |
+  - 查看 RustQC 命令行帮助
+    ```
+    docker run --rm openeuler/featurecounts:{Tag} rustqc --help
+    ```
+
+  - 运行与 featureCounts 兼容的读段计数
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/featurecounts:{Tag} \
+        rustqc rna sample.markdup.bam --gtf genes.gtf --tools featurecounts -p -o results
+    ```
+
+  - 启动用于探索的长期运行容器
+    ```
+    docker run -d --name my-featurecounts openeuler/featurecounts:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-featurecounts
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-featurecounts bash
+    ```
+
+license: GPL-3.0-or-later license
+similar_packages:
+  - Subread featureCounts: Subread 软件包中的读段计数程序，可将比对后的读段分配给基因、外显子和启动子等基因组特征
+  - RSeQC: 用于 RNA-seq 质量控制与分析的软件包
+  - Qualimap: 用于 RNA-seq 质量控制的工具
+  - preseq: 用于估计文库复杂度的工具
+dependency:
+  -
+
+homepage: https://seqeralabs.github.io/RustQC/
+upstream:
+  backend: GitHub
+  version_url: seqeralabs/RustQC
+  version_prefix: v
+  version_filter: alpha;beta;rc
+  version_scheme: RPM
