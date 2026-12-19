@@ -1,0 +1,61 @@
+name: pypdf
+category: others
+description: pypdf 是一个免费开源的纯 Python PDF 库，支持拆分、合并、裁剪和转换 PDF 文件页面，还可以为 PDF 文件添加自定义数据、查看选项和密码，并提取 PDF 中的文本和元数据。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  pypdf镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[7.4.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/pypdf/7.4.2/24.03-lts-sp4/Dockerfile)| pypdf 7.4.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/pypdf:{Tag}
+  ```
+
+usage: |
+  - 查看已安装的 pypdf 版本
+    ```
+    docker run --rm openeuler/pypdf:{Tag} python3 -c "import pypdf; print(pypdf.__version__)"
+    ```
+
+  - 使用 pypdf 读取当前目录下的 PDF 文件
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/pypdf:{Tag} python3 -c "from pypdf import PdfReader; print(len(PdfReader('example.pdf').pages))"
+    ```
+
+  - 启动一个常驻容器用于探索
+    ```
+    docker run -d --name my-pypdf openeuler/pypdf:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-pypdf
+    ```
+
+  - 进入交互式 Shell
+    ```
+    docker exec -it my-pypdf bash
+    ```
+
+license: BSD-3-Clause
+similar_packages:
+  -
+
+dependency:
+  -
+
+homepage: https://github.com/py-pdf/pypdf
+upstream:
+  backend: GitHub
+  version_url: py-pdf/pypdf
+  version_prefix: 
+  version_filter: rc;alpha;beta
+  version_scheme: RPM
