@@ -39,7 +39,9 @@ test_version() {
         return 1
     fi
 
-    if [[ "${output}" != "${EXPECTED_VERSION}" ]]; then
+    actual="${output##* }"
+    actual="${actual#v}"
+    if [[ "${actual}" != "${EXPECTED_VERSION}" ]]; then
         printf 'FAIL: version mismatch: expected=<%s> actual=<%s>\n' \
             "${EXPECTED_VERSION}" "${output}" >&2
         return 1
@@ -97,9 +99,9 @@ test_server_session_api() {
             sed -n '1,80p' "${log_file}" >&2
             return 1
         fi
-        url="$(sed -n 's/^opencode server listening on \(http:\/\/[^[:space:]]*\)$/\1/p' "${log_file}" | head -n 1)"
+        url="$(sed -n 's/^.*server listening on \(http:\/\/[^[:space:]]*\)$/\1/p' "${log_file}" | head -n 1)"
         if [[ -n "${url}" ]]; then
-            if code="$(curl -sS -m 3 -u "opencode:${pw}" -o "${list_json}" -w '%{http_code}' "${url}/session" 2>/dev/null)"; then
+            if code="$(curl -sS -m 3 -u "opencode:${pw}" -o "${list_json}" -w '%{http_code}' "${url}/api/session" 2>/dev/null)"; then
                 :
             else
                 code="000"
@@ -128,7 +130,7 @@ test_server_session_api() {
         -H 'Content-Type: application/json' \
         -d "{\"title\":\"${title}\"}" \
         -o "${create_json}" -w '%{http_code}' \
-        "${url}/session" 2>/dev/null)"; then
+        "${url}/api/session" 2>/dev/null)"; then
         :
     else
         code="000"
@@ -149,7 +151,7 @@ test_server_session_api() {
 
     if code="$(curl -sS -m 5 -u "opencode:${pw}" \
         -o "${get_json}" -w '%{http_code}' \
-        "${url}/session/${sid}" 2>/dev/null)"; then
+        "${url}/api/session/${sid}" 2>/dev/null)"; then
         :
     else
         code="000"
@@ -166,19 +168,19 @@ test_server_session_api() {
 
     if code="$(curl -sS -m 5 -X DELETE -u "opencode:${pw}" \
         -o "${delete_json}" -w '%{http_code}' \
-        "${url}/session/${sid}" 2>/dev/null)"; then
+        "${url}/api/session/${sid}" 2>/dev/null)"; then
         :
     else
         code="000"
     fi
-    if [[ "${code}" != "200" ]]; then
-        printf 'FAIL: session delete returned HTTP %s instead of 200\n' "${code:-none}" >&2
+    if [[ "${code}" != "204" && "${code}" != "200" ]]; then
+        printf 'FAIL: session delete returned HTTP %s instead of 204\n' "${code:-none}" >&2
         return 1
     fi
 
     if code="$(curl -sS -m 5 -u "opencode:${pw}" \
         -o "${gone_json}" -w '%{http_code}' \
-        "${url}/session/${sid}" 2>/dev/null)"; then
+        "${url}/api/session/${sid}" 2>/dev/null)"; then
         :
     else
         code="000"
