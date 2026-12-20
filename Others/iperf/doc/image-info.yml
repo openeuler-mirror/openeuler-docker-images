@@ -14,6 +14,7 @@ tags: |
   |[3.19-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/iperf/3.19/24.03-lts-sp1/Dockerfile)| iperf 3.19 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
   |[3.19.1-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/iperf/3.19.1/24.03-lts-sp1/Dockerfile)| iperf 3.19.1 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
   |[3.22.1-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/iperf/3.22.1/24.03-lts-sp1/Dockerfile)| iperf 3.22.1 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
+  |[3.22.2-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/iperf/3.22.2/24.03-lts-sp1/Dockerfile)| iperf 3.22.2 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
   |[3.19.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/iperf/3.19.1/24.03-lts-sp4/Dockerfile)| iperf 3.19.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 download: |
