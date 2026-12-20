@@ -74,7 +74,8 @@ test_debug_paths() {
         "cache ${WORK_DIR}/cache/opencode" \
         "config ${WORK_DIR}/config/opencode" \
         "state ${WORK_DIR}/state/opencode" \
-        "tmp ${WORK_DIR}/tmp/opencode"; do
+        "tmp ${WORK_DIR}/tmp/opencode" \
+        "db ${WORK_DIR}/data/opencode/opencode.db"; do
         key="${line%% *}"
         expected_dir="${line#* }"
         if ! printf '%s\n' "${out}" | awk -v k="${key}" -v v="${expected_dir}" '$1 == k && $2 == v { found = 1 } END { exit !found }'; then
@@ -83,7 +84,7 @@ test_debug_paths() {
     done
 
     line_count="$(printf '%s\n' "${out}" | awk 'NF > 0 { n++ } END { print n + 0 }')"
-    if [[ -n "${missing}" || "${line_count}" -ne 9 ]]; then
+    if [[ -n "${missing}" || "${line_count}" -ne 10 ]]; then
         printf 'FAIL: debug paths unexpected output (missing:%s lines=%s):\n%s\n' \
             "${missing}" "${line_count}" "${out}" >&2
         return 1
@@ -123,15 +124,11 @@ test_debug_config() {
         return 1
     fi
 
-    if ! node -e '
-const fs = require("fs")
-const cfg = JSON.parse(fs.readFileSync(process.argv[1], "utf8"))
-if (cfg.model !== "testprovider/testmodel" || cfg.username !== "fixture-user") {
-  console.error("resolved config mismatch: " + JSON.stringify({ model: cfg.model, username: cfg.username }))
-  process.exit(1)
-}
-' "${config_file}"; then
-        printf 'FAIL: debug config did not resolve project configuration\n' >&2
+    if ! grep -Eq '"providerID"[[:space:]]*:[[:space:]]*"testprovider"' "${config_file}" \
+        || ! grep -Eq '"model"[[:space:]]*:[[:space:]]*"testmodel"' "${config_file}" \
+        || ! grep -Eq '"username"[[:space:]]*:[[:space:]]*"fixture-user"' "${config_file}"; then
+        printf 'FAIL: debug config did not resolve project configuration:\n%s\n' \
+            "$(<"${config_file}")" >&2
         return 1
     fi
 
