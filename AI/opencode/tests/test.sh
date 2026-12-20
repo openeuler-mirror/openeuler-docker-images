@@ -43,7 +43,10 @@ test_version() {
         return 1
     fi
 
-    if [[ "${out}" != "${EXPECTED_VERSION}" ]]; then
+    local actual_version="${out}"
+    actual_version="${actual_version#${APP_BIN} }"
+    actual_version="${actual_version#v}"
+    if [[ "${actual_version}" != "${EXPECTED_VERSION}" ]]; then
         printf 'FAIL: version mismatch: expected=<%s> actual=<%s> stderr=<%s>\n' \
             "${EXPECTED_VERSION}" "${out}" "${err}" >&2
         return 1
