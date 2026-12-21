@@ -1,9 +1,18 @@
 ARG BASE=openeuler/openeuler:24.03-lts-sp4
 FROM ${BASE}
+# autopilot: refresh dnf metadata
+RUN rm -rf /var/cache/dnf /var/cache/yum \
+    && (dnf clean all 2>/dev/null || yum clean all 2>/dev/null || true) \
+    && mkdir -p /etc/dnf \
+    && (grep -qxF skip_if_unavailable=True /etc/dnf/dnf.conf 2>/dev/null \
+        || echo skip_if_unavailable=True >> /etc/dnf/dnf.conf)
 
 ARG VERSION=5.12.4
 ARG BRANCH=v${VERSION}
 ARG TARGETARCH
+ARG SLICER_COMMIT=4e21c19d8360242d88d6ca2490bf52400441b8e1
+ARG CTKAPPLAUNCHER_COMMIT=b273435e5c244e213c3b53040aae468a2d51d39c
+ARG TBB_COMMIT=f1862f38f83568d96e814e469ab61f88336cc595
 
 RUN yum install -y \
         git gcc g++ make cmake patch \
@@ -25,6 +34,26 @@ COPY build-CTKAppLauncher.sh /opt/
 COPY slicer-arm64.patch /opt/
 
 WORKDIR /opt/
-RUN ./build-CTKAppLauncher.sh && \
+RUN git init /opt/CTKAppLauncher && \
+    git -C /opt/CTKAppLauncher remote add origin https://github.com/commontk/AppLauncher && \
+    git -C /opt/CTKAppLauncher fetch --depth 1 origin ${CTKAPPLAUNCHER_COMMIT} && \
+    git -C /opt/CTKAppLauncher checkout --detach FETCH_HEAD && \
+    git init /opt/tbb && \
+    git -C /opt/tbb remote add origin https://github.com/uxlfoundation/oneTBB.git && \
+    git -C /opt/tbb fetch --depth 1 origin ${TBB_COMMIT} && \
+    git -C /opt/tbb checkout --detach FETCH_HEAD && \
+    git init /opt/Slicer && \
+    git -C /opt/Slicer remote add origin https://github.com/Slicer/Slicer && \
+    git -C /opt/Slicer fetch origin ${SLICER_COMMIT} && \
+    git -C /opt/Slicer checkout --detach FETCH_HEAD && \
+    ./build-CTKAppLauncher.sh && \
     ./build-tbb.sh && \
-    ./build-Slicer.sh ${BRANCH} /opt/slicer-arm64.patch
+    if [ "$TARGETARCH" = "arm64" ]; then \
+        ./build-Slicer.sh ${BRANCH} /opt/slicer-arm64.patch; \
+    else \
+        ./build-Slicer.sh ${BRANCH}; \
+    fi && \
+    cd /opt/Slicer-Release/Slicer-build && \
+    QT_QPA_PLATFORM=offscreen QT_XCB_FORCE_SOFTWARE_OPENGL=1 LIBGL_ALWAYS_SOFTWARE=1 \
+        ./Slicer --no-main-window --disable-modules --ignore-slicerrc \
+        --python-code "import slicer; exit(0 if slicer.app.applicationVersion.startswith('5.12.4') else 1)"
