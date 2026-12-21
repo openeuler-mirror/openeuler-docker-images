@@ -56,6 +56,8 @@ test_version() {
 
     line="${out%%$'\n'*}"
     line="${line%$'\r'}"
+    line="${line#opencode }"
+    line="${line#v}"
     if [[ "${line}" != "${EXPECTED_VERSION}" ]]; then
         printf 'FAIL: version mismatch: expected=<%s> actual=<%s>\n' \
             "${EXPECTED_VERSION}" "${line:0:200}" >&2
