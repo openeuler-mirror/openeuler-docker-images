@@ -121,13 +121,13 @@ test_serve_session() {
 
     (
         cd "${workspace}" || exit 1
-        run_opencode serve --hostname 127.0.0.1 --port 0
+        OPENCODE_SERVER_PASSWORD="opencode-test-password" run_opencode serve --hostname 127.0.0.1 --port 0
     ) >"${server_log}" 2>&1 &
     SERVER_PID=$!
 
     url=""
     for ((i = 0; i < 30; i++)); do
-        if grep -q 'opencode server listening on http://127.0.0.1:' "${server_log}" 2>/dev/null; then
+        if grep -q 'server listening on http://127.0.0.1:' "${server_log}" 2>/dev/null; then
             url="$(grep -m1 -o 'http://127.0.0.1:[0-9]*' "${server_log}")"
             break
         fi
@@ -147,9 +147,10 @@ test_serve_session() {
 
     if ! create_raw="$(
         curl -sS --max-time 10 \
+            -u 'opencode:opencode-test-password' \
             -H 'Content-Type: application/json' \
             -X POST --data '{"title":"kunpeng-test-session"}' \
-            -w $'\n%{http_code}' "${url}/session" 2>&1
+            -w $'\n%{http_code}' "${url}/api/session" 2>&1
     )"; then
         printf 'FAIL: POST /session request failed: %s\n' "${create_raw:0:200}" >&2
         return 1
