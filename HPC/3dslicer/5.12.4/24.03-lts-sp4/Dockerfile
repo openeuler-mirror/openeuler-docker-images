@@ -48,11 +48,7 @@ RUN git init /opt/CTKAppLauncher && \
     git -C /opt/Slicer checkout --detach FETCH_HEAD && \
     ./build-CTKAppLauncher.sh && \
     ./build-tbb.sh && \
-    if [ "$TARGETARCH" = "arm64" ]; then \
-        ./build-Slicer.sh ${BRANCH} /opt/slicer-arm64.patch; \
-    else \
-        ./build-Slicer.sh ${BRANCH}; \
-    fi && \
+    ./build-Slicer.sh ${BRANCH} /opt/slicer-arm64.patch && \
     cd /opt/Slicer-Release/Slicer-build && \
     QT_QPA_PLATFORM=offscreen QT_XCB_FORCE_SOFTWARE_OPENGL=1 LIBGL_ALWAYS_SOFTWARE=1 \
         ./Slicer --no-main-window --disable-modules --ignore-slicerrc \
