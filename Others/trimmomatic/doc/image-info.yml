@@ -1,0 +1,59 @@
+name: trimmomatic
+category: others
+description: Trimmomatic 是一个基于 Java 的 Illumina NGS 测序数据处理和修剪工具，由 Usadel 实验室开发，支持单端和双端读段处理。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  trimmomatic镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.42-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/trimmomatic/0.42/24.03-lts-sp4/Dockerfile) | Trimmomatic 0.42 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/trimmomatic:{Tag}
+  ```
+
+usage: |
+  - 查看 Trimmomatic 版本
+    ```
+    docker run --rm openeuler/trimmomatic:{Tag} -version
+    ```
+
+  - 对当前目录中的数据进行单端修剪
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/trimmomatic:{Tag} SE input.fq.gz output.fq.gz ILLUMINACLIP:TruSeq3-SE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+    ```
+
+  - 启动 Trimmomatic 容器
+    ```
+    docker run -it --name my-trimmomatic --entrypoint /bin/bash openeuler/trimmomatic:{Tag}
+    ```
+
+  - 查看容器运行日志
+    ```
+    docker logs -f my-trimmomatic
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-trimmomatic /bin/bash
+    ```
+
+license: GPL-3.0 license
+similar_packages:
+  - N/A
+dependency:
+  - openjdk
+homepage: http://www.usadellab.org/cms/?page=trimmomatic
+upstream:
+  backend: GitHub
+  version_url: usadellab/Trimmomatic
+  version_prefix: v
+  version_filter: alpha;beta;rc
+  version_scheme: RPM
