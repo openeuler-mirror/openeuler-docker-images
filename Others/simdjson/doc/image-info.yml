@@ -1,0 +1,104 @@
+name: simdjson
+category: others
+description: simdjson 是一个高性能的 JSON 解析库，利用常见的 SIMD 指令和微并行算法，解析 JSON 的速度是 RapidJSON 的 4 倍、JSON for Modern C++ 的 25 倍。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  simdjson镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[5.5.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/simdjson/5.5.0/24.03-lts-sp4/Dockerfile) | simdjson 5.5.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/simdjson:{Tag}
+  ```
+
+usage: |
+  - 拉取镜像
+
+    根据需求选择对应的 `{Tag}`。
+    ```
+    docker pull openeuler/simdjson:{Tag}
+    ```
+
+  - 使用交互式Shell运行
+
+    ```
+    docker run -it --rm openeuler/simdjson:{Tag} bash
+    ```
+
+  - 快速开始
+
+    以下示例取自上游 README 的 Quick Start。镜像已安装 `simdjson.h` 头文件和 `libsimdjson` 共享库，可直接针对已安装的库编译该程序。
+
+    quickstart.cpp
+
+    ```
+    #include <iostream>
+    #include "simdjson.h"
+    using namespace simdjson;
+    int main(void) {
+        ondemand::parser parser;
+        padded_string json = padded_string::load("twitter.json");
+        ondemand::document tweets = parser.iterate(json);
+        std::cout << uint64_t(tweets["search_metadata"]["count"]) << " results." << std::endl;
+    }
+    ```
+
+    创建示例 `twitter.json` 文件，编译并运行程序：
+
+    ```
+    printf '{"search_metadata":{"count":100}}\n' > twitter.json
+    g++ -std=c++17 -o quickstart quickstart.cpp -lsimdjson
+    ./quickstart
+    ```
+
+    预期输出：
+    ```
+    100 results.
+    ```
+
+  - 查看已安装的 simdjson 库版本
+
+    ```
+    pkg-config --modversion simdjson
+    ```
+
+  - 启动常驻容器以便探索
+
+    ```
+    docker run -d --name my-simdjson openeuler/simdjson:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+
+    ```
+    docker logs my-simdjson
+    ```
+
+  - 进入运行中的容器
+
+    ```
+    docker exec -it my-simdjson bash
+    ```
+
+license: Apache License 2.0 and MIT License
+similar_packages:
+  - RapidJSON: 快速的 C++ JSON 解析器/生成器，同时支持 SAX 和 DOM 风格的 API。
+  - JSON for Modern C++: 现代的 C++ JSON 库。
+dependency:
+  - gcc-c++
+  - make
+homepage: https://github.com/simdjson/simdjson
+upstream:
+  backend: GitHub
+  version_url: simdjson/simdjson
+  version_prefix: v
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
