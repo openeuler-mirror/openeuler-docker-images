@@ -43,6 +43,8 @@ RUN ln -sf /opt/python27/bin/python2.7 /usr/local/bin/python2 && \
     REV=$(git rev-parse --short=7 HEAD) && \
     DATE=$(git show -s --format=%cd --date=format:%d/%m/%Y HEAD) && \
     printf "pkginfo = ((13, 0, 0), '%s', 'default', '%s', 'default', 0, [])\n" "$REV" "$DATE" > bibpyt/pkginfo.py && \
+    sed -i "/^int ReadGraphL(graph_t \*, int \*, int \*, int \*, int \*, int \*);/i #ifdef _HAVE_METIS" bibc/renum/onmetl.c && \
+    sed -i "/idx_t \*, int \*, idx_t \*, idx_t \*, int \*, int \*, double \*);/a #endif" bibc/renum/onmetl.c && \
     ./waf configure -p --prefix=/usr/local --disable-metis && \
     ./waf build -p && \
     { ./waf install -p || { test -x /usr/local/bin/aster && /usr/local/bin/aster --version; }; }
