@@ -1,0 +1,88 @@
+name: "openxla"
+category: "others"
+description: "XLA（Accelerated Linear Algebra）是一个开源的机器学习（ML）编译器，适用于 GPU、CPU 和 ML 加速器。XLA 编译器从 PyTorch、TensorFlow 和 JAX 等主流机器学习框架中接收模型，并对其进行优化，以便在不同硬件平台（包括 GPU、CPU 和 ML 加速器）上实现高性能执行。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  openxla镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[98aa813-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/openxla/98aa813/24.03-lts-sp4/Dockerfile) | XLA 98aa813 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/openxla:{Tag}
+  ```
+
+usage: |
+  - 拉取镜像
+
+    根据需求选择对应的 `{Tag}`。
+    ```
+    docker pull openeuler/openxla:{Tag}
+    ```
+
+  - 以交互式 Shell 运行容器
+
+    ```
+    docker run -it --rm openeuler/openxla:{Tag} bash
+    ```
+
+  - 构建 CPU 后端的 XLA
+
+    镜像中的 XLA 源码（commit 98aa813）已使用 Bazelisk 1.22.0 和 Bazel 8.8.2 预配置为 CPU 后端。
+
+    ```
+    bazel build --spawn_strategy=sandboxed --test_output=all //xla/...
+    ```
+
+  - 重新配置并构建 GPU/CUDA 后端的 XLA
+
+    ```
+    python3 ./configure.py --backend=CUDA
+    bazel build --spawn_strategy=sandboxed --test_output=all //xla/...
+    ```
+
+  - 启动常驻容器以便探索
+
+    ```
+    docker run -d --name my-openxla openeuler/openxla:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+
+    ```
+    docker logs -f my-openxla
+    ```
+
+  - 进入运行中的容器
+
+    ```
+    docker exec -it my-openxla /bin/bash
+    ```
+
+license: "Apache-2.0"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "gcc-c++"
+  - "make"
+  - "cmake"
+  - "python3"
+  - "python3-devel"
+  - "git"
+  - "java-11-openjdk-devel"
+  - "openssl-devel"
+  - "zlib-devel"
+homepage: "https://openxla.org/"
+upstream:
+  backend: GitHub
+  version_url: "openxla/xla"
+  version_prefix:
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
