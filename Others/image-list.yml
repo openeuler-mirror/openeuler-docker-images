@@ -163,3 +163,4 @@ images:
   optee_os: optee_os
   ptyprocess: ptyprocess
   pillow: pillow
+  libsndfile: libsndfile
