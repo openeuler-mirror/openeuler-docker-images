@@ -34,7 +34,11 @@ COPY build-CTKAppLauncher.sh /opt/
 COPY slicer-arm64.patch /opt/
 
 WORKDIR /opt/
-RUN git init /opt/CTKAppLauncher && \
+RUN sed -i \
+        -e 's|  -DBUILD_TESTING:BOOL=OFF \\|  -DBUILD_TESTING:BOOL=OFF \\\n  -DSlicer_USE_SYSTEM_QT:BOOL=ON \\|' \
+        -e 's|Reserve 8 GiB per compiler job|Reserve 2 GiB per compiler job|' \
+        /opt/build-Slicer.sh && \
+    git init /opt/CTKAppLauncher && \
     git -C /opt/CTKAppLauncher remote add origin https://github.com/commontk/AppLauncher && \
     git -C /opt/CTKAppLauncher fetch --depth 1 origin ${CTKAPPLAUNCHER_COMMIT} && \
     git -C /opt/CTKAppLauncher checkout --detach FETCH_HEAD && \
@@ -52,4 +56,4 @@ RUN git init /opt/CTKAppLauncher && \
     cd /opt/Slicer-Release/Slicer-build && \
     QT_QPA_PLATFORM=offscreen QT_XCB_FORCE_SOFTWARE_OPENGL=1 LIBGL_ALWAYS_SOFTWARE=1 \
         ./Slicer --no-main-window --disable-modules --ignore-slicerrc \
-        --python-code "import slicer; exit(0 if slicer.app.applicationVersion.startswith('5.12.4') else 1)"
+        --python-code "import re, slicer; exit(0 if re.fullmatch(r'5\.12\.4(-[0-9]{4}-[0-9]{2}-[0-9]{2})?', slicer.app.applicationVersion) else 1)"

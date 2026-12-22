@@ -44,6 +44,9 @@ usage: |
     export LIBGL_ALWAYS_SOFTWARE=1
     export QT_QPA_PLATFORM=xcb
     ./Slicer
+
+    # 无界面版本检查（与测试脚本 test_version 一致）
+    /opt/Slicer-Release/Slicer-build/Slicer --version
     ```
 
 license: Security policy
