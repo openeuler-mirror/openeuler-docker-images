@@ -174,3 +174,12 @@ images:
   tensorflow-serving: tensorflow-serving
   scanpy: scanpy
   memos: memos
+  daft-mmops: daft-mmops
+  graphiti: graphiti
+  agentenv: agentenv
+  fastokens: fastokens
+  swe-agent: swe-agent
+  cubesandbox: cubesandbox
+  purplellama: purplellama
+  gigatoken: gigatoken
+  swe-rex: swe-rex

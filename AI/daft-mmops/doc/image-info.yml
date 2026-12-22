@@ -1,0 +1,50 @@
+name: "daft-mmops"
+category: "ai"
+description: "daft-mmops 是面向 Daft 的多模态数据处理算子库，便于复用与组合。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  daft-mmops镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[376a436-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/daft-mmops/376a436/24.03-lts-sp4/Dockerfile)| daft-mmops 376a436 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/daft-mmops:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/daft-mmops:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -dit --name my-daft-mmops openeuler/daft-mmops:{Tag} bash
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-daft-mmops
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-daft-mmops /bin/bash
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec my-daft-mmops python3 -c "import mmops, daft, pyarrow; print(daft.__version__, pyarrow.__version__)"
+      ```
+license: "Apache-2.0 license"
+similar_packages: []
+dependency:
+  - "python3-pip"
+homepage: "https://github.com/daft-engine/daft-mmops"
+upstream:
+  backend: GitHub
+  version_url: "daft-engine/daft-mmops"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

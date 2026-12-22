@@ -24,6 +24,7 @@ Design notes:
 | Tags | Currently | Architectures |
 |--|--|--|
 | [2.2.1-oe2403sp4](2.2.1/24.03-lts-sp4/Dockerfile) | mem0ai 2.2.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+| [3.3.1-oe2403sp4](3.3.1/24.03-lts-sp4/Dockerfile) | mem0ai 3.3.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 

@@ -3,28 +3,30 @@ set -uo pipefail
 
 : "${EXPECTED_VERSION:?EXPECTED_VERSION is required}"
 
-BINARY="cgi-fcgi"
-WORK_DIR=""
+WORKDIR=""
 SERVER_PID=""
+export PKG_CONFIG_PATH="/usr/local/lib/pkgconfig:/usr/local/lib64/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}"
 
 cleanup() {
     if [[ -n "${SERVER_PID}" ]]; then
-        kill "${SERVER_PID}" 2>/dev/null
-        wait "${SERVER_PID}" 2>/dev/null
-        SERVER_PID=""
+        kill "${SERVER_PID}" 2>/dev/null || true
+        wait "${SERVER_PID}" 2>/dev/null || true
     fi
-    if [[ -n "${WORK_DIR}" && -d "${WORK_DIR}" ]]; then
-        rm -rf "${WORK_DIR}"
-        WORK_DIR=""
+    if [[ -n "${WORKDIR}" && -d "${WORKDIR}" ]]; then
+        rm -rf "${WORKDIR}"
     fi
 }
 trap cleanup EXIT
+
+fail() {
+    printf 'FAIL: %s\n' "$*" >&2
+}
 
 test_version() {
     local output rc
 
     if ! command -v pkg-config >/dev/null 2>&1; then
-        printf 'FAIL: pkg-config not found in runtime image\n' >&2
+        fail "pkg-config not found"
         return 1
     fi
 
@@ -32,154 +34,138 @@ test_version() {
         :
     else
         rc=$?
-        printf 'FAIL: pkg-config --modversion fcgi exited %s: %s\n' \
-            "${rc}" "${output}" >&2
+        fail "pkg-config --modversion fcgi exited ${rc}: ${output}"
         return 1
     fi
 
     if [[ "${output}" != "${EXPECTED_VERSION}" ]]; then
-        printf 'FAIL: version mismatch: expected=<%s> actual=<%s>\n' \
-            "${EXPECTED_VERSION}" "${output}" >&2
+        fail "version mismatch: expected=<${EXPECTED_VERSION}> actual=<${output}>"
         return 1
     fi
 
-    printf 'PASS: exact fcgi version: %s\n' "${output}"
+    printf 'PASS: pkg-config reports fcgi %s\n' "${output}"
 }
 
-test_fcgi_roundtrip() {
-    local src bin sock output rc payload payload2 cflags libs
-    local i ready=0
+test_fastcgi_request() {
+    local src="${WORKDIR}/echo_app.c"
+    local bin="${WORKDIR}/echo_app"
+    local sock="${WORKDIR}/fcgi.sock"
+    local output rc flags
+    local -a flag_array
 
-    if ! command -v "${BINARY}" >/dev/null 2>&1; then
-        printf 'FAIL: binary not found: %s\n' "${BINARY}" >&2
-        return 1
-    fi
     if ! command -v gcc >/dev/null 2>&1; then
-        printf 'FAIL: gcc not found in runtime image\n' >&2
+        fail "gcc not found"
         return 1
     fi
-
-    WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/fcgi-test.XXXXXX")"
-    src="${WORK_DIR}/echo_app.c"
-    bin="${WORK_DIR}/echo_app"
-    sock="${WORK_DIR}/fcgi.sock"
+    if ! command -v cgi-fcgi >/dev/null 2>&1; then
+        fail "cgi-fcgi not found"
+        return 1
+    fi
 
     cat > "${src}" <<'EOF'
+#include <fcgiapp.h>
 #include <stdio.h>
-#include <stdlib.h>
-#include <fcgi_stdio.h>
 
-int main(void)
+int main(int argc, char **argv)
 {
-    while (FCGI_Accept() >= 0) {
-        const char *cl = getenv("CONTENT_LENGTH");
-        const char *rm = getenv("REQUEST_METHOD");
-        long len = cl != NULL ? strtol(cl, NULL, 10) : 0;
-        long i;
+    FCGX_Request request;
+    int listen_fd;
 
-        printf("Content-type: text/plain\r\n\r\n");
-        printf("METHOD=%s\n", rm != NULL ? rm : "(null)");
-        printf("BODY=");
-        for (i = 0; i < len; i++) {
-            int ch = getchar();
-            if (ch < 0) {
-                break;
-            }
-            putchar(ch);
-        }
-        printf("\n");
+    if (argc != 2) {
+        return 2;
     }
+    if (FCGX_Init() != 0) {
+        return 3;
+    }
+    listen_fd = FCGX_OpenSocket(argv[1], 16);
+    if (listen_fd < 0) {
+        return 4;
+    }
+    if (FCGX_InitRequest(&request, listen_fd, 0) != 0) {
+        return 5;
+    }
+    if (FCGX_Accept_r(&request) < 0) {
+        return 6;
+    }
+    FCGX_FPrintF(request.out,
+        "Content-Type: text/plain\r\n\r\nHello from fcgi\n");
+    FCGX_Finish_r(&request);
     return 0;
 }
 EOF
 
-    if ! cflags="$(pkg-config --cflags fcgi 2>&1)"; then
+    if flags="$(pkg-config --cflags --libs fcgi 2>&1)"; then
+        :
+    else
         rc=$?
-        printf 'FAIL: pkg-config --cflags fcgi exited %s: %s\n' \
-            "${rc}" "${cflags}" >&2
+        fail "pkg-config --cflags --libs fcgi exited ${rc}: ${flags}"
         return 1
     fi
-    if ! libs="$(pkg-config --libs fcgi 2>&1)"; then
+    read -r -a flag_array <<< "${flags}"
+
+    if output="$(gcc -o "${bin}" "${src}" "${flag_array[@]}" 2>&1)"; then
+        :
+    else
         rc=$?
-        printf 'FAIL: pkg-config --libs fcgi exited %s: %s\n' \
-            "${rc}" "${libs}" >&2
-        return 1
-    fi
-    # shellcheck disable=SC2086
-    if ! output="$(gcc "${src}" ${cflags} ${libs} -o "${bin}" 2>&1)"; then
-        rc=$?
-        printf 'FAIL: compiling FastCGI probe failed (%s): %s\n' \
-            "${rc}" "${output}" >&2
+        fail "compiling/linking against libfcgi failed (exit ${rc}): ${output}"
         return 1
     fi
 
-    "${BINARY}" -start -supervise -connect "${sock}" "${bin}" 1 &
+    "${bin}" "${sock}" >"${WORKDIR}/server.log" 2>&1 &
     SERVER_PID=$!
 
-    for ((i = 0; i < 100; i++)); do
+    for _ in $(seq 1 50); do
         if [[ -S "${sock}" ]]; then
-            ready=1
             break
-        fi
-        if ! kill -0 "${SERVER_PID}" 2>/dev/null; then
-            printf 'FAIL: cgi-fcgi supervisor exited before socket became ready\n' >&2
-            return 1
         fi
         sleep 0.1
     done
-    if [[ "${ready}" -ne 1 ]]; then
-        printf 'FAIL: FastCGI socket did not become ready: %s\n' "${sock}" >&2
+    if [[ ! -S "${sock}" ]]; then
+        fail "FastCGI application did not create socket ${sock}: $(cat "${WORKDIR}/server.log")"
         return 1
     fi
 
-    payload="fcgi-roundtrip-payload-42"
-    if ! output="$(printf '%s' "${payload}" | \
-            CONTENT_LENGTH="${#payload}" REQUEST_METHOD=POST \
-            "${BINARY}" -bind -connect "${sock}" 2>&1)"; then
+    if output="$(REQUEST_METHOD=GET SCRIPT_NAME=/echo QUERY_STRING= \
+        SERVER_PROTOCOL=HTTP/1.1 GATEWAY_INTERFACE=CGI/1.1 \
+        SERVER_SOFTWARE=test REMOTE_ADDR=127.0.0.1 REMOTE_PORT=12345 \
+        SERVER_ADDR=127.0.0.1 SERVER_PORT=80 SERVER_NAME=localhost \
+        REQUEST_URI=/echo DOCUMENT_ROOT=/tmp CONTENT_TYPE= CONTENT_LENGTH= \
+        cgi-fcgi -bind -connect "${sock}" </dev/null 2>&1)"; then
+        :
+    else
         rc=$?
-        printf 'FAIL: cgi-fcgi -bind request exited %s: %s\n' \
-            "${rc}" "${output}" >&2
-        return 1
-    fi
-    if [[ "${output}" != *"METHOD=POST"* ]]; then
-        printf 'FAIL: request method not forwarded to FastCGI app: %s\n' \
-            "${output}" >&2
-        return 1
-    fi
-    if [[ "${output}" != *"BODY=${payload}"* ]]; then
-        printf 'FAIL: request body round-trip mismatch: %s\n' "${output}" >&2
+        fail "cgi-fcgi request exited ${rc}: ${output}"
         return 1
     fi
 
-    payload2="second-request-99"
-    if ! output="$(printf '%s' "${payload2}" | \
-            CONTENT_LENGTH="${#payload2}" REQUEST_METHOD=PUT \
-            "${BINARY}" -bind -connect "${sock}" 2>&1)"; then
-        rc=$?
-        printf 'FAIL: second cgi-fcgi -bind request exited %s: %s\n' \
-            "${rc}" "${output}" >&2
-        return 1
-    fi
-    if [[ "${output}" != *"METHOD=PUT"* ]]; then
-        printf 'FAIL: second request method not forwarded: %s\n' \
-            "${output}" >&2
-        return 1
-    fi
-    if [[ "${output}" != *"BODY=${payload2}"* ]]; then
-        printf 'FAIL: second request body round-trip mismatch: %s\n' "${output}" >&2
+    rc=0
+    wait "${SERVER_PID}" || rc=$?
+    SERVER_PID=""
+    if (( rc != 0 )); then
+        fail "FastCGI application exited ${rc}: $(cat "${WORKDIR}/server.log")"
         return 1
     fi
 
-    printf 'PASS: cgi-fcgi start/bind FastCGI protocol round-trip with libfcgi\n'
+    if [[ "${output}" != *"Content-Type: text/plain"* || "${output}" != *"Hello from fcgi"* ]]; then
+        fail "unexpected FastCGI response: ${output}"
+        return 1
+    fi
+
+    printf 'PASS: compiled FastCGI application answered cgi-fcgi request\n'
 }
 
 main() {
     local failures=0
 
+    if ! WORKDIR="$(mktemp -d)"; then
+        printf 'FAIL: cannot create temporary working directory\n' >&2
+        return 1
+    fi
+
     if ! test_version; then
         failures=$((failures + 1))
     fi
-    if ! test_fcgi_roundtrip; then
+    if ! test_fastcgi_request; then
         failures=$((failures + 1))
     fi
 

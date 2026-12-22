@@ -19,6 +19,7 @@ The tag of each `protobuf` docker image is consist of the version of `protobuf` 
 |----------|-------------|------------------|
 |[36.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/protobuf/36.2/24.03-lts-sp4/Dockerfile) | protobuf 36.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[37.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/protobuf/37.0/24.03-lts-sp4/Dockerfile) | protobuf 37.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[37.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/protobuf/37.1/24.03-lts-sp4/Dockerfile) | protobuf 37.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[36.0-rc2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/protobuf/36.0-rc2/24.03-lts-sp4/Dockerfile) | protobuf 36.0-rc2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage

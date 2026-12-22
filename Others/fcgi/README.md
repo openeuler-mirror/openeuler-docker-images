@@ -1,6 +1,6 @@
 # Quick reference
 
-- The official fcgi docker image.
+- The official FastCGI Developer's Kit (fcgi) docker image.
 
 - Maintained by: [openEuler CloudNative SIG](https://gitcode.com/openeuler/cloudnative).
 
@@ -9,20 +9,17 @@
 # fcgi | openEuler
 Current fcgi docker images are built on the [openEuler](https://repo.openeuler.org/). This repository is free to use and exempted from per-user rate limits.
 
-FastCGI Developer's Kit
+FastCGI Developer's Kit. This repository are a fork from the original fastcgi sdk from [FastCGI.com](https://fastcgi-archives.github.io/) that are now down, the new place of FastCGI.com are at https://fastcgi-archives.github.io/.
 
-Copyright (c) 1996 Open Market, Inc.
-
-This repository are a fork from the original fastcgi sdk from [FastCGI.com](https://fastcgi-archives.github.io/) that are now down, the new place of FastCGI.com are at https://fastcgi-archives.github.io/.
-
-Learn more on [fcgi2](https://fastcgi-archives.github.io/fcgi2/).
+Learn more on [FastCGI.com Archives](https://fastcgi-archives.github.io/).
 
 # Supported tags and respective Dockerfile links
 The tag of each `fcgi` docker image is consist of the version of `fcgi` and the version of basic image. The details are as follows
 
-|    Tag   |  Currently  |   Architectures  |
-|----------|-------------|------------------|
+| Tag | Currently | Architectures |
+|-----|-----------|---------------|
 |[2.4.11-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/fcgi/2.4.11/24.03-lts-sp4/Dockerfile) | fcgi 2.4.11 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2.4.9-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/fcgi/2.4.9/24.03-lts-sp4/Dockerfile) | fcgi 2.4.9 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` based on their requirements.
@@ -33,41 +30,44 @@ In this usage, users can select the corresponding `{Tag}` based on their require
 	docker pull openeuler/fcgi:{Tag}
 	```
 
-- Run with an interactive shell
+- Check the installed fcgi version
 
 	```bash
-	docker run -it --rm openeuler/fcgi:{Tag} bash
+	docker run --rm openeuler/fcgi:{Tag} pkg-config --modversion fcgi
 	```
 
-- Check the installed fcgi library version
+- Compile and run a program linked against libfcgi
 
-	```bash
-	pkg-config --modversion fcgi
-	```
+	Create a file named `hello.c` in the current directory:
 
-- Compile a FastCGI application
-
-	Create a file named `echo.c` with the following content:
 	```c
+	#include <fcgiapp.h>
 	#include <stdio.h>
-	#include <stdlib.h>
-	#include <fcgi_stdio.h>
 
 	int main(void)
 	{
-	    while (FCGI_Accept() >= 0) {
-	        printf("Content-type: text/html\r\n"
-	               "\r\n"
-	               "<title>FastCGI echo</title>"
-	               "<h1>FastCGI echo</h1>\n");
+	    FCGX_Request request;
+
+	    if (FCGX_Init() != 0) {
+	        return 1;
+	    }
+	    if (FCGX_InitRequest(&request, 0, 0) != 0) {
+	        return 1;
+	    }
+	    while (FCGX_Accept_r(&request) >= 0) {
+	        FCGX_FPrintF(request.out,
+	            "Content-Type: text/plain\r\n\r\nHello, FastCGI!\n");
+	        FCGX_Finish_r(&request);
 	    }
 	    return 0;
 	}
 	```
 
-	Compile the program:
+	Compile it inside the container:
+
 	```bash
-	gcc echo.c -o echo $(pkg-config --cflags --libs fcgi)
+	docker run --rm -v "$(pwd)":/work -w /work openeuler/fcgi:{Tag} \
+	    sh -c 'gcc hello.c -o hello $(pkg-config --cflags --libs fcgi)'
 	```
 
 - Start a long-running container for exploration
