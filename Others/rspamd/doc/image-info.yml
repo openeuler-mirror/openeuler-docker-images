@@ -1,0 +1,74 @@
+name: rspamd
+category: others
+description: Rspamd 是一个高级垃圾邮件过滤系统和邮件处理框架，能够通过正则表达式、统计分析和自定义服务（如 URL 黑名单）等多种规则对邮件进行评估。每封邮件都会由 Rspamd 分析并给出判定结果，可供 MTA 进一步处理（例如拒绝邮件或添加表示垃圾邮件的特殊头部），同时提供 DKIM 签名等附加信息。Rspamd 还可以作为 Milter 使用，与 Postfix、Sendmail 等常见 MTA 系统直接交互。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  rspamd镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[4.3.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/rspamd/4.3.4/24.03-lts-sp4/Dockerfile) | rspamd 4.3.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/rspamd:{Tag}
+  ```
+
+usage: |
+  - 拉取 `openeuler/rspamd` 镜像
+    ```
+    docker pull openeuler/rspamd:{Tag}
+    ```
+
+  - 启动 rspamd 实例
+    ```
+    docker run -d --name my-rspamd -p 11332:11332 -p 11333:11333 -p 11334:11334 -v rspamd_data:/var/lib/rspamd openeuler/rspamd:{Tag}
+    ```
+
+  - 容器启动参数
+
+    |    Parameter   |  Description  |
+    |----------------|---------------|
+    | `-p 11332:11332` | 通过`localhost:11332`暴露代理 worker |
+    | `-p 11333:11333` | 通过`localhost:11333`暴露普通扫描 worker |
+    | `-p 11334:11334` | 通过`localhost:11334`暴露控制器 worker |
+    | `-v rspamd_data:/var/lib/rspamd` | 使用`rspamd_data`卷持久化 rspamd 数据 |
+
+  - 查看容器运行日志
+    ```
+    docker logs -f my-rspamd
+    ```
+
+  - 使用shell交互
+    ```
+    docker exec -it my-rspamd /bin/bash
+    ```
+
+license: Apache-2.0
+similar_packages:
+  - SpamAssassin: 另一个开源的垃圾邮件过滤系统，Rspamd 官方文档提供从 SpamAssassin 迁移到 Rspamd 的指南。
+dependency:
+  - glib2
+  - pcre2
+  - sqlite
+  - libicu
+  - openssl-libs
+  - zlib
+  - libsodium
+  - libarchive
+  - luajit
+  - libunwind
+  - binutils
+  - libatomic
+  - shadow
+
+homepage: https://rspamd.com
+upstream:
+  version_url: rspamd/rspamd
+  backend: GitHub
+  version_scheme: RPM

@@ -172,3 +172,4 @@ images:
   gozstd: gozstd
   pypdf: pypdf
   curl: curl
+  rspamd: rspamd
