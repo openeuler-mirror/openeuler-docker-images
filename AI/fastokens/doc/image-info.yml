@@ -1,0 +1,54 @@
+name: "fastokens"
+category: "ai"
+description: "fastokens 是面向大语言模型使用的高速 BPE 分词器。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  fastokens镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[0.3.7-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/fastokens/0.3.7/24.03-lts-sp4/Dockerfile)| fastokens 0.3.7 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/fastokens:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/fastokens:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-fastokens openeuler/fastokens:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-fastokens
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-fastokens /bin/bash
+      ```
+    - 常用示例
+      ```bash
+      	python3 -c "import importlib.metadata as m; import fastokens; print(m.version('fastokens')); print(fastokens.Tokenizer)"
+      ```
+    - 常用示例
+      ```bash
+      	python3 -c "from fastokens._native import Tokenizer; tokenizer = Tokenizer.from_model('deepseek-ai/DeepSeek-V3.2'); print(tokenizer.encode('A very long prompt that is now lightning fast.').ids)"
+      ```
+license: "Apache-2.0 license"
+similar_packages: []
+dependency:
+  - N/A
+homepage: "https://github.com/crusoecloud/fastokens"
+upstream:
+  backend: GitHub
+  version_url: "crusoecloud/fastokens"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

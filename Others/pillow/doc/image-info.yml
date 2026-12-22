@@ -1,0 +1,54 @@
+name: "pillow"
+category: "others"
+description: "Pillow 是 Python 图像处理库，为 Python 解释器增加图像处理能力。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  pillow镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[13.0.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/pillow/13.0.0/24.03-lts-sp4/Dockerfile) | Pillow 13.0.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/pillow:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/pillow:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/pillow:{Tag} python3 -c "import PIL; print(PIL.__version__)"
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -v "$PWD":/workspace -w /workspace openeuler/pillow:{Tag} python3 -c "from PIL import Image; Image.new('RGB', (128, 128), 'red').save('example.png')"
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-pillow openeuler/pillow:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-pillow
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-pillow bash
+      ```
+license: "MIT-CMU license"
+similar_packages: []
+dependency:
+  - N/A
+homepage: "https://pillow.readthedocs.io/"
+upstream:
+  backend: GitHub
+  version_url: "python-pillow/Pillow"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

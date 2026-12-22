@@ -1,0 +1,60 @@
+name: "optee_os"
+category: "others"
+description: "OP-TEE OS 是 OP-TEE 项目安全侧的可信执行环境操作系统实现。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  optee_os镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[4.11.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/optee_os/4.11.0/24.03-lts-sp4/Dockerfile) | optee_os 4.11.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/optee_os:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/optee_os:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -it --rm openeuler/optee_os:{Tag}
+      ```
+    - 常用示例
+      ```bash
+      	cd /opt/optee_os
+      	make -j$(nproc) PLATFORM=vexpress-qemu_armv8a CFG_USER_TA_TARGETS=ta_arm64
+      ```
+    - 启动容器
+      ```bash
+      	docker run -dit --name optee_os openeuler/optee_os:{Tag}
+      	docker logs optee_os
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it optee_os bash
+      ```
+license: "BSD-2-Clause license"
+similar_packages: []
+dependency:
+  - "git"
+  - "gcc"
+  - "gcc-c++"
+  - "make"
+  - "findutils"
+  - "gawk"
+  - "dtc"
+  - "python3-pyelftools"
+  - "python3-cryptography"
+homepage: "https://github.com/OP-TEE/optee_os"
+upstream:
+  backend: GitHub
+  version_url: "OP-TEE/optee_os"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
