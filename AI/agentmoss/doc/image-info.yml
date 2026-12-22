@@ -1,0 +1,53 @@
+name: "agentmoss"
+category: "ai"
+description: "AgentMoss 是多层安全分析引擎。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  agentmoss镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  | [0.8.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/agentmoss/0.8.0/24.03-lts-sp4/Dockerfile) | AgentMoss 0.8.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/agentmoss:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/agentmoss:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-agentmoss -p 9090:9090 \
+      	  -v agentmoss-data:/home/agentmoss/.config/agentmoss \
+      	  openeuler/agentmoss:{Tag}
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-agentmoss
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-agentmoss /bin/bash
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec my-agentmoss cat /home/agentmoss/.config/agentmoss/auth_token
+      ```
+license: "MIT license"
+similar_packages: []
+dependency:
+  - "shadow-utils"
+  - "curl"
+homepage: "https://github.com/kunpengcompute/AgentMoss"
+upstream:
+  backend: GitHub
+  version_url: "kunpengcompute/AgentMoss"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
