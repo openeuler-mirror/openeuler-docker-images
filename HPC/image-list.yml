@@ -118,3 +118,4 @@ images:
   salmon: salmon
   apptainer: apptainer
   qperf: qperf
+  perftest: perftest
