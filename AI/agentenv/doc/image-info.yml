@@ -1,0 +1,70 @@
+name: "agentenv"
+category: "ai"
+description: "AgentENV（AENV）是用于大规模运行智能体环境的平台，支撑智能体强化学习训练。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  agentenv镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[0.2.7-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/agentenv/0.2.7/24.03-lts-sp4/Dockerfile) | AgentENV 0.2.7 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/agentenv:{Tag}
+  ```
+usage: |
+    - 常用示例
+      ```bash
+      	curl -fsSL https://raw.githubusercontent.com/kvcache-ai/AgentENV/v0.2.7/scripts/docker-setup.sh | sudo bash
+      ```
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/agentenv:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d \
+      	  --name aenv-server \
+      	  --device /dev/kvm --privileged -v /dev:/dev \
+      	  -p 8000:8000 \
+      	  openeuler/agentenv:{Tag}
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec aenv-server cat /workspace/env/secrets/api-key
+      ```
+    - 常用示例
+      ```bash
+      	curl http://127.0.0.1:8000/health
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f aenv-server
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it aenv-server /bin/bash
+      ```
+license: "MIT license"
+similar_packages: []
+dependency:
+  - "ca-certificates"
+  - "curl"
+  - "e2fsprogs"
+  - "iproute"
+  - "iptables"
+  - "jq"
+  - "sudo"
+  - "umoci"
+  - "zstd"
+homepage: "https://kvcache-ai.github.io/AgentENV/v0.2.7/"
+upstream:
+  backend: GitHub
+  version_url: "kvcache-ai/AgentENV"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

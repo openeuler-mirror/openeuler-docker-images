@@ -1,0 +1,58 @@
+name: "swe-agent"
+category: "ai"
+description: "SWE-agent 是让大模型自主调用工具修复代码仓库问题、发现安全漏洞或执行自定义任务的智能体框架。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  swe-agent镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures|
+  |--|--|--|
+  |[1.1.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/swe-agent/1.1.0/24.03-lts-sp4/Dockerfile) | SWE-agent 1.1.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/swe-agent:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/swe-agent:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/swe-agent:{Tag} --help
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -it \
+      		-e ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY} \
+      		-v /var/run/docker.sock:/var/run/docker.sock \
+      		openeuler/swe-agent:{Tag} run \
+      		--agent.model.name=claude-3-7-sonnet-latest \
+      		--agent.model.per_instance_cost_limit=2.00 \
+      		--env.repo.github_url=https://github.com/SWE-agent/test-repo \
+      		--problem_statement.github_url=https://github.com/SWE-agent/test-repo/issues/1
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-swe-agent openeuler/swe-agent:{Tag} run-api
+      	docker logs -f my-swe-agent
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-swe-agent /bin/bash
+      ```
+license: "MIT license"
+similar_packages: []
+dependency:
+  - "git"
+homepage: "https://github.com/SWE-agent/SWE-agent"
+upstream:
+  backend: GitHub
+  version_url: "SWE-agent/SWE-agent"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

@@ -1,0 +1,72 @@
+name: uadk
+category: others
+description: UADK（User Space Accelerator Development Kit）是一个为用户应用程序提供硬件加速器访问能力的统一框架，它抽象了硬件特定的细节，提供一致的API接口，使开发者能够轻松利用专用硬件加速器进行加密、压缩和数据处理操作，而无需管理硬件交互的复杂性。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  uadk镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.12-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/uadk/2.12/24.03-lts-sp4/Dockerfile) | uadk 2.12 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/uadk:{Tag}
+  ```
+
+usage: |
+  - 查看已安装的UADK库版本
+    ```
+    docker run --rm openeuler/uadk:{Tag} uadk_tool dfx --version
+    ```
+
+  - 查看uadk_tool帮助信息
+    ```
+    docker run --rm openeuler/uadk:{Tag} uadk_tool
+    ```
+
+  - 运行压缩性能测试
+
+    性能测试需要宿主机具备兼容的硬件加速器及UACCE内核支持。
+    ```
+    docker run --rm openeuler/uadk:{Tag} \
+        uadk_tool benchmark --alg zlib --mode sva --opt 0 --sync \
+        --pktlen 4096 --seconds 5 --thread 1 --multi 1 --ctxnum 1 --prefetch
+    ```
+
+  - 启动常驻容器以便进行交互操作
+    ```
+    docker run -d --name my-uadk openeuler/uadk:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-uadk
+    ```
+
+  - 进入交互式Shell
+    ```
+    docker exec -it my-uadk bash
+    ```
+
+license: Apache-2.0
+similar_packages:
+  - N/A
+dependency:
+  - autoconf
+  - automake
+  - libtool
+  - numactl
+  - zlib
+
+homepage: https://github.com/Linaro/uadk
+upstream:
+  backend: GitHub
+  version_url: Linaro/uadk
+  version_prefix: v
+  version_scheme: RPM

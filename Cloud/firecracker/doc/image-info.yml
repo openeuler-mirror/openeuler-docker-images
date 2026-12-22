@@ -1,0 +1,55 @@
+name: "firecracker"
+category: "cloud"
+description: "Firecracker 是用于创建和管理安全、多租户容器与函数服务的开源轻量虚拟化技术，运行 microVM 工作负载。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  firecracker镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[1.18.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/firecracker/1.18.0/24.03-lts-sp4/Dockerfile) | Firecracker 1.18.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/firecracker:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/firecracker:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/firecracker:{Tag} firecracker --version
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm --device /dev/kvm -v /tmp/firecracker:/tmp/firecracker \
+      	    openeuler/firecracker:{Tag} firecracker --api-sock /tmp/firecracker/firecracker.socket
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-firecracker openeuler/firecracker:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-firecracker
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-firecracker bash
+      ```
+license: "Apache-2.0 license"
+similar_packages: []
+dependency:
+  - N/A
+homepage: "https://firecracker-microvm.io"
+upstream:
+  backend: GitHub
+  version_url: "firecracker-microvm/firecracker"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

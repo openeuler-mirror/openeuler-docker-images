@@ -16,6 +16,7 @@ The tag of each xla docker image is consist of the version of xla and the versio
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[2.9.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/xla/2.9.0/24.03-lts-sp4/Dockerfile) | xla 2.9.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[98aa813-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/xla/98aa813/24.03-lts-sp4/Dockerfile) | xla 98aa813 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[3b0ff80-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/xla/3b0ff80/24.03-lts-sp4/Dockerfile) | xla 3b0ff80 on openEuler 24.03-lts-sp4 | amd64, arm64 |
 |[3b0ff80-oe2403sp3](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/xla/3b0ff80/24.03-lts-sp3/Dockerfile) | xla 3b0ff80 on openEuler 24.03-lts-sp3 | amd64, arm64 |
 
