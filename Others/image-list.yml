@@ -187,3 +187,4 @@ images:
   cmake: cmake
   featurecounts: featurecounts
   libjpeg-turbo: libjpeg-turbo
+  playwright: playwright
