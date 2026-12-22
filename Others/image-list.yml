@@ -191,3 +191,4 @@ images:
   tf-rmm: tf-rmm
   pdfplumber: pdfplumber
   yalantinglibs: yalantinglibs
+  python-docx: python-docx
