@@ -1,0 +1,58 @@
+name: "gmssl"
+category: "others"
+description: "GmSSL 是北京大学开发的开源密码库，提供包括国密算法在内的密码学能力。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  gmssl镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  | [3.2.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/gmssl/3.2.0/24.03-lts-sp4/Dockerfile) | GmSSL 3.2.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/gmssl:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/gmssl:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/gmssl:{Tag} gmssl version
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/gmssl:{Tag} gmssl sm3 -in_str abc
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/gmssl:{Tag} sh -c 'echo -n hello | gmssl sm4_cbc -encrypt -key 11223344556677881122334455667788 -iv 11223344556677881122334455667788 | gmssl sm4_cbc -decrypt -key 11223344556677881122334455667788 -iv 11223344556677881122334455667788'
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-gmssl openeuler/gmssl:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-gmssl
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-gmssl bash
+      ```
+license: "Apache-2.0 license"
+similar_packages: []
+dependency:
+  - N/A
+homepage: "http://gmssl.org/"
+upstream:
+  backend: GitHub
+  version_url: "guanzhi/GmSSL"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

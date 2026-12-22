@@ -202,3 +202,4 @@ images:
   libva: libva
   pcre: pcre
   abseil-cpp: abseil-cpp
+  gmssl: gmssl
