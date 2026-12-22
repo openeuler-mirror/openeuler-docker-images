@@ -54,3 +54,4 @@ images:
   spring-cloud-vault: spring-cloud-vault
   firecracker: firecracker
   accelerated-container-image: accelerated-container-image
+  playwright: playwright
