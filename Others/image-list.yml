@@ -203,3 +203,4 @@ images:
   pcre: pcre
   abseil-cpp: abseil-cpp
   gmssl: gmssl
+  libgcrypt: libgcrypt

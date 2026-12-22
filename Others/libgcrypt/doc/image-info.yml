@@ -1,0 +1,56 @@
+name: "libgcrypt"
+category: "others"
+description: "Libgcrypt 是基于 GnuPG 代码的通用密码库。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  libgcrypt镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.12.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/libgcrypt/1.12.5/24.03-lts-sp4/Dockerfile) | libgcrypt 1.12.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/libgcrypt:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/libgcrypt:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/libgcrypt:{Tag} pkg-config --modversion libgcrypt
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/libgcrypt:{Tag} pkg-config --cflags --libs libgcrypt
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-libgcrypt openeuler/libgcrypt:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-libgcrypt
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-libgcrypt bash
+      ```
+license: "LGPL-2.1-or-later license"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "make"
+  - "pkgconf"
+homepage: "https://www.gnupg.org/software/libgcrypt/index.html"
+upstream:
+  backend: GitHub
+  version_url: "gpg/libgcrypt"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
