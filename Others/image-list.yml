@@ -171,3 +171,4 @@ images:
   uadk: uadk
   gozstd: gozstd
   pypdf: pypdf
+  curl: curl
