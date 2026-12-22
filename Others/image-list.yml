@@ -204,3 +204,4 @@ images:
   abseil-cpp: abseil-cpp
   gmssl: gmssl
   libgcrypt: libgcrypt
+  openxla: openxla
