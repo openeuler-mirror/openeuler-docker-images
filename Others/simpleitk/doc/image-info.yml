@@ -1,0 +1,67 @@
+name: "simpleitk"
+category: "others"
+description: "SimpleITK 是基于 ITK 的简化图像分析工具包，支持通用滤波、图像分割与配准等操作。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  simpleitk镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/simpleitk/2.6.0/24.03-lts-sp4/Dockerfile) | SimpleITK 2.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/simpleitk:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/simpleitk:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/simpleitk:{Tag} python3 -c "import SimpleITK as sitk; print(sitk.Version_VersionString())"
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -v "$(pwd)":/workspace -w /workspace openeuler/simpleitk:{Tag} python3 -c '
+      	import SimpleITK as sitk
+      	image = sitk.Image(16, 16, sitk.sitkFloat32)
+      	image.SetPixel(8, 8, 1.0)
+      	smoothed = sitk.SmoothingRecursiveGaussian(image, 1.0)
+      	sitk.WriteImage(smoothed, "smoothed.nrrd")
+      	read_back = sitk.ReadImage("smoothed.nrrd")
+      	print(read_back.GetSize())
+      	'
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-simpleitk openeuler/simpleitk:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-simpleitk
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-simpleitk bash
+      ```
+license: "Apache-2.0 license"
+similar_packages: []
+dependency:
+  - "python3"
+  - "python3-pip"
+  - "python3-numpy"
+  - "libgomp"
+  - "libstdc++"
+  - "ca-certificates"
+homepage: "https://simpleitk.org/"
+upstream:
+  backend: GitHub
+  version_url: "SimpleITK/SimpleITK"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
