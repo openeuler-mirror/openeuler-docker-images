@@ -1,0 +1,60 @@
+name: redroid-doc
+category: others
+description: redroid（Remote anDroid）是一个 GPU 加速的 AIC（Android In Cloud）解决方案，可在 Linux 主机（Docker、podman、k8s 等）上启动多个实例，支持 arm64 和 amd64 架构，适用于云游戏、虚拟手机、自动化测试等场景。本镜像打包了上游 redroid-doc 仓库，包含文档、部署指南、Kubernetes 清单、调试辅助脚本和 Android 构建 Dockerfile。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  redroid-doc镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[eba9a48-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/redroid-doc/eba9a48/24.03-lts-sp4/Dockerfile) | redroid-doc eba9a48 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/redroid-doc:{Tag}
+  ```
+
+usage: |
+  根据需求选择上述表格中对应的 `{Tag}`。
+
+  - 查看镜像中的文档
+    ```
+    docker run --rm openeuler/redroid-doc:{Tag} cat README.md
+    ```
+
+  - 查看镜像内置调试辅助脚本的用法
+    ```
+    docker run --rm openeuler/redroid-doc:{Tag} redroid-debug -h
+    ```
+
+  - 启动一个长期运行的容器用于探索
+    ```
+    docker run -d --name my-redroid-doc openeuler/redroid-doc:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-redroid-doc
+    ```
+
+  - 进入交互式Shell
+    ```
+    docker exec -it my-redroid-doc bash
+    ```
+
+license: Apache-2.0 license
+similar_packages:
+  - N/A
+dependency:
+  - N/A
+
+homepage: https://github.com/remote-android/redroid-doc
+upstream:
+  backend: GitHub
+  version_url: remote-android/redroid-doc
+  version_scheme: RPM

@@ -165,3 +165,4 @@ images:
   pillow: pillow
   libsndfile: libsndfile
   sonic: sonic
+  redroid-doc: redroid-doc
