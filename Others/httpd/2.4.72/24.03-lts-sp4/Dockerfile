@@ -11,7 +11,8 @@ ARG VERSION=2.4.72
 ENV HTTPD_PREFIX /usr/local/apache2
 WORKDIR ${HTTPD_PREFIX}
 
-RUN yum install -y autoconf make gcc apr apr-devel apr-util-devel pcre-devel && \
+RUN yum install -y autoconf make gcc apr apr-devel apr-util-devel pcre-devel curl && \
+    [ "${VERSION}" = "2.4.72" ] && \
     curl -fSL --output httpd.tar.gz https://archive.apache.org/dist/httpd/httpd-${VERSION}.tar.gz && \
     echo "4eafe4aeb1066a1b070c50752524be8ab2a4fad82958148035bc0d05fcce1eb9 *httpd.tar.gz" | sha256sum -c - && \
     mkdir -p /src/httpd && tar -zvxf httpd.tar.gz -C /src/httpd --strip-components=1 && \
