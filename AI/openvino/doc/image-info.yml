@@ -1,0 +1,50 @@
+name: "openvino"
+category: "ai"
+description: "OpenVINO 是用于优化和部署深度学习模型的开源工具套件。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  openvino镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2026.5.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/openvino/2026.5.0/24.03-lts-sp4/Dockerfile) | OpenVINO 2026.5.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/openvino:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/openvino:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -it --name my-openvino openeuler/openvino:{Tag} bash
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/openvino:{Tag} python3 -c "import openvino as ov; print(ov.__version__)"
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs my-openvino
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-openvino /bin/bash
+      ```
+license: "Apache-2.0 license"
+similar_packages: []
+dependency:
+  - N/A
+homepage: "https://github.com/openvinotoolkit/openvino"
+upstream:
+  backend: GitHub
+  version_url: "openvinotoolkit/openvino"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

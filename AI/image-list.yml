@@ -190,3 +190,4 @@ images:
   opensandbox: opensandbox
   deepep: deepep
   lmcache-ascend: lmcache-ascend
+  openvino: openvino
