@@ -160,3 +160,4 @@ images:
   fcgi: fcgi
   modsecurity: modsecurity
   openzl: openzl
+  optee_os: optee_os
