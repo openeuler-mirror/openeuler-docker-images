@@ -200,3 +200,4 @@ images:
   imagej2: imagej2
   ipython: ipython
   libva: libva
+  pcre: pcre
