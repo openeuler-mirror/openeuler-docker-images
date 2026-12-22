@@ -189,3 +189,4 @@ images:
   libjpeg-turbo: libjpeg-turbo
   playwright: playwright
   tf-rmm: tf-rmm
+  pdfplumber: pdfplumber
