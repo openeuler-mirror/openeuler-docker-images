@@ -192,3 +192,4 @@ images:
   lmcache-ascend: lmcache-ascend
   openvino: openvino
   deepagents: deepagents
+  engram: engram
