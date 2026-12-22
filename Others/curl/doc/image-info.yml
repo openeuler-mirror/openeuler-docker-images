@@ -1,0 +1,69 @@
+name: curl
+category: others
+description: curl 是一个命令行工具，用于通过 URL 从服务器传输数据或向服务器传输数据。它支持 DICT、FILE、FTP、FTPS、GOPHER、GOPHERS、HTTP、HTTPS、IMAP、IMAPS、LDAP、LDAPS、MQTT、MQTTS、POP3、POP3S、RTSP、SCP、SFTP、SMTP、SMTPS、TELNET、TFTP、WS 和 WSS 协议。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  curl镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[8.24.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/curl/8.24.0/24.03-lts-sp4/Dockerfile) | curl 8.24.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/curl:{Tag}
+  ```
+
+usage: |
+  - 以交互式Shell运行容器:
+
+    通过交互式 Shell 启动容器，使用curl：
+    ```
+    docker run -it --rm openeuler/curl:{Tag} bash
+    ```
+
+  - 使用curl获取URL内容
+
+    获取curl主页并打印响应头：
+    ```
+    docker run --rm openeuler/curl:{Tag} curl -I https://curl.se/
+    ```
+
+  - 启动一个长期运行的容器用于探索
+
+    ```
+    docker run -d --name my-curl openeuler/curl:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+
+    ```
+    docker logs -f my-curl
+    ```
+
+  - 在运行中的容器内执行curl
+
+    ```
+    docker exec -it my-curl curl --version
+    ```
+
+license: MIT-like license
+similar_packages:
+  - N/A
+dependency:
+  - openssl
+  - zlib
+  - ca-certificates
+
+homepage: https://curl.se/
+upstream:
+  backend: GitHub
+  version_url: curl/curl
+  version_prefix: curl-
+  version_filter: dev;alpha;rc
+  version_scheme: RPM

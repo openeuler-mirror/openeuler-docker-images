@@ -3,11 +3,12 @@ set -uo pipefail
 
 : "${EXPECTED_VERSION:?EXPECTED_VERSION is required}"
 
-WORK_DIR=""
+PYTHON="python3"
+WORKDIR=""
 
 cleanup() {
-    if [[ -n "${WORK_DIR}" && -d "${WORK_DIR}" ]]; then
-        rm -rf "${WORK_DIR}"
+    if [[ -n "${WORKDIR}" && -d "${WORKDIR}" ]]; then
+        rm -rf "${WORKDIR}"
     fi
 }
 trap cleanup EXIT
@@ -19,16 +20,11 @@ fail() {
 test_version() {
     local output rc
 
-    if ! command -v python3 >/dev/null 2>&1; then
-        fail "python3 is not available in the runtime image"
-        return 1
-    fi
-
-    if output="$(python3 -c "import pypdf; print(pypdf.__version__)" 2>&1)"; then
+    if output="$("${PYTHON}" -c "import pypdf; print(pypdf.__version__)" 2>&1)"; then
         :
     else
         rc=$?
-        fail "pypdf version import exited ${rc}: ${output}"
+        fail "import pypdf exited ${rc}: ${output}"
         return 1
     fi
 
@@ -37,57 +33,56 @@ test_version() {
         return 1
     fi
 
-    printf 'PASS: pypdf reports exact version %s\n' "${output}"
+    printf 'PASS: exact version %s\n' "${output}"
 }
 
-test_pdf_write_read_roundtrip() {
-    local pdf_path output rc expected="pages=2"
+test_core_function() {
+    local output rc
 
-    pdf_path="${WORK_DIR}/roundtrip.pdf"
+    WORKDIR="$(mktemp -d /tmp/pypdf-test.XXXXXX)" || {
+        fail "cannot create temporary working directory"
+        return 1
+    }
 
-    if output="$(python3 -c '
+    if output="$("${PYTHON}" - "${WORKDIR}" 2>&1 <<'PY'
 import sys
 from pypdf import PdfReader, PdfWriter
 
-pdf_path = sys.argv[1]
+out = sys.argv[1] + "/roundtrip.pdf"
 writer = PdfWriter()
-writer.add_blank_page(width=200, height=300)
-writer.add_blank_page(width=200, height=300)
-writer.write(pdf_path)
+writer.add_blank_page(width=200, height=200)
+with open(out, "wb") as f:
+    writer.write(f)
 
-reader = PdfReader(pdf_path)
-if len(reader.pages) != 2:
-    raise RuntimeError("unexpected page count: %d" % len(reader.pages))
-print("pages=%d" % len(reader.pages))
-' "${pdf_path}" 2>&1)"; then
+reader = PdfReader(out)
+assert len(reader.pages) == 1, len(reader.pages)
+assert float(reader.pages[0].mediabox.width) == 200.0
+assert float(reader.pages[0].mediabox.height) == 200.0
+print("roundtrip ok")
+PY
+)"; then
         :
     else
         rc=$?
-        fail "pypdf write/read round-trip exited ${rc}: ${output}"
+        fail "PDF round-trip exited ${rc}: ${output}"
         return 1
     fi
 
-    if [[ "${output}" != "${expected}" ]]; then
-        fail "round-trip result mismatch: expected=<${expected}> actual=<${output}>"
+    if [[ "${output}" != "roundtrip ok" ]]; then
+        fail "unexpected round-trip output: ${output}"
         return 1
     fi
 
-    printf 'PASS: pypdf PDF write/read round-trip preserved 2 pages\n'
+    printf 'PASS: PDF write and read round-trip\n'
 }
 
 main() {
     local failures=0
 
-    WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/pypdf-tests.XXXXXX")"
-    if [[ ! -d "${WORK_DIR}" ]]; then
-        printf 'FAIL: cannot create temporary working directory\n' >&2
-        return 1
-    fi
-
     if ! test_version; then
         failures=$((failures + 1))
     fi
-    if ! test_pdf_write_read_roundtrip; then
+    if ! test_core_function; then
         failures=$((failures + 1))
     fi
 
