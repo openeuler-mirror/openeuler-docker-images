@@ -1,0 +1,69 @@
+name: ax
+category: ai
+description: AX（Agent Executor）是Google开源的智能体编排运行时，以声明式方式定义Task、Workspace、Model与Gateway资源，在集群中运行大规模自主智能体工作负载。本镜像包含从v0.4.0源码构建的ax-server控制平面与ax命令行工具。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  AX镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.4.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/ax/0.4.0/24.03-lts-sp4/Dockerfile)| AX 0.4.0 on openEuler 24.03-LTS-SP4 | amd64,arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/ax:{Tag}
+  ```
+
+usage: |
+  - 运行`ax`命令行工具
+
+    ```bash
+    docker run --rm --entrypoint ax openeuler/ax:{Tag} version
+    ```
+
+  - 启动`ax-server`
+
+    `ax-server`需要外部PostgreSQL存储与Agent Substrate控制平面，请将存储URL与Substrate端点替换为实际环境。
+
+    ```bash
+    docker run -d --name my-ax -p 8080:8080 -p 9090:9090 \
+      --entrypoint ax-server openeuler/ax:{Tag} \
+      --addr=:8080 \
+      --store=postgres://ax@localhost:5432/ax?sslmode=disable \
+      --substrate-endpoint=api.ate-system.svc.cluster.local:443 \
+      --substrate-authority=api.ate-system.svc \
+      --router-url=https://atenet-router.ate-system.svc.cluster.local:443 \
+      --runner-volume-image=ghcr.io/google/ax/ax-runner-volume@sha256:b9c3410f6a99bbf436b49af0912c84b00671c91f97a31d7356efc635343ed3ff
+    ```
+
+    API服务地址为`http://localhost:8080`，健康检查地址为`http://localhost:8080/healthz`，Prometheus指标地址为`http://localhost:9090/metrics`。
+
+  - 查看容器日志
+
+    ```bash
+    docker logs -f my-ax
+    ```
+
+  - 进入容器交互式Shell
+
+    ```bash
+    docker exec -it my-ax /bin/bash
+    ```
+
+license: Apache-2.0 license
+similar_packages:
+dependency:
+  - postgresql
+
+homepage: https://agentexecutor.io
+upstream:
+  backend: GitHub
+  version_url: google/ax
+  version_prefix: v
+  version_filter: alpha;rc;candidate
+  version_scheme: RPM

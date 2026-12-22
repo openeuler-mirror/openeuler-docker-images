@@ -186,3 +186,4 @@ images:
   agent-browser: agent-browser
   vllm-omni: vllm-omni
   joysafety: joysafety
+  ax: ax
