@@ -16,6 +16,7 @@ The tag of each deepagents docker image is consist of the version of deepagents 
 | Tags | Currently | Architectures |
 |--|--|--|
 |[0.7.53-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/deepagents/0.7.53/24.03-lts-sp4/Dockerfile)| deepagents 0.7.53 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[0.7.55-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/deepagents/0.7.55/24.03-lts-sp4/Dockerfile)| deepagents 0.7.55 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 
