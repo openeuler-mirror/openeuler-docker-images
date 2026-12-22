@@ -19,16 +19,16 @@ RUN yum install -y sudo shadow wget patch && \
 COPY aarch64.patch /tmp/aarch64.patch
 RUN cd /tmp && patch -p1 < aarch64.patch && rm -f aarch64.patch
 
-RUN if [ "$TARGETARCH" = "amd64" ]; then \
-        BUILDARCH="amd64"; \
-    elif [ "$TARGETARCH" = "arm64" ]; then \
-        BUILDARCH="arm64"; \
-    fi; \
-    curl -fSL -o clickhouse.tgz https://github.com/ClickHouse/ClickHouse/releases/download/v${VERSION}-stable/clickhouse-common-static-${VERSION}-${BUILDARCH}.tgz && \
+RUN case "${TARGETARCH:-$(uname -m)}" in \
+        amd64|x86_64) BUILDARCH="amd64" ;; \
+        arm64|aarch64) BUILDARCH="arm64" ;; \
+        *) echo "unsupported architecture: ${TARGETARCH:-$(uname -m)}" >&2; exit 1 ;; \
+    esac; \
+    curl -fSL --retry 3 --retry-delay 2 -o clickhouse.tgz https://github.com/ClickHouse/ClickHouse/releases/download/v${VERSION}-stable/clickhouse-common-static-${VERSION}-${BUILDARCH}.tgz && \
     tar -xzf clickhouse.tgz -C /tmp && \
     python3 /tmp/patch_rcpc.py /tmp/clickhouse-common-static-${VERSION}/usr/bin/clickhouse && \
     /tmp/clickhouse-common-static-${VERSION}/usr/bin/clickhouse install --user clickhouse --group clickhouse && \
-    if [ "$TARGETARCH" = "arm64" ]; then \
+    if [ "$BUILDARCH" = "arm64" ]; then \
         printf '%s\n' '<clickhouse>' '    <skip_binary_checksum_checks>true</skip_binary_checksum_checks>' '</clickhouse>' > /etc/clickhouse-server/config.d/skip-binary-checksum.xml; \
     fi && \
     rm -rf /tmp/clickhouse-common-static-${VERSION} /tmp/clickhouse.tgz /tmp/patch_rcpc.py
