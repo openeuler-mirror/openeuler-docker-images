@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="featurecounts-aarch64" tests="1" failures="0" errors="0" time="108.032"><testcase classname="native-image-validation" name="build-runtime-tests" time="108.032" /></testsuite>

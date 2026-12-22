@@ -185,3 +185,4 @@ images:
   openhands: openhands
   pymupdf: pymupdf
   cmake: cmake
+  featurecounts: featurecounts
