@@ -32,6 +32,7 @@ tags: |
   | [2.524-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/jenkins/2.524/24.03-lts-sp2/Dockerfile) | Jenkins 2.524 on openEuler 24.03-LTS-SP2 | amd64, arm64  |
   |[2.589-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/jenkins/2.589/24.03-lts-sp4/Dockerfile)| jenkins 2.589 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
   |[2.595-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/jenkins/2.595/24.03-lts-sp4/Dockerfile)| jenkins 2.595 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+  |[2.596-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/jenkins/2.596/24.03-lts-sp4/Dockerfile)| jenkins 2.596 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
   |[2.587-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/jenkins/2.587/24.03-lts-sp4/Dockerfile)| jenkins 2.587 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 download: |
