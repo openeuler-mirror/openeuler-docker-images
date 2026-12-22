@@ -11,7 +11,7 @@ Current pypdf docker images are built on the [openEuler](https://repo.openeuler.
 
 pypdf is a free and open-source pure-python PDF library capable of splitting, merging, cropping, and transforming the pages of PDF files. It can also add custom data, viewing options, and passwords to PDF files. pypdf can retrieve text and metadata from PDFs as well.
 
-Learn more on [Welcome to pypdf — pypdf 7.4.1 documentation](https://pypdf.readthedocs.io/en/stable/).
+Learn more on [Welcome to pypdf — pypdf 7.4.2 documentation](https://pypdf.readthedocs.io/en/stable/).
 
 # Supported tags and respective Dockerfile links
 
@@ -19,6 +19,7 @@ The tag of each `pypdf` docker image is consist of the version of `pypdf` and th
 
 | Tag | Currently | Architectures |
 |-----|-----------|---------------|
+|[7.4.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/pypdf/7.4.2/24.03-lts-sp4/Dockerfile) | pypdf 7.4.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[7.4.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/pypdf/7.4.1/24.03-lts-sp4/Dockerfile) | pypdf 7.4.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
