@@ -34,11 +34,7 @@ COPY build-CTKAppLauncher.sh /opt/
 COPY slicer-arm64.patch /opt/
 
 WORKDIR /opt/
-RUN sed -i \
-        -e 's|  -DBUILD_TESTING:BOOL=OFF \\|  -DBUILD_TESTING:BOOL=OFF \\\n  -DSlicer_USE_SYSTEM_QT:BOOL=ON \\|' \
-        -e 's|Reserve 8 GiB per compiler job|Reserve 2 GiB per compiler job|' \
-        /opt/build-Slicer.sh && \
-    git init /opt/CTKAppLauncher && \
+RUN git init /opt/CTKAppLauncher && \
     git -C /opt/CTKAppLauncher remote add origin https://github.com/commontk/AppLauncher && \
     git -C /opt/CTKAppLauncher fetch --depth 1 origin ${CTKAPPLAUNCHER_COMMIT} && \
     git -C /opt/CTKAppLauncher checkout --detach FETCH_HEAD && \
