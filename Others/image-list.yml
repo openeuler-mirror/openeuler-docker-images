@@ -164,3 +164,4 @@ images:
   ptyprocess: ptyprocess
   pillow: pillow
   libsndfile: libsndfile
+  sonic: sonic
