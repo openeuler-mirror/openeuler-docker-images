@@ -1,0 +1,74 @@
+name: metaeuk
+category: others
+description: MetaEuk 是一个模块化工具包，用于对真核生物宏基因组 contigs 进行大规模基因发现与注释。MetaEuk 将 MMseqs2 快速灵敏的同源搜索能力与动态规划流程相结合，以恢复最优外显子集合。它可减少同一基因多次发现中的冗余，并解决同一条链上相互冲突的基因预测。MetaEuk 是基于 GPLv3 许可的开源软件，使用 C++ 实现，支持 Linux 和 macOS，并设计为可在多核上高效运行。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  metaeuk镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[7.bba0d80-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/metaeuk/7.bba0d80/24.03-lts-sp4/Dockerfile) | MetaEuk 7.bba0d80 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/metaeuk:{Tag}
+  ```
+
+usage: |
+  - 查看 MetaEuk 命令行帮助
+    ```
+    docker run --rm openeuler/metaeuk:{Tag} metaeuk --help
+    ```
+
+  - 对 contigs 和参考蛋白运行 easy-predict 流程
+
+    将 `contigs.fna` 和 `proteins.faa` 放在当前目录并运行：
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/metaeuk:{Tag} \
+        metaeuk easy-predict contigs.fna proteins.faa predsResults /tmp/metaeuk-tmp
+    ```
+
+    运行后将生成 `predsResults.fas`（蛋白序列）、`predsResults.codon.fas`、`predsResults.headersMap.tsv` 和 `predsResults.gff`。
+
+  - 启动常驻容器用于探索
+    ```
+    docker run -d --name my-metaeuk openeuler/metaeuk:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-metaeuk
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-metaeuk bash
+    ```
+
+license: GPL-3.0 license
+similar_packages:
+  - MMseqs2: MetaEuk 结合了 MMseqs2 快速灵敏的同源搜索能力，并可直接使用 MMseqs2 命令。
+dependency:
+  - gawk
+  - bash
+  - grep
+  - wget
+  - tar
+  - libstdc++
+  - libgomp
+  - libatomic
+  - zlib
+  - bzip2
+
+homepage: https://github.com/soedinglab/metaeuk
+upstream:
+  backend: GitHub
+  version_url: soedinglab/metaeuk
+  version_prefix:
+  version_filter: alpha;beta;rc;candidate;pre
+  version_scheme: RPM

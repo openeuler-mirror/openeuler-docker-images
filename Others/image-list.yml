@@ -171,7 +171,6 @@ images:
   typescript: typescript
   uadk: uadk
   gozstd: gozstd
-  pypdf: pypdf
   curl: curl
   rspamd: rspamd
   chromium: chromium
@@ -205,3 +204,4 @@ images:
   abseil-cpp: abseil-cpp
   gmssl: gmssl
   libgcrypt: libgcrypt
+  metaeuk: metaeuk
