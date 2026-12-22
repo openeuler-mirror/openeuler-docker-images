@@ -1,0 +1,59 @@
+name: "openzl"
+category: "others"
+description: "OpenZL 是兼顾高压缩率与高速度的压缩框架。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  openzl镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.3.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/openzl/0.3.0/24.03-lts-sp4/Dockerfile) | openzl 0.3.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/openzl:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/openzl:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/openzl:{Tag} zli --help
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/openzl:{Tag} zli list-profiles
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -v "$(pwd)":/work -w /work openeuler/openzl:{Tag} zli compress --profile le-u64 sra0 --output sra0.zl
+      	docker run --rm -v "$(pwd)":/work -w /work openeuler/openzl:{Tag} zli decompress sra0.zl --output sra0.decompressed
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-openzl openeuler/openzl:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-openzl
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-openzl bash
+      ```
+license: "BSD-3-Clause license"
+similar_packages: []
+dependency:
+  - N/A
+homepage: "https://openzl.org/"
+upstream:
+  backend: GitHub
+  version_url: "meta/openzl"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

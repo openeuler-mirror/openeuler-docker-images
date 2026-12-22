@@ -15,6 +15,7 @@ The tag of each salmon docker image is consist of the version of salmon and the 
 | Tags | Currently | Architectures |
 |------|-----------|---------------|
 |[2.13.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/salmon/2.13.0/24.03-lts-sp4/Dockerfile) | salmon 2.13.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2.14.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/salmon/2.14.0/24.03-lts-sp4/Dockerfile) | salmon 2.14.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 - Ensure that you have Docker installed, or are using Docker for Linux containers if on Windows.

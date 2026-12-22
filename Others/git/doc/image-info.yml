@@ -1,0 +1,82 @@
+name: git
+category: others
+description: Git 是一个快速、可扩展的分布式版本控制系统，拥有异常丰富的命令集，既提供高层操作，也提供对内部机制的完全访问。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  git镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.98.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/git/2.98.0/24.03-lts-sp4/Dockerfile) | git 2.98.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/git:{Tag}
+  ```
+
+usage: |
+  在本用法中，用户可以根据需求选择对应的 `{Tag}`。
+
+  - 从 docker 拉取 `openeuler/git` 镜像：
+    ```
+    docker pull openeuler/git:{Tag}
+    ```
+
+  - 以交互式 Shell 运行容器：
+    ```
+    docker run -it --rm openeuler/git:{Tag} bash
+    ```
+
+  - 直接运行 git 命令：
+    ```
+    docker run --rm openeuler/git:{Tag} git --version
+    ```
+
+  - 查看容器日志：
+
+    在后台启动容器并查看其日志：
+    ```
+    docker run -d --name git-container openeuler/git:{Tag} sleep infinity
+    docker logs git-container
+    ```
+
+  - 在运行中的容器内执行命令：
+    ```
+    docker exec -it git-container git --version
+    ```
+
+  - 容器内基本用法：
+    ```
+    git init myrepo
+    cd myrepo
+    git config user.email "user@example.com"
+    git config user.name "User"
+    echo "hello" > README.md
+    git add README.md
+    git commit -m "Initial commit"
+    git log --oneline
+    ```
+
+license: GPL-2.0
+similar_packages:
+  - N/A
+dependency:
+  - zlib
+  - libcurl
+  - expat
+  - openssl-libs
+  - pcre2
+  - perl
+
+homepage: https://git-scm.com/
+upstream:
+  backend: GitHub
+  version_url: git/git
+  version_prefix: v
+  version_filter: rc;candidate
+  version_scheme: RPM
