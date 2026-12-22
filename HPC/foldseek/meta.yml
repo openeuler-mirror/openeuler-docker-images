@@ -4,3 +4,5 @@
   path: 10-941cd33/24.03-lts-sp4/Dockerfile
 10.941-oe2403sp4:
   path: 10.941/24.03-lts-sp4/Dockerfile
+11.b853a93-oe2203sp4:
+  path: 11.b853a93/22.03-lts-sp4/Dockerfile
