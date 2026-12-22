@@ -20,3 +20,4 @@ images:
   percona: percona
   rocksdb: rocksdb
   mongodb: mongodb
+  valkey: valkey
