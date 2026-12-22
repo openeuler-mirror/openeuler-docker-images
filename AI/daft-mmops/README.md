@@ -29,6 +29,7 @@ The tag of each Daft-mmops docker image consists of the version and the version 
 | Tags | Currently | Architectures |
 |--|--|--|
 |[376a436-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/daft-mmops/376a436/24.03-lts-sp4/Dockerfile)| daft-mmops 376a436 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[f228e85-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/daft-mmops/f228e85/24.03-lts-sp4/Dockerfile)| daft-mmops f228e85 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 
