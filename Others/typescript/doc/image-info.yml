@@ -1,0 +1,75 @@
+name: typescript
+category: others
+description: TypeScript 是一种用于应用级 JavaScript 的语言。TypeScript 为 JavaScript 添加了可选类型，支持面向任何浏览器、任何主机和任何操作系统的大规模 JavaScript 应用工具。TypeScript 可编译为可读的、基于标准的 JavaScript。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  typescript镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[7.1.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/typescript/7.1.2/24.03-lts-sp4/Dockerfile) | typescript 7.1.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/typescript:{Tag}
+  ```
+
+usage: |
+  - 启动交互式容器:
+
+    ```
+    docker run -it --name my-typescript openeuler/typescript:{Tag} bash
+    ```
+
+  - 编译 TypeScript 文件
+
+    创建名为 `hello.ts` 的文件：
+
+    ```ts
+    const message: string = "Hello, TypeScript!";
+    console.log(message);
+    ```
+
+    然后使用 TypeScript 编译器编译该文件：
+
+    ```bash
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/typescript:{Tag} tsc hello.ts
+    ```
+
+    该命令会将 `hello.ts` 编译为 `hello.js`。如需在容器中编译并使用 Node.js 运行：
+
+    ```bash
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/typescript:{Tag} sh -c "tsc hello.ts && node hello.js"
+    ```
+
+  - 查看容器运行日志
+
+    ```
+    docker logs -f my-typescript
+    ```
+
+  - 进入运行中的容器
+
+    ```
+    docker exec -it my-typescript /bin/bash
+    ```
+
+license: Apache-2.0 license
+similar_packages:
+  - N/A
+dependency:
+  - nodejs
+  - npm
+
+homepage: https://github.com/microsoft/TypeScript
+upstream:
+  version_url: microsoft/TypeScript
+  backend: GitHub
+  version_scheme: RPM
+  version_prefix: v
+  version_filter: beta;rc;dev;insiders
