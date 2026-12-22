@@ -1,0 +1,79 @@
+name: "brotli4j"
+category: "others"
+description: "Brotli4j 为 Java 提供 Brotli 压缩与解压能力。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  brotli4j镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  | [1.24.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/brotli4j/1.24.0/24.03-lts-sp4/Dockerfile) | Brotli4j 1.24.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/brotli4j:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/brotli4j:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/brotli4j:{Tag}
+      ```
+    - 常用示例
+      ```java
+      	import com.aayushatharva.brotli4j.Brotli4jLoader;
+      	import com.aayushatharva.brotli4j.decoder.Decoder;
+      	import com.aayushatharva.brotli4j.decoder.DecoderJNI;
+      	import com.aayushatharva.brotli4j.decoder.DirectDecompress;
+      	import com.aayushatharva.brotli4j.encoder.Encoder;
+
+      	public class Example {
+      	    public static void main(String[] args) throws Exception {
+      	        Brotli4jLoader.ensureAvailability();
+      	        byte[] compressed = Encoder.compress("Meow".getBytes());
+      	        DirectDecompress directDecompress = Decoder.decompress(compressed);
+      	        if (directDecompress.getResultStatus() == DecoderJNI.Status.DONE) {
+      	            System.out.println("Decompression Successful: " + new String(directDecompress.getDecompressedData()));
+      	        } else {
+      	            System.out.println("Some Error Occurred While Decompressing");
+      	        }
+      	    }
+      	}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -v "$PWD":/workspace -w /workspace openeuler/brotli4j:{Tag} \
+      	    javac -cp "/opt/brotli4j/lib/*" -d . Example.java
+      	docker run --rm -v "$PWD":/workspace -w /workspace openeuler/brotli4j:{Tag} \
+      	    java -cp ".:/opt/brotli4j/lib/*" Example
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-brotli4j openeuler/brotli4j:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-brotli4j
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-brotli4j bash
+      ```
+license: "Apache-2.0 license"
+similar_packages: []
+dependency:
+  - "java-17-openjdk"
+  - "java-17-openjdk-devel"
+homepage: "https://github.com/hyperxpro/Brotli4j"
+upstream:
+  backend: GitHub
+  version_url: "hyperxpro/Brotli4j"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
