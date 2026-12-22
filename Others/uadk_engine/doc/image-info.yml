@@ -1,0 +1,78 @@
+name: uadk_engine
+category: others
+description: uadk_engine 是 UADK（User Space Accelerator Development Kit）的 OpenSSL 引擎与 OpenSSL 3.0 Provider，可通过 UADK 框架将密码运算卸载到硬件加速器，并在不可用时回退到软件实现。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  uadk_engine镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.9-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/uadk_engine/1.9/24.03-lts-sp4/Dockerfile) | uadk_engine 1.9 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/uadk_engine:{Tag}
+  ```
+
+usage: |
+  - 拉取 openeuler/uadk_engine 镜像
+
+    ```
+    docker pull openeuler/uadk_engine:{Tag}
+    ```
+
+  - 启动 uadk_engine 容器
+
+    ```
+    docker run -it --rm --name my-uadk_engine openeuler/uadk_engine:{Tag} /bin/bash
+    ```
+
+  - 查看 uadk provider 提供的摘要算法
+
+    ```
+    openssl list -provider /usr/lib64/ossl-modules/uadk_provider.so -digest-algorithms
+    ```
+
+  - 使用 uadk provider 和默认 provider 运行 MD5 速度测试
+
+    ```
+    openssl speed -provider /usr/lib64/ossl-modules/uadk_provider.so -provider default -evp md5
+    ```
+
+  - 查看容器运行日志
+
+    ```
+    docker logs -f my-uadk_engine
+    ```
+
+  - 获取运行中容器的交互式 Shell
+
+    ```
+    docker exec -it my-uadk_engine /bin/bash
+    ```
+
+license: Apache-2.0
+similar_packages:
+  - N/A
+dependency:
+  - openssl
+  - libwd
+  - gcc
+  - make
+  - autoconf
+  - automake
+  - libtool
+  - pkgconf
+
+homepage: https://github.com/Linaro/uadk_engine
+upstream:
+  backend: GitHub
+  version_url: Linaro/uadk_engine
+  version_prefix: v
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

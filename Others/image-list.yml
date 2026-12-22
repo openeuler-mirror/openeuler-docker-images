@@ -180,3 +180,4 @@ images:
   simdjson: simdjson
   bcrypt: bcrypt
   trimmomatic: trimmomatic
+  uadk_engine: uadk_engine
