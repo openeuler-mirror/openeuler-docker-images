@@ -1,0 +1,71 @@
+name: openhands
+category: others
+description: OpenHands Agent Canvas 将你的编码代理转变为自托管、全天候运行的工程团队。它是一个开发者控制中心，用于发起对话和自动化日常工作——例如生成发布到 Slack 的报告，或自动将 GitHub issue 拆解为任务。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  openhands镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.57.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/openhands/1.57.0/24.03-lts-sp4/Dockerfile)| OpenHands 1.57.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/openhands:{Tag}
+  ```
+
+usage: |
+  根据实际需求选择对应的 `{Tag}`。
+
+  - **拉取镜像**
+
+    ```bash
+    docker pull openeuler/openhands:{Tag}
+    ```
+
+  - **启动 Agent Canvas**
+
+    准备一个工作目录并启动容器：
+
+    ```bash
+    export PROJECTS_PATH="$HOME/projects"
+    mkdir -p "$PROJECTS_PATH"
+    docker run -d --name my-openhands \
+      -p 127.0.0.1:8000:8000 \
+      -e AGENT_CANVAS_ALLOW_LAN_SESSION_KEY=true \
+      -v openhands-state:/home/openhands/.openhands \
+      -v "${PROJECTS_PATH}:/projects" \
+      openeuler/openhands:{Tag}
+    ```
+
+    当容器日志输出 `All services started` 时，OpenHands 已就绪。打开 [http://localhost:8000/canvas](http://localhost:8000/canvas)。
+
+  - **查看日志**
+
+    ```bash
+    docker logs -f my-openhands
+    ```
+
+  - **在容器内执行命令**
+
+    ```bash
+    docker exec -it my-openhands /bin/bash
+    ```
+
+license: MIT
+similar_packages:
+  - N/A
+dependency:
+  - N/A
+homepage: https://openhands.dev
+upstream:
+  version_url: OpenHands/OpenHands
+  backend: GitHub
+  version_scheme: RPM
+  version_prefix: v
+  version_filter: rc;alpha;beta;dev

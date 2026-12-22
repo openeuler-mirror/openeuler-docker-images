@@ -21,3 +21,5 @@ images:
   rocksdb: rocksdb
   mongodb: mongodb
   valkey: valkey
+  pggraph: pggraph
+  pgvector: pgvector

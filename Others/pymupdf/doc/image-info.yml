@@ -1,0 +1,85 @@
+name: pymupdf
+category: others
+description: PyMuPDF 是一个面向 AI 的布局感知文档引擎，也是功能丰富的 Python 工具包，用于提取、渲染和编辑 PDF 及其他文档。自 2.0 版本起，其基于机器学习的布局分析可将 PDF 和 Office 文件转换为面向 RAG 与智能体的高质量 Markdown，可在 CPU 上快速运行，并将每个结果溯源到源页面。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  pymupdf镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/pymupdf/2.3/24.03-lts-sp4/Dockerfile) | PyMuPDF 2.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/pymupdf:{Tag}
+  ```
+
+usage: |
+  - 查看已安装的 PyMuPDF 配置
+
+    安装完成后，运行 `pymupdf-config` 命令：
+    ```bash
+    docker run --rm openeuler/pymupdf:{Tag} pymupdf-config
+    ```
+
+  - 以交互式Shell运行容器
+
+    您也可以启动带有交互式 Shell 的容器来使用 PyMuPDF。
+    ```bash
+    docker run -it --rm openeuler/pymupdf:{Tag} bash
+    ```
+
+  - 快速开始：提取文本
+
+    ```python
+    import pymupdf
+
+    doc = pymupdf.open("document.pdf")
+    for page in doc:
+        print(page.get_text())
+    ```
+
+  - 启动常驻容器用于探索
+
+    ```bash
+    docker run -d --name my-pymupdf openeuler/pymupdf:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+
+    ```bash
+    docker logs -f my-pymupdf
+    ```
+
+  - 进入运行中的容器
+
+    ```bash
+    docker exec -it my-pymupdf bash
+    ```
+
+license: AGPL-3.0 license
+similar_packages:
+  - Docling: PyMuPDF 官方网站提供了与 Docling 的对比页面。
+dependency:
+  - python3
+  - numpy
+  - onnxruntime
+  - networkx
+  - pyyaml
+  - psutil
+  - tabulate
+  - pymupdf-layout
+  - pymupdf4llm
+
+homepage: https://github.com/pymupdf/PyMuPDF
+upstream:
+  version_url: pymupdf/PyMuPDF
+  backend: GitHub
+  version_scheme: RPM
+  version_prefix:
+  version_filter: alpha;beta;rc

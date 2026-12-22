@@ -1,0 +1,78 @@
+name: tf-rmm
+category: others
+description: TF-RMM（简称 RMM）是 Trusted Firmware 对 Realm Management Monitor（RMM）规范的实现。RMM 是运行在 Realm EL2 的软件组件，属于实现 Arm Confidential Compute Architecture（Arm CCA）的系统的一部分。Arm CCA 是一种提供称为 Realm 的保护执行环境（Protected Execution Environments）的架构。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  tf-rmm镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.10.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/tf-rmm/0.10.0/24.03-lts-sp4/Dockerfile) | tf-rmm 0.10.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/tf-rmm:{Tag}
+  ```
+
+usage: |
+  - 拉取 openeuler/tf-rmm 镜像
+
+    ```
+    docker pull openeuler/tf-rmm:{Tag}
+    ```
+
+  - 启动 tf-rmm 容器
+
+    ```
+    docker run -it --rm --name my-tf-rmm openeuler/tf-rmm:{Tag} /bin/bash
+    ```
+
+  - 验证预构建的 TF-RMM 固件
+
+    ```
+    ls -l /opt/tf-rmm/build/Release/rmm.img
+    ```
+
+  - 使用内置 Arm GNU 工具链从源码构建 TF-RMM
+
+    ```
+    cmake -DRMM_CONFIG=fvp_defcfg -S /opt/tf-rmm -B /opt/tf-rmm/build
+    cmake --build /opt/tf-rmm/build
+    ```
+
+  - 查看容器运行日志
+
+    ```
+    docker logs -f my-tf-rmm
+    ```
+
+  - 获取运行中容器的交互式 Shell
+
+    ```
+    docker exec -it my-tf-rmm /bin/bash
+    ```
+
+license: BSD-3-Clause
+similar_packages:
+  - TF-A: Trusted Firmware-A，TF-RMM README 中提到的参考 EL3 固件实现
+dependency:
+  - Arm GNU Toolchain (aarch64-none-elf)
+  - CMake
+  - GNU Make
+  - Git
+  - Perl
+  - Python 3
+  - pyelftools
+
+homepage: https://www.trustedfirmware.org/projects/tf-rmm/
+upstream:
+  backend: GitHub
+  version_url: TF-RMM/tf-rmm
+  version_prefix: tf-rmm-v
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

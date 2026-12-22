@@ -183,3 +183,18 @@ images:
   purplellama: purplellama
   gigatoken: gigatoken
   swe-rex: swe-rex
+  agent-browser: agent-browser
+  vllm-omni: vllm-omni
+  joysafety: joysafety
+  ax: ax
+  opensandbox: opensandbox
+  deepep: deepep
+  lmcache-ascend: lmcache-ascend
+  openvino: openvino
+  deepagents: deepagents
+  engram: engram
+  agentmoss: agentmoss
+  nixl: nixl
+  vsag: vsag
+  tokenizers: tokenizers
+  sklearn: sklearn

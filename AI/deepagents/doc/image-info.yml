@@ -1,0 +1,50 @@
+name: "deepagents"
+category: "ai"
+description: "Deep Agents 是开箱即用的开源智能体框架。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  deepagents镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[0.7.53-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/deepagents/0.7.53/24.03-lts-sp4/Dockerfile)| deepagents 0.7.53 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/deepagents:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/deepagents:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -itd --name my-deepagents openeuler/deepagents:{Tag}
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-deepagents
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-deepagents /bin/bash
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-deepagents python3 -c "import deepagents"
+      ```
+license: "MIT license"
+similar_packages: []
+dependency:
+  - "python3"
+homepage: "https://docs.langchain.com/oss/python/deepagents/overview"
+upstream:
+  backend: GitHub
+  version_url: "langchain-ai/deepagents"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

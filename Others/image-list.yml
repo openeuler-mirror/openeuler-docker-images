@@ -157,6 +157,7 @@ images:
   clipkit: clipkit
   django: django
   pcre2: pcre2
+  pypdf: pypdf
   fcgi: fcgi
   modsecurity: modsecurity
   openzl: openzl
@@ -177,3 +178,31 @@ images:
   git: git
   simde: simde
   svt-av1: svt-av1
+  simdjson: simdjson
+  bcrypt: bcrypt
+  trimmomatic: trimmomatic
+  uadk_engine: uadk_engine
+  deepagents: deepagents
+  openhands: openhands
+  pymupdf: pymupdf
+  cmake: cmake
+  featurecounts: featurecounts
+  libjpeg-turbo: libjpeg-turbo
+  playwright: playwright
+  tf-rmm: tf-rmm
+  pdfplumber: pdfplumber
+  yalantinglibs: yalantinglibs
+  python-docx: python-docx
+  simpleitk: simpleitk
+  clamav: clamav
+  msgp: msgp
+  python-pptx: python-pptx
+  brotli4j: brotli4j
+  imagej2: imagej2
+  ipython: ipython
+  libva: libva
+  pcre: pcre
+  abseil-cpp: abseil-cpp
+  gmssl: gmssl
+  libgcrypt: libgcrypt
+  openxla: openxla

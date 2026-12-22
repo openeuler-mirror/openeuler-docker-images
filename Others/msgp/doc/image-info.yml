@@ -1,0 +1,50 @@
+name: "msgp"
+category: "others"
+description: "msgp 是面向 MessagePack 的代码生成工具与序列化库。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  msgp镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[1.6.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/msgp/1.6.5/24.03-lts-sp4/Dockerfile) | msgp 1.6.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/msgp:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/msgp:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -v "$PWD":/workspace -w /workspace openeuler/msgp:{Tag} msgp -file sample.go
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-msgp openeuler/msgp:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-msgp
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-msgp bash
+      ```
+license: "MIT license"
+similar_packages: []
+dependency:
+  - N/A
+homepage: "https://msgpack.org/"
+upstream:
+  backend: GitHub
+  version_url: "tinylib/msgp"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

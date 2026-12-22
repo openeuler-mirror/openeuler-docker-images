@@ -1,0 +1,68 @@
+name: agent-browser
+category: ai
+description: agent-browser 是面向 AI Agent 的原生 Rust 浏览器自动化命令行工具，可逐条命令打开页面、以无障碍树读取页面并操作元素。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  agent-browser镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.45.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/agent-browser/0.45.1/24.03-lts-sp4/Dockerfile) | agent-browser 0.45.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/agent-browser:{Tag}
+  ```
+
+usage: |
+  本镜像提供 agent-browser 命令行工具，用于浏览器自动化，镜像内已预装 Chrome for Testing。
+
+  - 启动持久容器以便交互使用：
+    ```
+    docker run -dit --name agent-browser \
+        --entrypoint /bin/bash \
+        --shm-size=2g \
+        -v "$PWD/workspace:/workspace" \
+        openeuler/agent-browser:{Tag}
+    ```
+
+  - 执行一次性命令：
+    ```
+    docker run --rm openeuler/agent-browser:{Tag} --version
+    ```
+
+  - 查看日志：
+    ```
+    docker logs agent-browser
+    ```
+
+  - 在容器中执行命令：
+    ```
+    docker exec -it agent-browser agent-browser open example.com
+    docker exec -it agent-browser agent-browser snapshot -i
+    docker exec -it agent-browser agent-browser click @e1
+    docker exec -it agent-browser agent-browser get url
+    docker exec -it agent-browser agent-browser close
+    ```
+
+license: Apache-2.0
+similar_packages:
+  - lightpanda: 上游文档列出的轻量级无头浏览器引擎
+  - browserbase: 上游文档列出的云浏览器服务
+  - browserless: 上游文档列出的云浏览器服务
+
+dependency:
+  -
+
+homepage: https://agent-browser.dev
+upstream:
+  backend: GitHub
+  version_url: vercel-labs/agent-browser
+  version_prefix: v
+  version_filter: rc;alpha;beta
+  version_scheme: RPM

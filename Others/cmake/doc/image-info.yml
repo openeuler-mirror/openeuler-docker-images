@@ -1,0 +1,73 @@
+name: cmake
+category: others
+description: CMake 是一个跨平台的、开源的构建系统生成器。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  cmake镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[4.5.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/cmake/4.5.2/24.03-lts-sp4/Dockerfile) | cmake 4.5.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/cmake:{Tag}
+  ```
+
+usage: |
+  用户可根据自身需求选择对应版本的 `{Tag}`。
+
+  - 拉取镜像
+
+    ```
+    docker pull openeuler/cmake:{Tag}
+    ```
+
+  - 查看 CMake 版本
+
+    ```
+    docker run --rm openeuler/cmake:{Tag} cmake --version
+    ```
+
+  - 使用交互式Shell运行
+
+    ```
+    docker run -it --rm openeuler/cmake:{Tag} bash
+    ```
+
+  - 启动长期运行容器以便探索
+
+    ```
+    docker run -d --name my-cmake openeuler/cmake:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+
+    ```
+    docker logs -f my-cmake
+    ```
+
+  - 进入容器交互式终端
+
+    ```
+    docker exec -it my-cmake bash
+    ```
+
+license: BSD-3-Clause
+similar_packages:
+  -
+
+dependency:
+  -
+
+homepage: https://cmake.org
+upstream:
+  version_url: kitware/cmake
+  backend: GitHub
+  version_prefix: v
+  version_scheme: RPM

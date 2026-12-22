@@ -12,7 +12,7 @@ cleanup() {
 trap cleanup EXIT
 
 test_version() {
-    local out reported
+    local out reported src
 
     if ! command -v go >/dev/null 2>&1; then
         echo "FAIL: go binary not found in PATH"
@@ -28,13 +28,19 @@ test_version() {
         return 1
     fi
 
-    if [ "${reported}" = "${EXPECTED_VERSION}" ]; then
-        echo "PASS: exact go version: ${reported}"
-        return 0
+    if [ -n "${JSONITER_VERSION:-}" ] && [ "${JSONITER_VERSION#v}" != "${EXPECTED_VERSION}" ]; then
+        echo "FAIL: expected JSONITER_VERSION v${EXPECTED_VERSION}, got ${JSONITER_VERSION}"
+        return 1
     fi
 
-    echo "FAIL: expected go version ${EXPECTED_VERSION}, got ${reported} from '${out}'"
-    return 1
+    src="${GOPATH:-/go}/src/github.com/json-iterator/go"
+    if [ ! -f "${src}/go.mod" ] || ! grep -q '^module github.com/json-iterator/go' "${src}/go.mod"; then
+        echo "FAIL: json-iterator/go source not found at ${src}"
+        return 1
+    fi
+
+    echo "PASS: go toolchain ${reported}, json-iterator/go ${JSONITER_VERSION:-v${EXPECTED_VERSION}} source present"
+    return 0
 }
 
 test_core_function() {
@@ -78,11 +84,70 @@ test_core_function() {
     return 1
 }
 
+test_jsoniter_library() {
+    local src smoke out build_out
+
+    src="${GOPATH:-/go}/src/github.com/json-iterator/go"
+    if [ ! -d "${src}" ]; then
+        echo "FAIL: json-iterator/go source directory not found at ${src}"
+        return 1
+    fi
+
+    smoke="$(mktemp -d "${src}/autopilot-smoke.XXXXXX")" || {
+        echo "FAIL: could not create temporary directory under ${src}"
+        return 1
+    }
+
+    cat > "${smoke}/main.go" <<'EOF'
+package main
+
+import (
+    "fmt"
+
+    jsoniter "github.com/json-iterator/go"
+)
+
+type payload struct {
+    Name string `json:"name"`
+    N    int    `json:"n"`
+}
+
+func main() {
+    var v payload
+    if err := jsoniter.Unmarshal([]byte(`{"name":"jsoniter","n":42}`), &v); err != nil {
+        panic(err)
+    }
+    b, err := jsoniter.Marshal(v)
+    if err != nil {
+        panic(err)
+    }
+    fmt.Printf("%s:%d:%s\n", v.Name, v.N, b)
+}
+EOF
+
+    if ! build_out="$(cd "${src}" && GOFLAGS=-mod=mod GOCACHE="${smoke}/gocache" go run "./$(basename "${smoke}")" 2>&1)"; then
+        rm -rf "${smoke}"
+        echo "FAIL: jsoniter smoke build/run failed: ${build_out}"
+        return 1
+    fi
+    rm -rf "${smoke}"
+
+    out="jsoniter:42:{\"name\":\"jsoniter\",\"n\":42}"
+    if [ "${build_out}" = "${out}" ]; then
+        echo "PASS: jsoniter library marshal/unmarshal: ${build_out}"
+        return 0
+    fi
+
+    echo "FAIL: unexpected jsoniter output: ${build_out}"
+    return 1
+}
+
 main() {
     local failures=0
 
-    test_version       || failures=$((failures + 1))
-    test_core_function || failures=$((failures + 1))
+    test_version         || failures=$((failures + 1))
+    test_core_function   || failures=$((failures + 1))
+    test_jsoniter_library || failures=$((failures + 1))
 
     if [ "${failures}" -eq 0 ]; then
         echo "ALL_TESTS_PASSED"

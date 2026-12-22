@@ -1,0 +1,54 @@
+name: "pgvector"
+category: "database"
+description: "pgvector 是 PostgreSQL 的开源向量相似度搜索扩展。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  pgvector镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.0.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/pgvector/1.0.0/24.03-lts-sp4/Dockerfile) | pgvector 1.0.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/pgvector:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/pgvector:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-pgvector -p 30432:5432 -e POSTGRES_PASSWORD=pgvector@123 openeuler/pgvector:{Tag}
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-pgvector psql -U postgres -d postgres -c "CREATE EXTENSION vector;"
+      	docker exec -it my-pgvector psql -U postgres -d postgres -c "CREATE TABLE items (id bigserial PRIMARY KEY, embedding vector(3));"
+      	docker exec -it my-pgvector psql -U postgres -d postgres -c "INSERT INTO items (embedding) VALUES ('[1,2,3]'), ('[4,5,6]');"
+      	docker exec -it my-pgvector psql -U postgres -d postgres -c "SELECT * FROM items ORDER BY embedding <-> '[3,1,2]' LIMIT 5;"
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-pgvector
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-pgvector /bin/bash
+      ```
+license: "PostgreSQL license"
+similar_packages: []
+dependency:
+  - "postgresql"
+  - "postgresql-server"
+homepage: "https://github.com/pgvector/pgvector"
+upstream:
+  backend: GitHub
+  version_url: "pgvector/pgvector"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

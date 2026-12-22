@@ -1,0 +1,86 @@
+name: playwright
+category: others
+description: Playwright 是一个用于 Web 自动化和测试的框架。它通过单一 API 驱动 Chromium、Firefox 和 WebKit，可用于测试、脚本以及 AI 代理工具。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  playwright镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.66.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/playwright/1.66.0/24.03-lts-sp4/Dockerfile) | Playwright 1.66.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/playwright:{Tag}
+  ```
+
+usage: |
+  - 查看已安装的 Playwright 版本
+    ```
+    docker run --rm --ipc=host openeuler/playwright:{Tag} playwright --version
+    ```
+
+  - 以交互式Shell运行容器
+
+    通过交互式 Shell 启动容器，使用 Playwright：
+    ```
+    docker run -it --rm --ipc=host openeuler/playwright:{Tag} bash
+    ```
+
+  - 运行 Playwright 脚本
+
+    在当前目录创建 `screenshot.js` 文件：
+    ```javascript
+    const { chromium } = require('playwright');
+
+    (async () => {
+      const browser = await chromium.launch();
+      const page = await browser.newPage();
+      await page.goto('https://playwright.dev/');
+      await page.screenshot({ path: 'screenshot.png' });
+      await browser.close();
+    })();
+    ```
+
+    然后在容器中运行：
+    ```
+    docker run --rm --ipc=host -v "$PWD":/workspace -w /workspace openeuler/playwright:{Tag} node screenshot.js
+    ```
+
+  - 启动一个长时间运行的容器用于探索
+
+    ```
+    docker run -dit --name my-playwright --ipc=host openeuler/playwright:{Tag} bash
+    ```
+
+  - 查看容器日志
+
+    ```
+    docker logs -f my-playwright
+    ```
+
+  - 进入运行中的容器
+
+    ```
+    docker exec -it my-playwright bash
+    ```
+
+license: Apache-2.0
+similar_packages:
+  - N/A
+dependency:
+  - nodejs
+  - npm
+
+homepage: https://playwright.dev
+upstream:
+  version_url: microsoft/playwright
+  backend: GitHub
+  version_scheme: RPM
+  version_prefix: v
+  version_filter: alpha;beta;rc

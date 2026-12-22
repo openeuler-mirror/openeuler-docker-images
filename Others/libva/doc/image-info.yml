@@ -1,0 +1,60 @@
+name: "libva"
+category: "others"
+description: "libva 是 VA-API（Video Acceleration API）的开源实现，用于视频硬件加速。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  libva镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.24.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/libva/2.24.1/24.03-lts-sp4/Dockerfile) | libva 2.24.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/libva:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/libva:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/libva:{Tag} pkg-config --variable=libva_version libva
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/libva:{Tag} pkg-config --modversion libva
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/libva:{Tag} pkg-config --cflags --libs libva
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-libva openeuler/libva:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-libva
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-libva bash
+      ```
+license: "MIT license"
+similar_packages: []
+dependency:
+  - "pkgconf"
+  - "libdrm"
+  - "wayland"
+homepage: "http://intel.github.io/libva/"
+upstream:
+  backend: GitHub
+  version_url: "intel/libva"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

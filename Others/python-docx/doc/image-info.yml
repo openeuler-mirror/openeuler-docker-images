@@ -1,0 +1,58 @@
+name: "python-docx"
+category: "others"
+description: "python-docx 是用于读取、创建和更新 Microsoft Word 2007+（.docx）文件的 Python 库。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  python-docx镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.2.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/python-docx/1.2.0/24.03-lts-sp4/Dockerfile) | python-docx 1.2.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/python-docx:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/python-docx:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -v "$PWD":/workspace -w /workspace openeuler/python-docx:{Tag} \
+      	    python3 -c 'from docx import Document; d = Document(); d.add_paragraph("Hello openEuler"); d.save("demo.docx")'
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -v "$PWD":/workspace -w /workspace openeuler/python-docx:{Tag} \
+      	    python3 -c 'from docx import Document; print([p.text for p in Document("demo.docx").paragraphs])'
+      ```
+    - 启动容器
+      ```bash
+      	docker run -it --name my-python-docx -v "$PWD":/workspace -w /workspace openeuler/python-docx:{Tag} python3
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-python-docx
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-python-docx bash
+      ```
+license: "MIT license"
+similar_packages: []
+dependency:
+  - "python3"
+  - "python3-lxml"
+  - "python3-typing-extensions"
+homepage: "https://python-docx.readthedocs.io/en/latest/"
+upstream:
+  backend: GitHub
+  version_url: "python-openxml/python-docx"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
