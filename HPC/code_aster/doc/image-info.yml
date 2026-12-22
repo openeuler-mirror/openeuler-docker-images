@@ -29,6 +29,11 @@ usage: |
 
   源代码位于 /workspace/Code_Aster，可在容器内进行开发和运行。
 
+  验证源码与环境（对应 tests/test.sh 的 test_version、test_source_tree、test_python27、test_numpy）：
+  ```
+  docker run --rm openeuler/code_aster:{Tag} /bin/bash -c "git -C /workspace/Code_Aster rev-parse --short 7 HEAD && python2 --version && python2 -c 'import numpy; print(numpy.__version__)'"
+  ```
+
 license: GPL-3.0
 similar_packages:
   - calculix: 开源有限元分析求解器
