@@ -173,3 +173,4 @@ images:
   pypdf: pypdf
   curl: curl
   rspamd: rspamd
+  chromium: chromium
