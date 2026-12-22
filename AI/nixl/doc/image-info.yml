@@ -1,0 +1,55 @@
+name: "nixl"
+category: "ai"
+description: "NIXL（NVIDIA Inference Xfer Library）面向 AI 推理场景加速点对点通信。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  nixl镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  | [1.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/nixl/1.6.0/24.03-lts-sp4/Dockerfile) | NIXL 1.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/nixl:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/nixl:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -it --name my-nixl openeuler/nixl:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/nixl:{Tag} python3 -c "import nixl; agent = nixl.nixl_agent('agent1')"
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-nixl
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-nixl /bin/bash
+      ```
+license: "Apache-2.0 AND MIT license"
+similar_packages: []
+dependency:
+  - "libaio"
+  - "liburing"
+  - "libibverbs"
+  - "librdmacm"
+  - "numactl-libs"
+  - "python3-numpy"
+homepage: "https://docs.nvidia.com/nixl/"
+upstream:
+  backend: GitHub
+  version_url: "ai-dynamo/nixl"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
