@@ -1,0 +1,96 @@
+name: simde
+category: others
+description: SIMDe 是一个仅头文件的库，提供 SIMD 内建函数（intrinsics）的快速、可移植实现，用于在硬件本身不支持这些指令集时（例如在 ARM 上调用 SSE 函数）提供支持。如果硬件支持原生实现（例如 x86 上的 SSE/AVX、ARM 上的 NEON 等），则不会带来性能损失。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  simde镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.8.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/simde/0.8.4/24.03-lts-sp4/Dockerfile) | SIMDe 0.8.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/simde:{Tag}
+  ```
+
+usage: |
+  - 使用交互式Shell运行
+
+    启动一个带交互式Shell的容器，使用SIMDe编译并运行自己的代码。
+    ```
+    docker run -it --rm --name my-simde openeuler/simde:{Tag} bash
+    ```
+
+  - 示例代码
+
+    test.c
+    ```
+    #include <simde/x86/sse2.h>
+    #include <stdint.h>
+    #include <stdio.h>
+
+    int main(void) {
+      simde__m128i a = simde_mm_set1_epi32(1);
+      simde__m128i b = simde_mm_set1_epi32(2);
+      simde__m128i c = simde_mm_add_epi32(a, b);
+      int32_t out[4];
+      simde_mm_storeu_si128((simde__m128i*)out, c);
+      printf("%d %d %d %d\n", out[0], out[1], out[2], out[3]);
+      return 0;
+    }
+    ```
+
+  - 编译指令
+
+    使用已安装SIMDe头文件的include路径编译程序：
+    ```
+    gcc -I/usr/local/include test.c -o test_simde
+    ```
+
+  - 运行程序
+
+    ```
+    ./test_simde
+    ```
+
+    预期输出:
+    ```
+    3 3 3 3
+    ```
+
+  - 查看容器运行日志
+
+    ```
+    docker logs -f my-simde
+    ```
+
+  - 在运行中的容器内获取交互式Shell
+
+    ```
+    docker exec -it my-simde /bin/bash
+    ```
+
+license: MIT
+similar_packages:
+  - sse2neon: 将 Intel SSE 内建函数转换为 ARM NEON 实现的头文件库
+  - ARM_NEON_2_x86_SSE: 使用 x86 SSE 实现 ARM NEON 内建函数的头文件库
+
+dependency:
+  - gcc
+  - gcc-c++
+  - make
+  - cmake
+
+homepage: https://github.com/simd-everywhere/simde
+upstream:
+  backend: GitHub
+  version_url: simd-everywhere/simde
+  version_prefix: v
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
