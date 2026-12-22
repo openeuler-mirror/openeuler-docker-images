@@ -166,3 +166,4 @@ images:
   libsndfile: libsndfile
   sonic: sonic
   redroid-doc: redroid-doc
+  pciutils: pciutils
