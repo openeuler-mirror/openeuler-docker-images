@@ -117,3 +117,5 @@ images:
   openhpc: openhpc
   salmon: salmon
   apptainer: apptainer
+  qperf: qperf
+  perftest: perftest

@@ -11,8 +11,9 @@ tags: |
 
   |    Tag   |  Currently  |   Architectures  |
   |----------|-------------|------------------|
-  |[0.5.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/openviking/0.5.0/24.03-lts-sp4/Dockerfile) | openviking 0.5.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
   |[0.5.10-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/openviking/0.5.10/24.03-lts-sp4/Dockerfile) | openviking 0.5.10 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+  |[0.5.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/openviking/0.5.0/24.03-lts-sp4/Dockerfile) | openviking 0.5.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+  |[0.5.9-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/openviking/0.5.9/24.03-lts-sp4/Dockerfile) | openviking 0.5.9 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 download: |
   拉取镜像到本地

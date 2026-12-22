@@ -1,0 +1,96 @@
+name: chromium
+category: others
+description: Chromium 是一个开源浏览器项目，旨在为所有用户提供更安全、更快速、更稳定的 Web 体验。本镜像基于官方 Chrome for Testing 预编译 Linux 二进制构建，并提供 chromium 命令。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  chromium镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[162.0.8224.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/chromium/162.0.8224.1/24.03-lts-sp4/Dockerfile) | chromium 162.0.8224.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/chromium:{Tag}
+  ```
+
+usage: |
+  用户可根据自身需求选择对应版本的 `{Tag}`。
+
+  - 拉取镜像
+
+    ```
+    docker pull openeuler/chromium:{Tag}
+    ```
+
+  - 查看 Chromium 版本
+
+    ```
+    docker run --rm openeuler/chromium:{Tag} chromium --version
+    ```
+
+  - 以无头模式运行 Chromium 并开启远程调试
+
+    ```
+    docker run --rm openeuler/chromium:{Tag} chromium --headless --no-sandbox --remote-debugging-port=9222 https://chromium.org/
+    ```
+
+  - 启动长期运行容器以便探索
+
+    ```
+    docker run -d --name my-chromium openeuler/chromium:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+
+    ```
+    docker logs -f my-chromium
+    ```
+
+  - 进入容器交互式终端
+
+    ```
+    docker exec -it my-chromium bash
+    ```
+
+license: BSD-3-Clause
+similar_packages:
+  - N/A
+dependency:
+  - glibc
+  - glib2
+  - gtk3
+  - atk
+  - at-spi2-atk
+  - pango
+  - cairo
+  - alsa-lib
+  - cups-libs
+  - dbus-libs
+  - expat
+  - nspr
+  - nss
+  - libcurl
+  - libX11
+  - libxcb
+  - libXcomposite
+  - libXdamage
+  - libXext
+  - libXfixes
+  - libXrandr
+  - libxkbcommon
+  - mesa-libgbm
+  - vulkan-loader
+
+homepage: https://www.chromium.org
+upstream:
+  version_url: chromium/chromium
+  backend: GitHub
+  version_scheme: RPM
+  version_prefix: ""
+  version_filter: dev;beta;alpha;rc;candidate

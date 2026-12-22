@@ -1,0 +1,72 @@
+name: "sonic"
+category: "others"
+description: "Sonic 是基于 JIT 与 SIMD 加速的高性能 JSON 序列化与反序列化库。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  sonic镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.16.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/sonic/1.16.0/24.03-lts-sp4/Dockerfile) | sonic 1.16.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/sonic:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/sonic:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -dit --name my-sonic -v "$(pwd)":/workspace -w /workspace openeuler/sonic:{Tag} bash
+      ```
+    - 常用示例
+      ```go
+      	package main
+
+      	import (
+      		"fmt"
+
+      		"github.com/bytedance/sonic"
+      	)
+
+      	func main() {
+      		data, err := sonic.Marshal(map[string]string{"hello": "sonic"})
+      		if err != nil {
+      			panic(err)
+      		}
+      		fmt.Println(string(data))
+      	}
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-sonic bash -c 'cd /workspace/sonic-demo && go mod init sonic-demo && go mod edit -require=github.com/bytedance/sonic@v1.16.0 && go mod edit -replace=github.com/bytedance/sonic=/opt/sonic && go mod tidy && go run .'
+      ```
+    - 常用示例
+      ```text
+      	{"hello":"sonic"}
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-sonic
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-sonic /bin/bash
+      ```
+license: "Apache-2.0 license"
+similar_packages: []
+dependency:
+  - "golang-1.24"
+homepage: "https://github.com/bytedance/sonic"
+upstream:
+  backend: GitHub
+  version_url: "bytedance/sonic"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
