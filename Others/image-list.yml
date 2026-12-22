@@ -201,3 +201,4 @@ images:
   ipython: ipython
   libva: libva
   pcre: pcre
+  abseil-cpp: abseil-cpp
