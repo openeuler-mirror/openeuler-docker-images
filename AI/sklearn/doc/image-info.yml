@@ -1,0 +1,50 @@
+name: "sklearn"
+category: "ai"
+description: "scikit-learn 是构建在 SciPy 之上的 Python 机器学习库。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  sklearn镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[1.10.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/sklearn/1.10.0/24.03-lts-sp4/Dockerfile)| scikit-learn 1.10.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/sklearn:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/sklearn:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-sklearn -v /path/to/data:/data openeuler/sklearn:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-sklearn
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-sklearn /bin/bash
+      ```
+    - 常用示例
+      ```bash
+      	python3 -c "import importlib.metadata as m; print(m.version('scikit-learn'))"
+      ```
+license: "BSD-3-Clause license"
+similar_packages: []
+dependency:
+  - N/A
+homepage: "https://scikit-learn.org/stable/"
+upstream:
+  backend: GitHub
+  version_url: "scikit-learn/scikit-learn"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

@@ -197,3 +197,4 @@ images:
   nixl: nixl
   vsag: vsag
   tokenizers: tokenizers
+  sklearn: sklearn
