@@ -1,0 +1,81 @@
+name: "fcgi"
+category: "others"
+description: "FastCGI Developer's Kit 是 FastCGI 开发工具包。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  fcgi镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[2.4.9-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/fcgi/2.4.9/24.03-lts-sp4/Dockerfile) | fcgi 2.4.9 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/fcgi:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/fcgi:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/fcgi:{Tag} pkg-config --modversion fcgi
+      ```
+    - 常用示例
+      ```c
+      	#include <fcgiapp.h>
+      	#include <stdio.h>
+
+      	int main(void)
+      	{
+      	    FCGX_Request request;
+
+      	    if (FCGX_Init() != 0) {
+      	        return 1;
+      	    }
+      	    if (FCGX_InitRequest(&request, 0, 0) != 0) {
+      	        return 1;
+      	    }
+      	    while (FCGX_Accept_r(&request) >= 0) {
+      	        FCGX_FPrintF(request.out,
+      	            "Content-Type: text/plain\r\n\r\nHello, FastCGI!\n");
+      	        FCGX_Finish_r(&request);
+      	    }
+      	    return 0;
+      	}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm -v "$(pwd)":/work -w /work openeuler/fcgi:{Tag} \
+      	    sh -c 'gcc hello.c -o hello $(pkg-config --cflags --libs fcgi)'
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-fcgi openeuler/fcgi:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-fcgi
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-fcgi bash
+      ```
+license: "FastCGI license (Open Market)"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "gcc-c++"
+  - "make"
+  - "pkgconf"
+homepage: "https://fastcgi-archives.github.io/"
+upstream:
+  backend: GitHub
+  version_url: "FastCGI-Archives/fcgi2"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

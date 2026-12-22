@@ -1,0 +1,66 @@
+name: cubesandbox
+category: ai
+description: Cube Sandbox 是一个基于 RustVMM 和 KVM 构建的高性能、开箱即用的安全沙箱服务，支持单节点部署并可轻松扩展为多节点集群，兼容 E2B SDK，可在 60ms 内创建硬件隔离、功能完备的沙箱，内存开销低于 5MB。本镜像打包 CubeAPI 组件，即基于 Rust 编写、兼容 E2B 的高并发 REST API 网关。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  cubesandbox镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[20261216.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/cubesandbox/20261216.1/24.03-lts-sp4/Dockerfile) | cubesandbox 20261216.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/cubesandbox:{Tag}
+  ```
+
+usage: |
+  在本用法中，用户可根据需求选择对应的 `{Tag}`。
+
+  - 启动 CubeAPI 服务
+
+    ```
+    docker run -itd --name my-cubesandbox -p 3000:3000 -e CUBE_MASTER_ADDR=http://cubemaster:8089 openeuler/cubesandbox:{Tag}
+    ```
+
+    服务监听 `3000` 端口。将 `CUBE_MASTER_ADDR` 设置为 CubeMaster 服务的地址，健康检查端点位于 `http://localhost:3000/health`。
+
+  - 查看容器运行日志
+
+    ```
+    docker logs -f my-cubesandbox
+    ```
+
+  - 获取交互式 shell
+
+    ```
+    docker exec -it my-cubesandbox /bin/bash
+    ```
+
+  - 查看 CubeAPI 帮助信息
+
+    ```
+    docker run --rm openeuler/cubesandbox:{Tag} --help
+    ```
+
+license: Apache-2.0 license
+similar_packages:
+  - E2B: 兼容 E2B SDK 的云端沙箱服务，CubeSandbox 可直接替换其 API 地址。
+  - Kata Containers: 上游 README 致谢的基于轻量级虚拟机的容器隔离项目。
+dependency:
+  - ca-certificates
+  - curl
+  - tzdata
+
+homepage: https://github.com/tencentcloud/cubesandbox
+upstream:
+  backend: GitHub
+  version_url: tencentcloud/cubesandbox
+  version_prefix: kernel-release-
+  version_filter: test;rc;alpha;beta
+  version_scheme: RPM

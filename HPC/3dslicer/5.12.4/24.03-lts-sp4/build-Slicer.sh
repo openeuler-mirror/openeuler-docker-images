@@ -99,7 +99,7 @@ echo "Detected available memory: ${TOTAL_MEMORY_MB} MiB"
 # Reserve 8 GiB per compiler job: single cc1plus processes compiling the
 # VTK/vtkITK template-heavy translation units regularly exceed 4 GiB at peak,
 # so the previous ~4 GiB estimate was too optimistic.
-MEMORY_PER_JOB_MB=8192
+MEMORY_PER_JOB_MB=2048
 PARALLEL_JOBS=$(( TOTAL_MEMORY_MB / MEMORY_PER_JOB_MB ))
 if [ "$PARALLEL_JOBS" -gt "$NUMBER_OF_PHYSICAL_CORES" ]; then
   PARALLEL_JOBS=$NUMBER_OF_PHYSICAL_CORES
@@ -111,7 +111,9 @@ echo "Using $PARALLEL_JOBS parallel job(s)"
 
 #-----------------------------------------------------------------------------
 cmake \
-  -DCMAKE_BUILD_TYPE:STRING=$build_type \
+  -DCMAKE_BUILD_TYPE:STRING=None \
+  -DADDITIONAL_C_FLAGS:STRING="-O0 -DNDEBUG" \
+  -DADDITIONAL_CXX_FLAGS:STRING="-O0 -DNDEBUG" \
   -DSlicer_BUILD_EXTENSIONMANAGER_SUPPORT:BOOL=OFF \
   -DSlicer_USE_SimpleITK:BOOL=OFF \
   -DBUILD_TESTING:BOOL=OFF \
@@ -128,7 +130,7 @@ cmake \
 cmake \
   --build $build_dir \
   --target VTK \
-  --parallel 2
+  --parallel $PARALLEL_JOBS
 
 # Build the rest of Slicer (including the memory-hungry inner Libs/vtkITK
 # targets, e.g. vtkITKGrowCut.cxx) with the memory-capped parallelism computed

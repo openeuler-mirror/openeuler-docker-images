@@ -28,6 +28,7 @@ The tag of each ecCodes docker image is consist of the version of ecCodes and th
 |--|--|--|
 |[2.50.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/eccodes/2.50.1/24.03-lts-sp4/Dockerfile) | ecCodes 2.50.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.50.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/eccodes/2.50.2/24.03-lts-sp4/Dockerfile) | ecCodes 2.50.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2.51.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/eccodes/2.51.0/24.03-lts-sp4/Dockerfile) | ecCodes 2.51.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 To pull the ecCodes image:
