@@ -189,3 +189,4 @@ images:
   ax: ax
   opensandbox: opensandbox
   deepep: deepep
+  lmcache-ascend: lmcache-ascend
