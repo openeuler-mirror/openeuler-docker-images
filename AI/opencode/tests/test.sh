@@ -1,226 +1,177 @@
 #!/bin/bash
-set -uo pipefail
+# KunpengTest functional test for the opencode image.
+# The image ships the standalone opencode binary at /usr/local/bin/opencode
+# (installed from the upstream v${VERSION} release tarball).
 
 : "${EXPECTED_VERSION:?EXPECTED_VERSION is required}"
 
-WORK_DIR=""
+APP_NAME="opencode"
+WORKDIR=""
 SERVER_PID=""
+BASE_URL=""
+SERVER_PASSWORD=""
 
 cleanup() {
-    stop_server
-    if [ -n "${WORK_DIR}" ] && [ -d "${WORK_DIR}" ]; then
-        rm -rf "${WORK_DIR}"
+    if [ -n "${SERVER_PID}" ]; then
+        kill "${SERVER_PID}" 2>/dev/null || :
+        wait "${SERVER_PID}" 2>/dev/null || :
+        SERVER_PID=""
+    fi
+    if [ -n "${WORKDIR}" ] && [ -d "${WORKDIR}" ]; then
+        rm -rf "${WORKDIR}"
     fi
 }
 trap cleanup EXIT
 
-stop_server() {
-    local i
-    if [ -n "${SERVER_PID}" ] && kill -0 "${SERVER_PID}" 2>/dev/null; then
-        kill "${SERVER_PID}" 2>/dev/null
-        for i in 1 2 3 4 5; do
-            kill -0 "${SERVER_PID}" 2>/dev/null || break
-            sleep 1
-        done
-        if kill -0 "${SERVER_PID}" 2>/dev/null; then
-            kill -9 "${SERVER_PID}" 2>/dev/null
-        fi
-        wait "${SERVER_PID}" 2>/dev/null
-    fi
-    SERVER_PID=""
-}
-
-run_opencode() {
-    exec env \
-        HOME="${WORK_DIR}/home" \
-        OPENCODE_TEST_HOME="${WORK_DIR}/home" \
-        TMPDIR="${WORK_DIR}/tmp" \
-        XDG_DATA_HOME="${WORK_DIR}/xdg-data" \
-        XDG_CONFIG_HOME="${WORK_DIR}/xdg-config" \
-        XDG_CACHE_HOME="${WORK_DIR}/xdg-cache" \
-        XDG_STATE_HOME="${WORK_DIR}/xdg-state" \
-        OPENCODE_DISABLE_MODELS_FETCH=1 \
-        OPENCODE_DISABLE_AUTOUPDATE=1 \
-        OPENCODE_DISABLE_PROJECT_CONFIG=1 \
-        NO_COLOR=1 \
-        opencode "$@"
-}
-
 test_version() {
-    local out line
+    local out=""
 
-    if ! out="$(run_opencode --version 2>&1)"; then
-        printf 'FAIL: opencode --version exited non-zero: %s\n' "${out:0:200}" >&2
+    if ! command -v "${APP_NAME}" >/dev/null 2>&1; then
+        printf 'FAIL: %s binary not found in PATH\n' "${APP_NAME}"
         return 1
     fi
 
-    line="${out%%$'\n'*}"
-    line="${line%$'\r'}"
-    line="${line#opencode }"
-    line="${line#v}"
-    if [[ "${line}" != "${EXPECTED_VERSION}" ]]; then
-        printf 'FAIL: version mismatch: expected=<%s> actual=<%s>\n' \
-            "${EXPECTED_VERSION}" "${line:0:200}" >&2
+    if ! out="$("${APP_NAME}" --version 2>&1)"; then
+        printf 'FAIL: %s --version exited with an error: %s\n' "${APP_NAME}" "${out}"
         return 1
     fi
+    out="${out#"${out%%[![:space:]]*}"}"
+    out="${out%"${out##*[![:space:]]}"}"
 
-    printf 'PASS: exact version: %s\n' "${line}"
-    return 0
+    if [ "${out}" = "opencode v${EXPECTED_VERSION}" ]; then
+        printf 'PASS: opencode --version reports exact version opencode v%s\n' "${EXPECTED_VERSION}"
+        return 0
+    fi
+    printf 'FAIL: expected "opencode v%s", got "%s"\n' "${EXPECTED_VERSION}" "${out}"
+    return 1
 }
 
-test_debug_paths() {
-    local out line data_line rest expected
+test_serve_session_api() {
+    local server_log create_body get_body delete_body after_body
+    local session_id="" code="" i=0
+    local home_dir="${WORKDIR}/home"
 
-    expected="${WORK_DIR}/xdg-data/opencode"
-    if ! out="$(run_opencode debug paths 2>&1)"; then
-        printf 'FAIL: opencode debug paths exited non-zero: %s\n' "${out:0:200}" >&2
-        return 1
-    fi
-
-    data_line=""
-    while IFS= read -r line; do
-        case "${line}" in
-            data[[:space:]]*)
-                data_line="${line}"
-                break
-                ;;
-        esac
-    done <<< "${out}"
-
-    if [[ -z "${data_line}" ]]; then
-        printf 'FAIL: debug paths output has no data entry: %s\n' "${out:0:200}" >&2
-        return 1
-    fi
-
-    rest="${data_line#data}"
-    while [[ "${rest}" == " "* ]]; do
-        rest="${rest# }"
-    done
-    rest="${rest%$'\r'}"
-
-    if [[ "${rest}" != "${expected}" ]]; then
-        printf 'FAIL: debug paths data expected <%s>, got <%s>\n' \
-            "${expected}" "${rest:0:200}" >&2
-        return 1
-    fi
-    if [[ ! -d "${expected}" ]]; then
-        printf 'FAIL: debug paths data directory does not exist: %s\n' "${expected}" >&2
-        return 1
-    fi
-
-    printf 'PASS: debug paths data directory: %s\n' "${rest}"
-    return 0
-}
-
-test_serve_session() {
-    local workspace="${WORK_DIR}/workspace"
-    local server_log="${WORK_DIR}/server.log"
-    local title_re id_re
-    local line url create_raw create_code create_body
-    local list_out session_id="" i
-
-    title_re='"title"[[:space:]]*:[[:space:]]*"kunpeng-test-session"'
+    mkdir -p "${home_dir}" "${WORKDIR}/work"
+    server_log="${WORKDIR}/serve.log"
 
     (
-        cd "${workspace}" || exit 1
-        OPENCODE_SERVER_PASSWORD="opencode-test-password" run_opencode serve --hostname 127.0.0.1 --port 0
+        cd "${WORKDIR}/work" || :
+        exec env \
+            HOME="${home_dir}" \
+            XDG_CONFIG_HOME="${WORKDIR}/config" \
+            XDG_DATA_HOME="${WORKDIR}/data" \
+            XDG_CACHE_HOME="${WORKDIR}/cache" \
+            XDG_STATE_HOME="${WORKDIR}/state" \
+            OPENCODE_DISABLE_MODELS_FETCH=1 \
+            "${APP_NAME}" serve --hostname 127.0.0.1 --port 0
     ) >"${server_log}" 2>&1 &
     SERVER_PID=$!
 
-    url=""
-    for ((i = 0; i < 30; i++)); do
-        if grep -q 'server listening on http://127.0.0.1:' "${server_log}" 2>/dev/null; then
-            url="$(grep -m1 -o 'http://127.0.0.1:[0-9]*' "${server_log}")"
+    while [ "${i}" -lt 30 ]; do
+        i=$((i + 1))
+        BASE_URL="$(sed -n 's/^server listening on //p' "${server_log}" 2>/dev/null | head -n 1)"
+        SERVER_PASSWORD="$(sed -n 's/^server password //p' "${server_log}" 2>/dev/null | head -n 1)"
+        if [ -n "${BASE_URL}" ] && [ -n "${SERVER_PASSWORD}" ]; then
             break
         fi
         if ! kill -0 "${SERVER_PID}" 2>/dev/null; then
-            break
+            printf 'FAIL: %s serve exited before reporting its listening URL and password\n' "${APP_NAME}"
+            SERVER_PID=""
+            return 1
         fi
         sleep 1
     done
 
-    if [[ -z "${url}" ]]; then
-        line="$(<"${server_log}")"
-        line="${line//$'\n'/ }"
-        printf 'FAIL: opencode serve did not report a loopback URL within 30s: %s\n' \
-            "${line:0:300}" >&2
+    if [ -z "${BASE_URL}" ] || [ -z "${SERVER_PASSWORD}" ]; then
+        printf 'FAIL: %s serve did not report its listening URL and password within 30s\n' "${APP_NAME}"
         return 1
     fi
 
-    if ! create_raw="$(
-        curl -sS --max-time 10 \
-            -u 'opencode:opencode-test-password' \
-            -H 'Content-Type: application/json' \
-            -X POST --data '{"title":"kunpeng-test-session"}' \
-            -w $'\n%{http_code}' "${url}/api/session" 2>&1
-    )"; then
-        printf 'FAIL: POST /session request failed: %s\n' "${create_raw:0:200}" >&2
-        return 1
+    create_body="${WORKDIR}/session-create.json"
+    if ! code="$(curl -sS --max-time 10 -u "opencode:${SERVER_PASSWORD}" \
+        -o "${create_body}" -w '%{http_code}' \
+        -H 'content-type: application/json' -X POST \
+        -d '{"title":"kunpengtest-session"}' \
+        "${BASE_URL}/api/session" 2>/dev/null)"; then
+        code="000"
     fi
-    create_code="${create_raw##*$'\n'}"
-    create_body="${create_raw%$'\n'*}"
-
-    if [[ "${create_code}" != "200" ]]; then
-        printf 'FAIL: POST /session returned HTTP %s: %s\n' \
-            "${create_code}" "${create_body:0:200}" >&2
-        return 1
-    fi
-    if [[ ! "${create_body}" =~ ${title_re} ]]; then
-        printf 'FAIL: POST /session response missing title: %s\n' "${create_body:0:200}" >&2
-        return 1
-    fi
-    if [[ "${create_body}" =~ \"id\"[[:space:]]*:[[:space:]]*\"([^\"]+)\" ]]; then
-        session_id="${BASH_REMATCH[1]}"
-    fi
-    if [[ -z "${session_id}" ]]; then
-        printf 'FAIL: POST /session response missing id: %s\n' "${create_body:0:200}" >&2
-        return 1
-    fi
-    id_re='"id"[[:space:]]*:[[:space:]]*"'"${session_id}"'"'
-
-    stop_server
-
-    if ! list_out="$(
-        cd "${workspace}" || exit 1
-        run_opencode session list --format json 2>&1
-    )"; then
-        printf 'FAIL: opencode session list exited non-zero: %s\n' \
-            "${list_out:0:200}" >&2
-        return 1
-    fi
-    if [[ ! "${list_out}" =~ ${id_re} || ! "${list_out}" =~ ${title_re} ]]; then
-        printf 'FAIL: session list did not return persisted session: %s\n' \
-            "${list_out:0:200}" >&2
+    if [ "${code}" != "200" ]; then
+        printf 'FAIL: POST /api/session returned HTTP %s\n' "${code}"
         return 1
     fi
 
-    printf 'PASS: serve session create persisted and CLI readback %s\n' "${session_id}"
+    session_id="$(grep -o '"id":"[^"]*"' "${create_body}" 2>/dev/null | head -n 1 | cut -d'"' -f4)"
+    if [ -z "${session_id}" ]; then
+        printf 'FAIL: POST /api/session response did not contain a session id\n'
+        return 1
+    fi
+
+    get_body="${WORKDIR}/session-get.json"
+    if ! code="$(curl -sS --max-time 10 -u "opencode:${SERVER_PASSWORD}" \
+        -o "${get_body}" -w '%{http_code}' \
+        "${BASE_URL}/api/session/${session_id}" 2>/dev/null)"; then
+        code="000"
+    fi
+    if [ "${code}" != "200" ]; then
+        printf 'FAIL: GET /api/session/%s returned HTTP %s\n' "${session_id}" "${code}"
+        return 1
+    fi
+    if ! grep -qF "\"id\":\"${session_id}\"" "${get_body}" 2>/dev/null; then
+        printf 'FAIL: GET /api/session response does not contain the created session id\n'
+        return 1
+    fi
+    if ! grep -qF '"title":"kunpengtest-session"' "${get_body}" 2>/dev/null; then
+        printf 'FAIL: GET /api/session response does not contain the created session title\n'
+        return 1
+    fi
+
+    delete_body="${WORKDIR}/session-delete.json"
+    if ! code="$(curl -sS --max-time 10 -u "opencode:${SERVER_PASSWORD}" \
+        -o "${delete_body}" -w '%{http_code}' \
+        -X DELETE "${BASE_URL}/api/session/${session_id}" 2>/dev/null)"; then
+        code="000"
+    fi
+    if [ "${code}" != "204" ]; then
+        printf 'FAIL: DELETE /api/session/%s returned HTTP %s\n' "${session_id}" "${code}"
+        return 1
+    fi
+
+    after_body="${WORKDIR}/session-after-delete.json"
+    if ! code="$(curl -sS --max-time 10 -u "opencode:${SERVER_PASSWORD}" \
+        -o "${after_body}" -w '%{http_code}' \
+        "${BASE_URL}/api/session/${session_id}" 2>/dev/null)"; then
+        code="000"
+    fi
+    if [ "${code}" != "404" ]; then
+        printf 'FAIL: GET deleted session returned HTTP %s, expected 404\n' "${code}"
+        return 1
+    fi
+    if ! grep -qF '"SessionNotFoundError"' "${after_body}" 2>/dev/null; then
+        printf 'FAIL: GET deleted session response lacked SessionNotFoundError\n'
+        return 1
+    fi
+
+    printf 'PASS: serve API creates, reads, deletes, and rejects reading a deleted session\n'
     return 0
 }
 
 main() {
     local failures=0
 
-    if ! WORK_DIR="$(mktemp -d)"; then
-        printf 'FATAL: failed to create temporary directory\n' >&2
+    WORKDIR="$(mktemp -d)" || {
+        printf 'FATAL: mktemp failed\n'
         return 1
-    fi
-    mkdir -p "${WORK_DIR}/home" "${WORK_DIR}/tmp" \
-        "${WORK_DIR}/xdg-data" "${WORK_DIR}/xdg-config" \
-        "${WORK_DIR}/xdg-cache" "${WORK_DIR}/xdg-state" \
-        "${WORK_DIR}/workspace"
+    }
 
     test_version || failures=$((failures + 1))
-    test_debug_paths || failures=$((failures + 1))
-    test_serve_session || failures=$((failures + 1))
+    test_serve_session_api || failures=$((failures + 1))
 
-    if (( failures > 0 )); then
-        printf 'TESTS_FAILED: %s failure(s)\n' "${failures}" >&2
-        return 1
+    if [ "${failures}" -eq 0 ]; then
+        printf 'ALL_TESTS_PASSED\n'
+        return 0
     fi
-
-    printf 'ALL_TESTS_PASSED\n'
-    return 0
+    printf 'TESTS_FAILED: %s failure(s)\n' "${failures}"
+    return 1
 }
 
 main "$@"

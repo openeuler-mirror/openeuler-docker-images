@@ -1,0 +1,54 @@
+name: "ptyprocess"
+category: "others"
+description: "ptyprocess 用于在伪终端（pty）中启动子进程并与其交互。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  ptyprocess镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[0.7.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ptyprocess/0.7.0/24.03-lts-sp4/Dockerfile) | ptyprocess 0.7.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/ptyprocess:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/ptyprocess:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/ptyprocess:{Tag} python3 -c "import ptyprocess; print(ptyprocess.__version__)"
+      ```
+    - 启动容器
+      ```bash
+      	docker run --rm openeuler/ptyprocess:{Tag} python3 -c "from ptyprocess import PtyProcessUnicode; p = PtyProcessUnicode.spawn(['echo', 'hello']); print(p.read())"
+      ```
+    - 启动容器
+      ```bash
+      	docker run -dit --name my-ptyprocess openeuler/ptyprocess:{Tag} bash
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-ptyprocess
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-ptyprocess bash
+      ```
+license: "ISC license"
+similar_packages: []
+dependency:
+  - "python3-ptyprocess-${VERSION}"
+homepage: "https://ptyprocess.readthedocs.io/en/latest/"
+upstream:
+  backend: GitHub
+  version_url: "pexpect/ptyprocess"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

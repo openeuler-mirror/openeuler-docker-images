@@ -1,0 +1,58 @@
+name: pciutils
+category: others
+description: PCI Utilities 是一个包含可移植库 libpci 以及多个基于该库的工具的软件包，用于访问 PCI 总线配置寄存器。其中的工具包括 lspci（显示 PCI 总线与设备信息）、setpci（读写 PCI 设备配置寄存器）、update-pciids（下载最新 pci.ids 文件）和 pcilmr（对 PCIe 链路执行 margining）。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  pciutils镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[3.15.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/pciutils/3.15.0/24.03-lts-sp4/Dockerfile) | pciutils 3.15.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/pciutils:{Tag}
+  ```
+
+usage: |
+  - 检查已安装的 pciutils 版本
+    ```
+    docker run --rm openeuler/pciutils:{Tag} lspci --version
+    ```
+  - 列出 PCI 设备
+    ```
+    docker run --rm openeuler/pciutils:{Tag} lspci -nn
+    ```
+  - 启动常驻容器用于探索
+    ```
+    docker run -d --name my-pciutils openeuler/pciutils:{Tag} sleep infinity
+    ```
+  - 查看容器日志
+    ```
+    docker logs -f my-pciutils
+    ```
+  - 进入交互式 shell
+    ```
+    docker exec -it my-pciutils bash
+    ```
+
+license: GPL-2.0-or-later
+similar_packages:
+  - N/A
+dependency:
+  - glibc
+  - curl
+  - ca-certificates
+
+homepage: https://mj.ucw.cz/sw/pciutils/
+upstream:
+  backend: GitHub
+  version_url: pciutils/pciutils
+  version_prefix: v
+  version_filter: rc;alpha;beta;candidate
+  version_scheme: RPM

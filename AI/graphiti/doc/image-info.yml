@@ -1,0 +1,51 @@
+name: "graphiti"
+category: "ai"
+description: "Graphiti 是面向 AI 智能体的时序知识图谱构建与查询框架。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  graphiti镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  | [1.1.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/graphiti/1.1.5/24.03-lts-sp4/Dockerfile) | graphiti 1.1.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/graphiti:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/graphiti:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-graphiti -p 8000:8000 \
+      	  -e OPENAI_API_KEY=your_openai_api_key \
+      	  -e FALKORDB_URI=redis://your-falkordb-host:6379 \
+      	  openeuler/graphiti:{Tag}
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-graphiti
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-graphiti /bin/bash
+      ```
+license: "Apache-2.0 license"
+similar_packages: []
+dependency:
+  - "python3"
+  - "shadow-utils"
+  - "curl"
+homepage: "https://github.com/getzep/graphiti"
+upstream:
+  backend: GitHub
+  version_url: "getzep/graphiti"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
