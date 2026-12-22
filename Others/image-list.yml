@@ -158,3 +158,4 @@ images:
   django: django
   pcre2: pcre2
   fcgi: fcgi
+  modsecurity: modsecurity
