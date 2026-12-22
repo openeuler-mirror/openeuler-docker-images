@@ -184,3 +184,4 @@ images:
   deepagents: deepagents
   openhands: openhands
   pymupdf: pymupdf
+  cmake: cmake
