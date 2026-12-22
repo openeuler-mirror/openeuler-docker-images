@@ -1,0 +1,121 @@
+# Copyright 2025 The OpenSandbox Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Example Docker Runtime Configuration for OpenSandbox Server
+#
+# Full configuration reference: https://github.com/opensandbox-group/OpenSandbox/blob/main/server/configuration.md
+
+[server]
+host = "0.0.0.0"
+port = 8080
+max_sandbox_timeout_seconds = 86400
+
+# Optional: Uncomment to enable API key authentication
+# api_key = "your-secret-api-key"
+# If api_key stays empty, startup requires explicit acknowledgment:
+# - Interactive TTY: type YES when prompted
+# - Non-interactive: set OPENSANDBOX_INSECURE_SERVER=YES
+
+[proxy]
+# When True (default), the sandbox reverse-proxy targets the sandbox's
+# internal Docker bridge container IP. Set to False to target the
+# server-local host-mapped port instead. Use False when the server process
+# cannot route to bridge container IPs, e.g. a launchd/systemd user session
+# on macOS where such traffic is blocked.
+resolve_internal = true
+
+[log]
+level = "INFO"
+
+[runtime]
+type = "docker"
+execd_image = "opensandbox/execd:release-1.3.0"
+# Set to the mounted TOML path inside sandboxes to reserve EXECD_ISOLATION_CONFIG.
+# execd_isolation_config = "/etc/opensandbox/isolation.toml"
+
+[storage]
+# Allowlist of host path prefixes permitted for bind mounts.
+# If empty, all host paths are allowed (not recommended for production).
+# Example: allowed_host_paths = ["/data/opensandbox", "/tmp/sandbox"]
+allowed_host_paths = []
+
+# Default storage size for auto-created Kubernetes PVCs (when caller omits size).
+volume_default_size = "1Gi"
+
+[store]
+type = "sqlite"
+path = "/var/lib/opensandbox/opensandbox.db"
+# For an external PostgreSQL store, set type = "postgresql" and configure:
+# [store.postgresql]
+# min_pool_size = 1
+# max_pool_size = 10
+# connect_timeout_seconds = 5
+# pool_timeout_seconds = 5
+# Inject the DSN with OPENSANDBOX_STORE_POSTGRESQL_DSN in production.
+# Use only one active server process per PostgreSQL database.
+
+[docker]
+# Network attachment for sandbox containers: "host", "bridge", "none", "pasta",
+# "slirp4netns", or the name of a user-defined Docker network that already exists.
+# "pasta" / "slirp4netns" are passed through to runtimes that support them (podman) and are
+# the fallback where bridge networking is unavailable, e.g. rootless podman inside WSL2.
+# Egress sidecar + networkPolicy require "bridge".
+network_mode = "bridge"
+# Host port range for bridge-mode sandbox port allocation.
+# Each sandbox needs 2–3 host ports (2 without egress, 3 with egress sidecar).
+# Narrow the range to match your firewall policy — e.g., 100 concurrent sandboxes ≈ 300 ports.
+port_range_min = 40000
+port_range_max = 60000
+# The host address sandbox ports are published on (0.0.0.0 = every interface). Set an IP to keep
+# execd and the sandbox ports off public interfaces: 127.0.0.1 when the server runs on the host,
+# or the Docker bridge gateway (e.g. 172.17.0.1) when the server runs in a container.
+# publish_host = "127.0.0.1"
+# Drop dangerous capabilities and block privilege escalation
+drop_capabilities = ["AUDIT_WRITE", "MKNOD", "NET_ADMIN", "NET_RAW", "SYS_ADMIN", "SYS_MODULE", "SYS_PTRACE", "SYS_TIME", "SYS_TTY_CONFIG"]
+no_new_privileges = true
+# Optional: set an AppArmor profile name (e.g., "docker-default") when AppArmor is enabled
+apparmor_profile = ""
+# Limit process count to reduce host impact from fork bombs; set to 0 to disable
+pids_limit = 4096
+# Optional: environment variables injected into every sandbox container
+# (request env overrides same-named keys). Pair with sandbox_binds to make
+# every sandbox trust a private CA:
+# sandbox_env = { NODE_EXTRA_CA_CERTS = "/etc/ssl/private-ca/root-ca.crt" }
+# Optional: host bind mounts applied to every sandbox container (docker -v syntax)
+# sandbox_binds = ["/opt/certs/root-ca.crt:/etc/ssl/private-ca/root-ca.crt:ro"]
+# Seccomp profile: empty string uses Docker default; set to an absolute path for a custom profile
+seccomp_profile = ""
+
+[ingress]
+mode = "direct"
+
+[egress]
+image = "opensandbox/egress:release-1.3.0"
+mode = "dns"
+readiness_timeout_seconds = 30.0
+# Optional: export the egress sidecar's OpenTelemetry metrics (OTLP/HTTP only).
+# otlp_endpoint = "http://otel-collector.observability:4318"
+# Optional: chain sidecar egress through an upstream HTTP(S) CONNECT proxy. Requires mode = "dns+nft"
+# and transparent MITM per sandbox (credentialProxy.enabled or OPENSANDBOX_EGRESS_MITMPROXY_TRANSPARENT=true).
+# [egress.upstream_proxy]
+# url = "http://proxy.example.com:3128"
+# authorization = "Basic <base64>"
+# Optional: absolute path on the Docker daemon host to a PEM CA bundle trusted in
+# addition to the system roots; mounted read-only into the egress sidecar only.
+# ca_cert_path = "/etc/ssl/private-ca/upstream-proxy-ca.pem"
+
+# Renew-on-access. Off by default — see server/README.md.
+[renew_intent]
+enabled = false
+min_interval_seconds = 60
