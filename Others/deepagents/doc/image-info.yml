@@ -1,0 +1,63 @@
+name: deepagents
+category: others
+description: Deep Agents 是一个开源智能体运行框架（agent harness），提供开箱即用的规划、虚拟文件系统、子智能体委派、技能与长期记忆等能力，基于 LangChain 和 LangGraph 构建，支持任意具备工具调用能力的 LLM。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  deepagents镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.7.54-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/deepagents/0.7.54/24.03-lts-sp4/Dockerfile)| Deep Agents 0.7.54 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/deepagents:{Tag}
+  ```
+
+usage: |
+  - 校验已安装的 Deep Agents 版本
+    ```
+    docker run --rm openeuler/deepagents:{Tag} python3 -c "from importlib.metadata import version; print(version('deepagents'))"
+    ```
+
+  - 启动用于开发的长时运行容器
+    ```
+    docker run -d --name my-deepagents -v "$PWD":/workspace openeuler/deepagents:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-deepagents
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-deepagents bash
+    ```
+
+license: MIT
+similar_packages:
+  - LangChain: 用于构建 LLM 应用的开源框架，Deep Agents 基于其构建
+  - LangGraph: 用于构建有状态智能体应用的图运行时，Deep Agents 基于其构建
+dependency:
+  - python3
+  - langchain
+  - langchain-core
+  - langchain-anthropic
+  - langchain-google-genai
+  - langgraph
+  - langsmith
+  - packaging
+  - wcmatch
+homepage: https://github.com/langchain-ai/deepagents
+upstream:
+  backend: GitHub
+  version_url: langchain-ai/deepagents
+  version_prefix: deepagents==
+  version_filter: alpha;beta;rc;candidate
+  version_scheme: RPM

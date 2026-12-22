@@ -181,3 +181,4 @@ images:
   bcrypt: bcrypt
   trimmomatic: trimmomatic
   uadk_engine: uadk_engine
+  deepagents: deepagents
