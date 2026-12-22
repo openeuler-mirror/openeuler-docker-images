@@ -18,6 +18,7 @@ The tag of each PHP docker image is consist of the version of PHP and the versio
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[8.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/php/8.6.0/24.03-lts-sp4/Dockerfile) | php 8.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[8.6.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/php/8.6.1/24.03-lts-sp4/Dockerfile) | php 8.6.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[8.5.10-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/php/8.5.10/24.03-lts-sp4/Dockerfile) | php 8.5.10 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
