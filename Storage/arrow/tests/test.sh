@@ -95,7 +95,7 @@ int main() {
     return 0;
 }
 EOF
-    "${CXX_BIN}" -std=c++17 -I"${INC_DIR}" "${WORKDIR}/probe.cc" \
+    "${CXX_BIN}" -std=c++20 -I"${INC_DIR}" "${WORKDIR}/probe.cc" \
         -L"${LIB_DIR}" -Wl,-rpath,"${LIB_DIR}" -larrow -o "${PROGRAM}" \
         >"${WORKDIR}/build.log" 2>&1
 }
