@@ -178,3 +178,4 @@ images:
   simde: simde
   svt-av1: svt-av1
   simdjson: simdjson
+  bcrypt: bcrypt

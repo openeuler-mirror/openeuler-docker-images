@@ -1,0 +1,57 @@
+name: bcrypt
+category: others
+description: bcrypt 是一个用于软件和服务器的可接受密码哈希库（官方建议也可考虑 argon2id 或 scrypt）。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  bcrypt镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[5.1.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/bcrypt/5.1.0/24.03-lts-sp4/Dockerfile)| bcrypt 5.1.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/bcrypt:{Tag}
+  ```
+
+usage: |
+  - 运行容器对密码进行哈希和校验
+    ```
+    docker run --rm openeuler/bcrypt:{Tag} python3 -c "import bcrypt; password = b'super secret password'; hashed = bcrypt.hashpw(password, bcrypt.gensalt()); assert bcrypt.checkpw(password, hashed); print(hashed.decode())"
+    ```
+
+  - 启动一个名为 my-bcrypt 的容器
+    ```
+    docker run -dit --name my-bcrypt openeuler/bcrypt:{Tag} bash
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-bcrypt
+    ```
+
+  - 进入容器交互式 shell
+    ```
+    docker exec -it my-bcrypt bash
+    ```
+
+license: Apache-2.0
+similar_packages:
+  - argon2_cffi: 上游 README 提到的 argon2id 实现
+  - cryptography: 上游 README 提到的 scrypt 实现库
+
+dependency:
+  -
+
+homepage: https://github.com/pyca/bcrypt/
+upstream:
+  backend: GitHub
+  version_url: pyca/bcrypt
+  version_prefix: 
+  version_filter: rc;alpha;beta
+  version_scheme: RPM
