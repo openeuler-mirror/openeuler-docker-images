@@ -1,0 +1,279 @@
+diff --git a/src/3d/chunks/qgschunkloader.cpp b/src/3d/chunks/qgschunkloader.cpp
+index 60a8cec0..1d0ac18f 100644
+--- a/src/3d/chunks/qgschunkloader.cpp
++++ b/src/3d/chunks/qgschunkloader.cpp
+@@ -57,13 +57,13 @@ QFuture<QVector<QgsChunkNode *>> QgsQuadtreeChunkLoader::createChildren( QgsChun
+ 
+   // If there is a max level set, we should respect that
+   if ( mMaxLevel != -1 && node->level() >= mMaxLevel )
+-    return QtFuture::makeReadyValueFuture( children );
++    return QtFuture::makeReadyFuture( children );
+ 
+   const QgsBox3D box3D = node->box3D();
+ 
+   // Nodes without extent cannot have children
+   if ( box3D.isNull() )
+-    return QtFuture::makeReadyValueFuture( children );
++    return QtFuture::makeReadyFuture( children );
+ 
+   const QgsChunkNodeId nodeId = node->tileId();
+   const float childError = node->error() / 2;
+@@ -96,7 +96,7 @@ QFuture<QVector<QgsChunkNode *>> QgsQuadtreeChunkLoader::createChildren( QgsChun
+     if ( mClippingBox3D.isNull() || childBox3D.intersects( mClippingBox3D ) )
+       children << new QgsChunkNode( childId, childBox3D, childError, node );
+   }
+-  return QtFuture::makeReadyValueFuture( children );
++  return QtFuture::makeReadyFuture( children );
+ }
+ 
+ /// @endcond
+diff --git a/src/3d/qgsannotationlayerchunkloader_p.cpp b/src/3d/qgsannotationlayerchunkloader_p.cpp
+index 5ceaef3e..c0f8cbcc 100644
+--- a/src/3d/qgsannotationlayerchunkloader_p.cpp
++++ b/src/3d/qgsannotationlayerchunkloader_p.cpp
+@@ -156,7 +156,7 @@ QFuture<QgsChunkLoaderResult> QgsAnnotationLayerChunkLoader::loadChunk( QgsChunk
+ {
+   if ( node->level() < mLeafLevel )
+   {
+-    return QtFuture::makeReadyValueFuture<QgsChunkLoaderResult>( { [this, node]( Qt3DCore::QEntity *parent ) {
++    return QtFuture::makeReadyFuture<QgsChunkLoaderResult>( { [this, node]( Qt3DCore::QEntity *parent ) {
+       QGIS_CHECK_MAIN_THREAD_ACCESS
+       Qt3DCore::QEntity *entity = new Qt3DCore::QEntity( parent ); // dummy entity
+       entity->setObjectName( mLayer->name() + "_CONTAINER_" + node->tileId().text() );
+@@ -186,7 +186,7 @@ QFuture<QgsChunkLoaderResult> QgsAnnotationLayerChunkLoader::loadChunk( QgsChunk
+   catch ( QgsCsException &e )
+   {
+     QgsDebugError( u"Error transforming annotation layer extent to 3d map extent: %1"_s.arg( e.what() ) );
+-    return QtFuture::makeReadyValueFuture( QgsChunkLoaderResult::sEmpty );
++    return QtFuture::makeReadyFuture( QgsChunkLoaderResult::sEmpty );
+   }
+ 
+   // see logic from QgsAnnotationLayerRenderer
+diff --git a/src/3d/qgscategorizedchunkloader_p.cpp b/src/3d/qgscategorizedchunkloader_p.cpp
+index 5ea67a16..6ed1ea48 100644
+--- a/src/3d/qgscategorizedchunkloader_p.cpp
++++ b/src/3d/qgscategorizedchunkloader_p.cpp
+@@ -276,7 +276,7 @@ QFuture<QVector<QgsChunkNode *>> QgsCategorizedChunkLoader::createChildren( QgsC
+   {
+     QMutexLocker<QMutex> locker( &mNodesAreLeafs->mutex );
+     if ( mNodesAreLeafs->map.value( node->tileId().text(), false ) )
+-      return QtFuture::makeReadyValueFuture( QVector<QgsChunkNode *> {} );
++      return QtFuture::makeReadyFuture( QVector<QgsChunkNode *> {} );
+   }
+ 
+   return QgsQuadtreeChunkLoader::createChildren( node );
+diff --git a/src/3d/qgsglobechunkedentity.cpp b/src/3d/qgsglobechunkedentity.cpp
+index 16a3e4f5..350b6c6b 100644
+--- a/src/3d/qgsglobechunkedentity.cpp
++++ b/src/3d/qgsglobechunkedentity.cpp
+@@ -342,7 +342,7 @@ QFuture<QVector<QgsChunkNode *>> QgsGlobeChunkLoader::createChildren( QgsChunkNo
+       << new QgsChunkNode( cid4, QgsGlobeUtils::nodeIdToBox3D( cid4, mGlobeCrsToLatLon ), error, node );
+   }
+ 
+-  return QtFuture::makeReadyValueFuture( children );
++  return QtFuture::makeReadyFuture( children );
+ }
+ 
+ 
+diff --git a/src/3d/qgspointcloudlayerchunkloader_p.cpp b/src/3d/qgspointcloudlayerchunkloader_p.cpp
+index a8cc7357..185a910b 100644
+--- a/src/3d/qgspointcloudlayerchunkloader_p.cpp
++++ b/src/3d/qgspointcloudlayerchunkloader_p.cpp
+@@ -212,7 +212,7 @@ QFuture<QVector<QgsChunkNode *>> QgsPointCloudLayerChunkLoader::createChildren(
+   if ( mPointCloudIndex.needsHierarchyFetching( n ) )
+     return fetchHierarchyForNode( n ).then( this, [this, node]() { return createChildrenInner( node ); } );
+   else
+-    return QtFuture::makeReadyValueFuture( createChildrenInner( node ) );
++    return QtFuture::makeReadyFuture( createChildrenInner( node ) );
+ }
+ 
+ QVector<QgsChunkNode *> QgsPointCloudLayerChunkLoader::createChildrenInner( QgsChunkNode *node )
+diff --git a/src/3d/qgsrulebasedchunkloader_p.cpp b/src/3d/qgsrulebasedchunkloader_p.cpp
+index bbf0ca10..5614904d 100644
+--- a/src/3d/qgsrulebasedchunkloader_p.cpp
++++ b/src/3d/qgsrulebasedchunkloader_p.cpp
+@@ -211,7 +211,7 @@ QFuture<QVector<QgsChunkNode *>> QgsRuleBasedChunkLoader::createChildren( QgsChu
+   {
+     QMutexLocker<QMutex> locker( &mNodesAreLeafs->mutex );
+     if ( mNodesAreLeafs->map.value( node->tileId().text(), false ) )
+-      return QtFuture::makeReadyValueFuture( QVector<QgsChunkNode *> {} );
++      return QtFuture::makeReadyFuture( QVector<QgsChunkNode *> {} );
+   }
+ 
+   return QgsQuadtreeChunkLoader::createChildren( node );
+diff --git a/src/3d/qgsvectorlayerchunkloader_p.cpp b/src/3d/qgsvectorlayerchunkloader_p.cpp
+index 466fe641..da9e00c6 100644
+--- a/src/3d/qgsvectorlayerchunkloader_p.cpp
++++ b/src/3d/qgsvectorlayerchunkloader_p.cpp
+@@ -154,7 +154,7 @@ QFuture<QgsChunkLoaderResult> QgsVectorLayerChunkLoader::loadChunk( QgsChunkNode
+   if ( !handlerPtr )
+   {
+     QgsDebugError( u"Unknown 3D symbol type for vector layer: "_s + mSymbol->type() );
+-    return QtFuture::makeReadyValueFuture( QgsChunkLoaderResult::sEmpty );
++    return QtFuture::makeReadyFuture( QgsChunkLoaderResult::sEmpty );
+   }
+   // Needs to be in shared_ptr instead of unique_ptr so it can be captured in copyable std::function
+   std::shared_ptr<QgsFeature3DHandler> handler( handlerPtr );
+@@ -170,7 +170,7 @@ QFuture<QgsChunkLoaderResult> QgsVectorLayerChunkLoader::loadChunk( QgsChunkNode
+   if ( !handler->prepare( renderCtx, attributeNames, node->box3D() ) )
+   {
+     QgsDebugError( u"Failed to prepare 3D feature handler!"_s );
+-    return QtFuture::makeReadyValueFuture( QgsChunkLoaderResult::sEmpty );
++    return QtFuture::makeReadyFuture( QgsChunkLoaderResult::sEmpty );
+   }
+ 
+   // build the feature request
+@@ -327,7 +327,7 @@ QFuture<QVector<QgsChunkNode *>> QgsVectorLayerChunkLoader::createChildren( QgsC
+   {
+     QMutexLocker locker( &mNodesAreLeafs->mutex );
+     if ( mNodesAreLeafs->map.value( node->tileId().text(), false ) )
+-      return QtFuture::makeReadyValueFuture( QVector<QgsChunkNode *> {} );
++      return QtFuture::makeReadyFuture( QVector<QgsChunkNode *> {} );
+   }
+ 
+   if ( !mIsGeocentric )
+@@ -335,7 +335,7 @@ QFuture<QVector<QgsChunkNode *>> QgsVectorLayerChunkLoader::createChildren( QgsC
+ 
+   QVector<QgsChunkNode *> children;
+   if ( mMaxLevel != -1 && node->level() >= mMaxLevel )
+-    return QtFuture::makeReadyValueFuture( children );
++    return QtFuture::makeReadyFuture( children );
+ 
+   const QgsChunkNodeId nodeId = node->tileId();
+   const float childError = node->error() / 2;
+@@ -346,7 +346,7 @@ QFuture<QVector<QgsChunkNode *>> QgsVectorLayerChunkLoader::createChildren( QgsC
+     const QgsChunkNodeId eastId( 1, 1, 0 );
+     children << new QgsChunkNode( westId, QgsBox3D( -mRadius.x(), -mRadius.y(), -mRadius.z(), mRadius.x(), 0, mRadius.z() ), childError, node );
+     children << new QgsChunkNode( eastId, QgsBox3D( -mRadius.x(), 0, -mRadius.z(), mRadius.x(), mRadius.y(), mRadius.z() ), childError, node );
+-    return QtFuture::makeReadyValueFuture( children );
++    return QtFuture::makeReadyFuture( children );
+   }
+ 
+   for ( int i = 0; i < 4; ++i )
+@@ -355,7 +355,7 @@ QFuture<QVector<QgsChunkNode *>> QgsVectorLayerChunkLoader::createChildren( QgsC
+     const QgsChunkNodeId childId( nodeId.d + 1, nodeId.x * 2 + dx, nodeId.y * 2 + dy );
+     children << new QgsChunkNode( childId, QgsGlobeUtils::nodeIdToBox3D( childId, mCrsToLatLon ), childError, node );
+   }
+-  return QtFuture::makeReadyValueFuture( children );
++  return QtFuture::makeReadyFuture( children );
+ }
+ 
+ 
+diff --git a/src/3d/terrain/qgsquantizedmeshterraingenerator.cpp b/src/3d/terrain/qgsquantizedmeshterraingenerator.cpp
+index 66a99d29..07997076 100644
+--- a/src/3d/terrain/qgsquantizedmeshterraingenerator.cpp
++++ b/src/3d/terrain/qgsquantizedmeshterraingenerator.cpp
+@@ -297,7 +297,7 @@ QFuture<QVector<QgsChunkNode *>> QgsQuantizedMeshTerrainGenerator::createChildre
+     children.push_back( new QgsChunkNode( childId, QgsBox3D( corner1, corner2 ), mMetadata->geometricErrorAtZoom( tile.zoomLevel() ), node ) );
+   }
+ 
+-  return QtFuture::makeReadyValueFuture( children );
++  return QtFuture::makeReadyFuture( children );
+ }
+ 
+ bool QgsQuantizedMeshTerrainGenerator::setLayer( QgsTiledSceneLayer *layer )
+diff --git a/src/app/3d/qgs3dicongenerator.cpp b/src/app/3d/qgs3dicongenerator.cpp
+index 4db95343..2db06c2a 100644
+--- a/src/app/3d/qgs3dicongenerator.cpp
++++ b/src/app/3d/qgs3dicongenerator.cpp
+@@ -84,7 +84,7 @@ void Qgs3DIconGenerator::generateIcon( QgsStyle *style, QgsStyle::StyleEntity ty
+       // capturing 3d thumbnails involves event looping -- we don't want to trigger an event loop immediately here,
+       // as this method may have been called while painting a widget (eg a list widget showing the style model), and
+       // processing the event loop while drawing a widget is a VERY BAD THING
+-      QMetaObject::invokeMethod( this, &Qgs3DIconGenerator::generateThumbnailForMaterial, Qt::QueuedConnection, style, name );
++      QMetaObject::invokeMethod( this, [this, style, name]() { generateThumbnailForMaterial( style, name ); }, Qt::QueuedConnection );
+       break;
+     }
+   }
+diff --git a/src/core/effects/qgsimageoperation.cpp b/src/core/effects/qgsimageoperation.cpp
+index 947860ec..8162a207 100644
+--- a/src/core/effects/qgsimageoperation.cpp
++++ b/src/core/effects/qgsimageoperation.cpp
+@@ -986,7 +986,9 @@ bool QgsImageOperation::isBlankImage( const QImage &image )
+     case QImage::Format_BGR888:
+     case QImage::Format_RGBX16FPx4:
+     case QImage::Format_RGBX32FPx4:
++#if QT_VERSION >= QT_VERSION_CHECK( 6, 8, 0 )
+     case QImage::Format_CMYK8888:
++#endif
+     case QImage::NImageFormats:
+       return false;
+ 
+diff --git a/src/core/geometry/qgsgeos.cpp b/src/core/geometry/qgsgeos.cpp
+index 1334c299..ec977d08 100644
+--- a/src/core/geometry/qgsgeos.cpp
++++ b/src/core/geometry/qgsgeos.cpp
+@@ -2002,7 +2002,11 @@ std::unique_ptr<QgsSimpleCurve> QgsGeos::sequenceToSimpleCurve( const GEOSGeomet
+   GEOSContextHandle_t context = QgsGeosContext::get();
+ 
+   const int geometryType = GEOSGeomTypeId_r( context, geos );
+-  if ( !( geometryType == GEOS_LINESTRING || geometryType == GEOS_LINEARRING || geometryType == GEOS_CIRCULARSTRING ) )
++  if ( !( geometryType == GEOS_LINESTRING || geometryType == GEOS_LINEARRING
++#if GEOS_VERSION_NUM >= GEOS_COMPUTE_VERSION( 3, 15, 0 )
++          || geometryType == GEOS_CIRCULARSTRING
++#endif
++          ) )
+     return nullptr;
+ 
+   const GEOSCoordSequence *cs = GEOSGeom_getCoordSeq_r( context, geos );
+@@ -2045,10 +2049,12 @@ std::unique_ptr<QgsSimpleCurve> QgsGeos::sequenceToSimpleCurve( const GEOSGeomet
+   {
+     simpleCurve = std::make_unique<QgsLineString>( xOut, yOut, zOut, mOut );
+   }
++#if GEOS_VERSION_NUM >= GEOS_COMPUTE_VERSION( 3, 15, 0 )
+   else if ( geometryType == GEOS_CIRCULARSTRING )
+   {
+     simpleCurve = std::make_unique<QgsCircularString>( xOut, yOut, zOut, mOut );
+   }
++#endif
+   return simpleCurve;
+ }
+ 
+@@ -2631,7 +2637,7 @@ std::unique_ptr<QgsAbstractGeometry> QgsGeos::concaveHullOfPolygons( double leng
+ {
+ #if GEOS_VERSION_NUM < GEOS_COMPUTE_VERSION( 3, 11, 0 )
+   ( void ) allowHoles;
+-  ( void ) targetPercent;
++  ( void ) lengthRatio;
+   ( void ) errorMsg;
+   throw QgsNotSupportedException( QObject::tr( "Calculating concaveHullOfPolygons requires a QGIS build based on GEOS 3.11 or later" ) );
+ #else
+diff --git a/src/core/qgsconnectionpool.h b/src/core/qgsconnectionpool.h
+index c537a1bc..8dc1bf53 100644
+--- a/src/core/qgsconnectionpool.h
++++ b/src/core/qgsconnectionpool.h
+@@ -105,7 +105,7 @@ template<typename T> class QgsConnectionPoolGroup
+       QgsDebugMsgLevel( u"Trying to acquire connection"_s, 2 );
+       const int requiredFreeConnectionCount = requestMayBeNested ? 1 : 3;
+       // we are going to acquire a resource - if no resource is available, we will block here
+-      if ( !sem.tryAcquire( requiredFreeConnectionCount, QDeadlineTimer( timeout ) ) )
++      if ( !sem.tryAcquire( requiredFreeConnectionCount, timeout ) )
+       {
+         QgsDebugMsgLevel( u"Failed to acquire semaphore"_s, 2 );
+         return nullptr;
+diff --git a/src/html_to_pdf/qgshtmltopdf.cpp b/src/html_to_pdf/qgshtmltopdf.cpp
+index 8d2554b1..37c96eb0 100644
+--- a/src/html_to_pdf/qgshtmltopdf.cpp
++++ b/src/html_to_pdf/qgshtmltopdf.cpp
+@@ -29,6 +29,7 @@ using namespace Qt::StringLiterals;
+ #include <QEventLoop>
+ #include <QCoreApplication>
+ #include <QUrl>
++#include <QSizeF>
+ #include <QWebEngineCertificateError>
+ #include <QWebEngineNavigationRequest>
+ #include <QWebEngineLoadingInfo>
+@@ -71,7 +72,13 @@ QgsHtmlToPdf::QgsHtmlToPdf()
+       std::cout << "[NETWORK] Loading initiated...\n";
+     }
+   } );
++#if QTWEBENGINECORE_VERSION >= QT_VERSION_CHECK( 6, 8, 0 )
+   connect( &mPage, &QWebEnginePage::permissionRequested, this, []( QWebEnginePermission permissionRequest ) { permissionRequest.deny(); } );
++#else
++  connect( &mPage, &QWebEnginePage::featurePermissionRequested, this, [this]( const QUrl &origin, QWebEnginePage::Feature feature ) {
++    mPage.setFeaturePermission( origin, feature, QWebEnginePage::PermissionDeniedByUser );
++  } );
++#endif
+ 
+   connect( &mPage, &QWebEnginePage::pdfPrintingFinished, this, &QgsHtmlToPdf::onPdfFinished );
+ }

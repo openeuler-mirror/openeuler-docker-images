@@ -65,7 +65,7 @@ To set up environment variables for deploying DBQnA services, follow these steps
 
 3. Set up other environment variables:
 
-   > Get `set_env.sh` here: [set_env.sh](https://gitcode.com/openeuler/openeuler-docker-images/tree/master/AI/opea/text2sql/doc/set_env.sh)
+   > Save the environment variables above into a local `set_env.sh`.
 
    ```bash 
    # on Xeon
@@ -74,11 +74,9 @@ To set up environment variables for deploying DBQnA services, follow these steps
 
 ### Quick Start: 2.Run Docker Compose 
 
-Select the compose.yaml file that matches your hardware.
+Select the compose file that matches your hardware, save it as `compose.yml` in the current directory.
 
 CPU example:
-
-> Get `compose.yml` here: [compose.yml](https://gitcode.com/openeuler/openeuler-docker-images/tree/master/AI/opea/text2sql/doc/compose.yml)
 
 ```bash
 docker compose -f compose.yml up -d

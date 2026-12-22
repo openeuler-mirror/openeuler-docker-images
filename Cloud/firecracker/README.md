@@ -11,7 +11,7 @@ Current Firecracker images are built on the [openEuler](https://repo.openeuler.o
 
 Firecracker is an open source virtualization technology that is purpose-built for creating and managing secure, multi-tenant container and function-based services that provide serverless operational models. Firecracker runs workloads in lightweight virtual machines, called microVMs, which combine the security and isolation properties provided by hardware virtualization technology with the speed and flexibility of containers.
 
-Read more on [Firecracker](https://firecracker-microvm.github.io).
+Learn more on [Firecracker](https://firecracker-microvm.io).
 
 # Supported tags and respective Dockerfile links
 The tag of each `firecracker` docker image is consist of the version of `firecracker` and the version of basic image. The details are as follows
@@ -19,6 +19,7 @@ The tag of each `firecracker` docker image is consist of the version of `firecra
 | Tag | Currently | Architectures |
 |-----|-----------|---------------|
 |[1.19.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/firecracker/1.19.0/24.03-lts-sp4/Dockerfile) | Firecracker 1.19.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.18.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/firecracker/1.18.0/24.03-lts-sp4/Dockerfile) | Firecracker 1.18.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` based on their requirements.
@@ -35,11 +36,13 @@ In this usage, users can select the corresponding `{Tag}` based on their require
 	docker run --rm openeuler/firecracker:{Tag} firecracker --version
 	```
 
-- Run Firecracker with access to KVM
+- Start Firecracker with the API socket exposed inside the container
+
+	Firecracker requires read/write access to `/dev/kvm`. In this example, the API socket is shared through a mounted directory:
 
 	```
-	docker run --rm --privileged openeuler/firecracker:{Tag} \
-	    firecracker --api-sock /tmp/firecracker.socket
+	docker run --rm --device /dev/kvm -v /tmp/firecracker:/tmp/firecracker \
+	    openeuler/firecracker:{Tag} firecracker --api-sock /tmp/firecracker/firecracker.socket
 	```
 
 - Start a long-running container for exploration

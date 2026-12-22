@@ -1,0 +1,70 @@
+name: accelerated-container-image
+category: cloud
+description: Accelerated Container Image 是论文 DADI（Block-Level Image Service for Agile and Elastic Application Deployment）的开源实现，其核心 overlaybd 是一种基于块设备的远程镜像格式，通过 TCMU 在用户态提供块设备视图，支持按需拉取镜像数据而无需在容器运行前下载并解压完整镜像，从而实现容器的快速冷启动。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  accelerated-container-image镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.4.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/accelerated-container-image/1.4.5/24.03-lts-sp4/Dockerfile) | accelerated-container-image 1.4.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/accelerated-container-image:{Tag}
+  ```
+
+usage: |
+  - 运行 overlaybd 转换器
+
+    ```
+    docker run --rm openeuler/accelerated-container-image:{Tag} -r registry.hub.docker.com/library/redis -i 6.2.1 -o 6.2.1_obd_new
+    ```
+
+  - 交互式 shell 启动进入容器
+
+    ```
+    docker run -it --rm --entrypoint bash openeuler/accelerated-container-image:{Tag}
+    ```
+
+  - 启动 overlaybd snapshotter
+
+    ```
+    docker run -d --name my-overlaybd-snapshotter --privileged \
+      -v /run/overlaybd-snapshotter:/run/overlaybd-snapshotter \
+      -v /var/lib/containerd:/var/lib/containerd \
+      --entrypoint /opt/overlaybd/snapshotter/overlaybd-snapshotter \
+      openeuler/accelerated-container-image:{Tag}
+    ```
+    默认的 snapshotter 配置文件为 `/etc/overlaybd-snapshotter/config.json`。
+
+  - 查看容器运行日志
+
+    ```
+    docker logs -f my-overlaybd-snapshotter
+    ```
+
+  - 在运行中的容器内执行命令
+
+    ```
+    docker exec -it my-overlaybd-snapshotter /bin/bash
+    ```
+
+license: Apache-2.0 license
+similar_packages:
+  - soci-snapshotter: 基于 FUSE 的延迟拉取快照器，支持将 OCI 镜像按需拉取，但不提供块设备接口。
+dependency:
+  - golang
+
+homepage: https://github.com/containerd/accelerated-container-image
+upstream:
+  backend: GitHub
+  version_url: containerd/accelerated-container-image
+  version_prefix: v
+  version_filter: rc;alpha;beta;pre
+  version_scheme: RPM

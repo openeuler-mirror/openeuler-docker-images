@@ -21,7 +21,7 @@ tags: |
 download: |
   拉取镜像到本地
   ```
-  docker pull openeuler/strongSwan:{Tag}
+  docker pull openeuler/strongswan:{Tag}
   ```
 
 usage: |

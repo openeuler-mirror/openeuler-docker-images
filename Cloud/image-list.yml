@@ -53,3 +53,4 @@ images:
   spring-cloud-kubernetes: spring-cloud-kubernetes
   spring-cloud-vault: spring-cloud-vault
   firecracker: firecracker
+  accelerated-container-image: accelerated-container-image
