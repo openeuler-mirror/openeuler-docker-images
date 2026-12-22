@@ -169,3 +169,4 @@ images:
   pciutils: pciutils
   typescript: typescript
   uadk: uadk
+  gozstd: gozstd
