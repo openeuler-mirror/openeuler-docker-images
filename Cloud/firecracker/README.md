@@ -18,6 +18,7 @@ The tag of each `firecracker` docker image is consist of the version of `firecra
 
 | Tag | Currently | Architectures |
 |-----|-----------|---------------|
+|[1.19.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/firecracker/1.19.0/24.03-lts-sp4/Dockerfile) | Firecracker 1.19.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.18.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/firecracker/1.18.0/24.03-lts-sp4/Dockerfile) | Firecracker 1.18.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
