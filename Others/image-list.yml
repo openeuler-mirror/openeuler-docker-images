@@ -159,3 +159,4 @@ images:
   pcre2: pcre2
   fcgi: fcgi
   modsecurity: modsecurity
+  openzl: openzl
