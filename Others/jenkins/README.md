@@ -20,6 +20,7 @@ The tag of each `jenkins` docker image is consist of the version of `jenkins` an
 |----------------------------------------------------------------------------------------------------------------------------------|------------------------------------------|---------------|
 |[2.586-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/jenkins/2.586/24.03-lts-sp4/Dockerfile) | jenkins 2.586 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.595-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/jenkins/2.595/24.03-lts-sp4/Dockerfile) | jenkins 2.595 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2.596-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/jenkins/2.596/24.03-lts-sp4/Dockerfile) | jenkins 2.596 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.585-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/jenkins/2.585/24.03-lts-sp4/Dockerfile) | jenkins 2.585 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.584-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/jenkins/2.584/24.03-lts-sp4/Dockerfile) | jenkins 2.584 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.583-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/jenkins/2.583/24.03-lts-sp4/Dockerfile) | jenkins 2.583 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
