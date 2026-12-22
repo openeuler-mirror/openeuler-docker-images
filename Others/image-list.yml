@@ -174,3 +174,4 @@ images:
   curl: curl
   rspamd: rspamd
   chromium: chromium
+  git: git
