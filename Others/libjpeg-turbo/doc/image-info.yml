@@ -1,0 +1,82 @@
+name: libjpeg-turbo
+category: others
+description: libjpeg-turbo 是一个 JPEG 图像编解码库，使用 SIMD 指令在常见 CPU 架构上加速基线 JPEG 和渐进式 JPEG 的压缩与解压缩。它实现了传统的 libjpeg API 以及 TurboJPEG API，并提供 cjpeg、djpeg、jpegtran 等命令行工具。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  libjpeg-turbo镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[3.2.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/libjpeg-turbo/3.2.2/24.03-lts-sp4/Dockerfile) | libjpeg-turbo 3.2.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/libjpeg-turbo:{Tag}
+  ```
+
+usage: |
+  用户可根据自身需求选择对应版本的 `{Tag}`。
+
+  - 拉取镜像
+
+    ```
+    docker pull openeuler/libjpeg-turbo:{Tag}
+    ```
+
+  - 查看已安装的 libjpeg-turbo 版本
+
+    ```
+    docker run --rm openeuler/libjpeg-turbo:{Tag} cjpeg -version
+    ```
+
+  - 将图像压缩为 JPEG 格式
+
+    将输入图像（如 `input.png`）放在当前目录，压缩后的 JPEG 文件以 `output.jpg` 保存到同一目录。
+
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/libjpeg-turbo:{Tag} cjpeg -quality 85 -outfile output.jpg input.png
+    ```
+
+  - 将 JPEG 图像解压缩为 PNG 格式
+
+    将输入 JPEG 文件（如 `input.jpg`）放在当前目录，解压后的 PNG 文件以 `output.png` 保存到同一目录。
+
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/libjpeg-turbo:{Tag} djpeg -png -outfile output.png input.jpg
+    ```
+
+  - 启动长期运行容器以便探索
+
+    ```
+    docker run -d --name my-libjpeg-turbo openeuler/libjpeg-turbo:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+
+    ```
+    docker logs -f my-libjpeg-turbo
+    ```
+
+  - 进入容器交互式终端
+
+    ```
+    docker exec -it my-libjpeg-turbo bash
+    ```
+
+license: IJG License and Modified BSD License
+similar_packages:
+  - libjpeg: libjpeg 是传统的 JPEG 图像编解码库，libjpeg-turbo 在保持 API/ABI 兼容的同时通过 SIMD 指令提升其性能。
+  - libspng: libspng 是一个轻量级的 PNG 图像编解码库，libjpeg-turbo 的 cjpeg 和 djpeg 工具使用它处理 PNG 格式。
+dependency:
+  - glibc
+homepage: https://libjpeg-turbo.org
+upstream:
+  backend: GitHub
+  version_url: libjpeg-turbo/libjpeg-turbo
+  version_filter: alpha;beta;rc
+  version_scheme: RPM

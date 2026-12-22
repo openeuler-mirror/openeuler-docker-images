@@ -186,3 +186,4 @@ images:
   pymupdf: pymupdf
   cmake: cmake
   featurecounts: featurecounts
+  libjpeg-turbo: libjpeg-turbo
