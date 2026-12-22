@@ -1,0 +1,74 @@
+name: openhands
+category: ai
+description: OpenHands 是面向软件工程智能体的开源平台，为开发者提供用于在真实工程工作流中运行编码智能体的 GUI、CLI、SDK 与企业级控制平面。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  openhands镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.58.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/openhands/1.58.0/24.03-lts-sp4/Dockerfile) | OpenHands 1.58.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/openhands:{Tag}
+  ```
+
+usage: |
+  - 拉取 `openeuler/openhands` 镜像
+    ```bash
+    docker pull openeuler/openhands:{Tag}
+    ```
+
+  - 启动 OpenHands 容器
+    ```bash
+    mkdir -p ~/projects
+    docker run -itd --name my-openhands \
+        -p 127.0.0.1:8000:8000 \
+        -e AGENT_CANVAS_ALLOW_LAN_SESSION_KEY=true \
+        -v openhands-data:/home/openhands/.openhands \
+        -v ~/projects:/projects \
+        openeuler/openhands:{Tag}
+    ```
+    容器运行后，通过 `http://localhost:8000/canvas` 访问 Agent Canvas。
+
+  - 容器启动选项
+
+    | Option | Description |
+    |--|--|
+    | `--name my-openhands` | 将容器命名为 `my-openhands`。 |
+    | `-p 127.0.0.1:8000:8000` | 将容器的 8000 端口发布到宿主机回环地址的 8000 端口，该端口是 Agent Canvas 的统一入口端口。 |
+    | `-e AGENT_CANVAS_ALLOW_LAN_SESSION_KEY=true` | 在前端页面中嵌入会话 API 密钥；请仅在宿主机端口限制为本机回环地址时使用。 |
+    | `-v openhands-data:/home/openhands/.openhands` | 将设置、密钥、会话与自动化数据持久化到名为 `openhands-data` 的数据卷。 |
+    | `-v ~/projects:/projects` | 将宿主机项目目录挂载到容器工作目录 `/projects`。 |
+    | `-itd` | 以交互模式在后台启动容器。 |
+    | `openeuler/openhands:{Tag}` | 指定要运行的 Docker 镜像，将 `{Tag}` 替换为所需的 `openeuler/openhands` 镜像版本或标签。 |
+
+  - 查看容器运行日志
+    ```bash
+    docker logs -f my-openhands
+    ```
+
+  - 获取交互式 shell
+    ```bash
+    docker exec -it my-openhands /bin/bash
+    ```
+
+license: MIT
+similar_packages: []
+dependency:
+  - curl
+  - git
+  - dumb-init
+homepage: https://openhands.dev
+upstream:
+  backend: GitHub
+  version_url: OpenHands/OpenHands
+  version_prefix: v
+  version_filter: rc;alpha;beta;candidate;pre
+  version_scheme: RPM
