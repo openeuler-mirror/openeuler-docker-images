@@ -188,3 +188,4 @@ images:
   featurecounts: featurecounts
   libjpeg-turbo: libjpeg-turbo
   playwright: playwright
+  tf-rmm: tf-rmm
