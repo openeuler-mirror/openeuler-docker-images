@@ -14,6 +14,7 @@ tags: |
   |[0.7.53-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/deepagents/0.7.53/24.03-lts-sp4/Dockerfile)| deepagents 0.7.53 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
   |[0.7.55-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/deepagents/0.7.55/24.03-lts-sp4/Dockerfile)| deepagents 0.7.55 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
   |[0.7.56-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/deepagents/0.7.56/24.03-lts-sp4/Dockerfile)| deepagents 0.7.56 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+  |[0.7.56-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/deepagents/0.7.56/24.03-lts-sp3/Dockerfile)| deepagents 0.7.56 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 download: |
   拉取镜像到本地
   ```
