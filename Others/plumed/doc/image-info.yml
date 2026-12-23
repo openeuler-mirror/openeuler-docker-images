@@ -1,0 +1,62 @@
+name: plumed
+category: others
+description: PLUMED 是一个开源、社区开发的库，提供增强采样算法、自由能方法以及分析分子动力学（MD）模拟海量数据的工具。这些技术可与大量描述物理、化学、材料科学和生物学复杂过程的集体变量结合使用，并能与 ACEMD、Amber、DL_POLY、GROMACS、LAMMPS、NAMD、OpenMM 等主流分子动力学引擎协同工作。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  plumed镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.10.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/plumed/2.10.3/24.03-lts-sp4/Dockerfile) | PLUMED 2.10.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/plumed:{Tag}
+  ```
+
+usage: |
+  - 查看 PLUMED 版本
+    ```
+    docker run --rm openeuler/plumed:{Tag} plumed info --version
+    ```
+
+  - 查看 PLUMED 命令行帮助
+    ```
+    docker run --rm openeuler/plumed:{Tag} plumed --help
+    ```
+
+  - 启动 PLUMED 容器
+    ```
+    docker run -dit --name my-plumed openeuler/plumed:{Tag} bash
+    ```
+
+  - 查看容器运行日志
+    ```
+    docker logs -f my-plumed
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-plumed /bin/bash
+    ```
+
+license: LGPL-3.0
+similar_packages:
+  - N/A
+dependency:
+  - gsl
+  - fftw
+  - openblas
+  - zlib
+homepage: https://www.plumed.org/
+upstream:
+  backend: GitHub
+  version_url: plumed/plumed2
+  version_prefix: v
+  version_filter: alpha;beta;rc;candidate;pre
+  version_scheme: RPM
