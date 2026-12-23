@@ -1,0 +1,25 @@
+diff --git a/bibc/renum/onmetl.c b/bibc/renum/onmetl.c
+index 665752b..6770adb 100644
+--- a/bibc/renum/onmetl.c
++++ b/bibc/renum/onmetl.c
+@@ -23,11 +23,13 @@
+ #endif
+ 
+ /* Prototypes of internal functions */
++#ifdef _HAVE_METIS
+ int ReadGraphL(graph_t *, int *, int *, int *, int *, int *);
+ int ComputeFillInL(graph_t *, idx_t *, idx_t *, idx_t *, int *,
+                    int *, double *, int *, int *);
+ int smbfctl(int, idx_t *, idx_t *, idx_t *, idx_t *, idx_t *, int *, idx_t *,
+             idx_t *, int *, idx_t *, idx_t *, int *, int *, double *);
++#endif
+ 
+ 
+ void DEFPPPPPPPPPPPPP(ONMETL,onmetl, nbnd,nadj,
+diff --git a/bibpyt/pkginfo.py b/bibpyt/pkginfo.py
+new file mode 100644
+index 0000000..888902e
+--- /dev/null
++++ b/bibpyt/pkginfo.py
+@@ -0,0 +1 @@
++pkginfo = ((13, 0, 0), '832565d', 'default', '01/05/2017', 'default', 0, [])
