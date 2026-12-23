@@ -1,0 +1,62 @@
+name: 3d-dna
+category: others
+description: 3D-DNA 是一套用于从 Hi-C 数据构建染色体长度 scaffolds 的从头组装管线，包含脚手架、可视化、纠错、抛光、拆分、密封、合并与定稿等模块，该版本 (201008) 增加了兼容 JBAT 的分型模块。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  3d-dna镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[201008-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/3d-dna/201008/24.03-lts-sp4/Dockerfile) | 3d-dna 201008 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/3d-dna:{Tag}
+  ```
+
+usage: |
+  - 查看 3D-DNA 管线命令行帮助
+    ```
+    docker run --rm openeuler/3d-dna:{Tag} run-asm-pipeline.sh --help
+    ```
+
+  - 运行 3D-DNA 组装管线
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/3d-dna:{Tag} \
+        run-asm-pipeline.sh assembly.fasta merged_nodups.txt
+    ```
+
+  - 启动用于探索的长期运行容器
+    ```
+    docker run -d --name my-3d-dna openeuler/3d-dna:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-3d-dna
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-3d-dna bash
+    ```
+
+license: MIT license
+similar_packages:
+  - Juicer: Aiden Lab 开发的 Hi-C 数据预处理流程，可生成 3D-DNA 所需的 merged_nodups 文件
+  - Juicebox Assembly Tools: 与 3D-DNA 配合用于手工审阅和编辑组装结果的工具
+dependency:
+  -
+
+homepage: https://aidenlab.org/
+upstream:
+  backend: GitHub
+  version_url: aidenlab/3d-dna
+  version_prefix:
+  version_filter:
+  version_scheme: RPM
