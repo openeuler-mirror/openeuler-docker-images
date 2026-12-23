@@ -200,3 +200,4 @@ images:
   sklearn: sklearn
   openhands: openhands
   tencentdb-agent-memory: tencentdb-agent-memory
+  audio: audio
