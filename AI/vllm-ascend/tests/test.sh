@@ -396,6 +396,47 @@ main() {
 
     load_cann_env
 
+    cat > "${WORKDIR}/sitecustomize.py" <<'PY'
+import ctypes
+import glob
+import os
+
+
+def _seed_soc_version():
+    try:
+        acl = ctypes.CDLL("libascendcl.so")
+        acl.aclrtGetSocName.restype = ctypes.c_char_p
+        if acl.aclrtGetSocName():
+            return
+        rt = ctypes.CDLL("libruntime.so")
+        rt.rtSetSocVersion.argtypes = [ctypes.c_char_p]
+        rt.rtSetSocVersion.restype = ctypes.c_int
+    except OSError:
+        return
+
+    soc = os.environ.get("SOC_VERSION", "")
+    if not soc:
+        return
+    candidates = []
+    home = os.environ.get("ASCEND_HOME_PATH") or os.environ.get("ASCEND_TOOLKIT_HOME") or ""
+    for pattern in (
+        os.path.join(home, "data", "platform_config", "*.ini"),
+        os.path.join(home, "*", "data", "platform_config", "*.ini"),
+    ):
+        for path in glob.glob(pattern):
+            name = os.path.splitext(os.path.basename(path))[0]
+            if name.lower() == soc.lower():
+                candidates.append(name)
+    candidates.append(soc[:1].upper() + soc[1:])
+    for name in candidates:
+        if rt.rtSetSocVersion(name.encode()) == 0:
+            return
+
+
+_seed_soc_version()
+PY
+    export PYTHONPATH="${WORKDIR}${PYTHONPATH:+:${PYTHONPATH}}"
+
     test_package_version || failures=$((failures + 1))
     test_platform_plugin_entrypoint || failures=$((failures + 1))
     test_register_npu_platform || failures=$((failures + 1))
