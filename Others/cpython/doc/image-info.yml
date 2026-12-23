@@ -1,0 +1,51 @@
+name: cpython
+category: others
+description: 这是 Python 3.15.3 版本。Python 是一种编程语言，能够让你快速工作并有效地集成系统。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  cpython镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[3.15.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/cpython/3.15.3/24.03-lts-sp4/Dockerfile)| CPython 3.15.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/cpython:{Tag}
+  ```
+
+usage: |
+  - 在后台启动 CPython 容器
+    ```
+    docker run -d --name my-cpython openeuler/cpython:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-cpython
+    ```
+
+  - 进入容器交互式 shell
+    ```
+    docker exec -it my-cpython bash
+    ```
+
+license: PSF-2.0
+similar_packages:
+  -
+
+dependency:
+  -
+
+homepage: https://github.com/python/cpython
+upstream:
+  backend: GitHub
+  version_url: python/cpython
+  version_prefix: v
+  version_filter: b;rc;alpha;beta
+  version_scheme: RPM
