@@ -1,2 +1,4 @@
 2.4.9-oe2403sp4:
   path: 2.4.9/24.03-lts-sp4/Dockerfile
+2.4.11-oe2403sp4:
+  path: 2.4.11/24.03-lts-sp4/Dockerfile

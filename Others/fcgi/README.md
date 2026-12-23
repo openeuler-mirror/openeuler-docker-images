@@ -18,6 +18,7 @@ The tag of each `fcgi` docker image is consist of the version of `fcgi` and the 
 
 | Tag | Currently | Architectures |
 |-----|-----------|---------------|
+|[2.4.11-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/fcgi/2.4.11/24.03-lts-sp4/Dockerfile) | fcgi 2.4.11 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.4.9-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/fcgi/2.4.9/24.03-lts-sp4/Dockerfile) | fcgi 2.4.9 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
