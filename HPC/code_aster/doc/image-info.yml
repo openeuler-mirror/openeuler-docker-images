@@ -31,7 +31,7 @@ usage: |
 
   验证源码与环境（对应 tests/test.sh 的 test_version、test_source_tree、test_python27、test_numpy）：
   ```
-  docker run --rm openeuler/code_aster:{Tag} /bin/bash -c "git -C /workspace/Code_Aster rev-parse --short 7 HEAD && python2 --version && python2 -c 'import numpy; print(numpy.__version__)'"
+  docker run --rm openeuler/code_aster:{Tag} /bin/bash -c "git -C /workspace/Code_Aster rev-parse --short=7 HEAD && test -f /workspace/Code_Aster/wscript && python2 --version && python2 -c 'import numpy as np; a = np.array([[3.0, 1.0], [1.0, 2.0]]); b = np.array([9.0, 8.0]); x = np.linalg.solve(a, b); print(\"%.6f %.6f\" % (x[0], x[1]))'"
   ```
 
 license: GPL-3.0
