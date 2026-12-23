@@ -65,7 +65,7 @@ RUN git config --global http.postBuffer 524288000 && \
     test -x /opt/3fs/bin/mgmtd_main && \
     rm -rf /tmp/3fs
 
-RUN yum -y remove wget gcc make git curl llvm-toolset-18 llvm-toolset-18-clang llvm-toolset-18-lld llvm-toolset-18-clang-devel llvm-toolset-18-compiler-rt llvm-toolset-18-clang-tools-extra && \
+RUN yum -y remove wget gcc make git llvm-toolset-18 llvm-toolset-18-clang llvm-toolset-18-lld llvm-toolset-18-clang-devel llvm-toolset-18-compiler-rt llvm-toolset-18-clang-tools-extra && \
     yum clean all
 
 RUN yum -y install fuse3-libs openssl-libs lz4 xz-libs double-conversion libdwarf libunwind libaio gflags glog gperftools boost-filesystem boost-system boost-program-options libuv libatomic && \
