@@ -19,6 +19,7 @@ The tag of each `phonopy` docker image is consist of the version of `phonopy` an
 | Tag | Currently | Architectures |
 |-----|-----------|---------------|
 |[4.14.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/phonopy/4.14.0/24.03-lts-sp4/Dockerfile)| Phonopy 4.14.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[4.15.0-oe2203sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/phonopy/4.15.0/22.03-lts-sp4/Dockerfile)| Phonopy 4.15.0 on openEuler 22.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` and `container startup options` based on their requirements.
