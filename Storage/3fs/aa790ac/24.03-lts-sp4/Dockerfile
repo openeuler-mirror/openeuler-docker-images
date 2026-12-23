@@ -23,7 +23,7 @@ ARG FDB_VERSION=7.3.77
 RUN yum -y install --setopt=timeout=60 cmake meson ninja-build pkgconf libuv-devel lz4-devel xz-devel double-conversion-devel libdwarf-devel libaio-devel gflags-devel glog-devel gtest-devel gmock-devel llvm-toolset-18 llvm-toolset-18-clang llvm-toolset-18-lld llvm-toolset-18-clang-devel llvm-toolset-18-compiler-rt llvm-toolset-18-clang-tools-extra gperftools-devel libevent-devel git wget curl tar gzip bzip2 unzip xz file gcc gcc-c++ make fuse3-devel openssl-devel boost-devel libatomic autoconf automake libtool m4 gettext patch rdma-core-devel numactl-devel python3-devel python3-pip bzip2-devel libcap-devel libnl3-devel libpq-devel libsodium-devel snappy-devel nasm zlib-devel && \
     yum clean all
 
-RUN if [ "$(uname -m)" = "x86_64" ]; then yum -y install --setopt=timeout=60 rust cargo && yum clean all; else bash -c "curl --proto '=https' --tlsv1.2 --retry 5 --retry-delay 3 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.100.1"; fi
+RUN curl --proto '=https' --tlsv1.2 --retry 5 --retry-delay 3 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.100.1
 
 ENV PATH="/root/.cargo/bin:${PATH}"
 
@@ -65,7 +65,7 @@ RUN git config --global http.postBuffer 524288000 && \
     test -x /opt/3fs/bin/mgmtd_main && \
     rm -rf /tmp/3fs
 
-RUN yum -y remove wget gcc make && \
+RUN yum -y remove wget gcc make git curl llvm-toolset-18 llvm-toolset-18-clang llvm-toolset-18-lld llvm-toolset-18-clang-devel llvm-toolset-18-compiler-rt llvm-toolset-18-clang-tools-extra && \
     yum clean all
 
 RUN yum -y install fuse3-libs openssl-libs lz4 xz-libs double-conversion libdwarf libunwind libaio gflags glog gperftools boost-filesystem boost-system boost-program-options libuv libatomic && \
