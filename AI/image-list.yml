@@ -199,3 +199,4 @@ images:
   tokenizers: tokenizers
   sklearn: sklearn
   openhands: openhands
+  tencentdb-agent-memory: tencentdb-agent-memory
