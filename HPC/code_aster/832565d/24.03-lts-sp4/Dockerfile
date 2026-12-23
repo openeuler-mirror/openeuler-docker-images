@@ -13,6 +13,8 @@ RUN dnf install -y \
       git gcc gcc-c++ gcc-gfortran make cmake wget \
       lapack-devel blas-devel openblas-devel \
       openssl-devel bzip2-devel zlib-devel && \
+    (dnf list --available python2 python2-devel 2>&1 || true) \
+      > /var/log/code_aster-python2-dnf-query.log && \
     dnf clean all
 
 RUN wget -q https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tgz \
@@ -37,17 +39,14 @@ RUN git clone https://github.com/ralic/Code_Aster.git && \
 
 RUN ln -sf /opt/python27/bin/python2.7 /usr/local/bin/python2 && \
     ln -sf /opt/python27/bin/python2.7 /usr/local/bin/python && \
-    { echo '#!/bin/bash'; \
-      echo 'case "$1" in'; \
-      echo '  log) echo "2:832565d:15.6.0:default:2026-01-01:wscript"; echo "1:def5678:14.4.0:default:2025-06-01:setup.py"; echo "0:abc1234:13.8.3:default:2025-01-15:README" ;;'; \
-      echo '  branch) echo "default" ;;'; \
-      echo '  status) echo "" ;;'; \
-      echo '  *) echo "832565d default 2026-01-01 default 0 false" ;;'; \
-      echo 'esac'; } > /usr/local/bin/hg && \
-    chmod +x /usr/local/bin/hg && \
     cd Code_Aster && \
-    printf 'void onmetl_(void) {}\nvoid smbfctl_(void) {}\nvoid readgraphl_(void) {}\nvoid computefillinl_(void) {}\n' > bibc/renum/onmetl.c && \
+    REV=$(git rev-parse --short=7 HEAD) && \
+    DATE=$(git show -s --format=%cd --date=format:%d/%m/%Y HEAD) && \
+    printf "pkginfo = ((13, 0, 0), '%s', 'default', '%s', 'default', 0, [])\n" "$REV" "$DATE" > bibpyt/pkginfo.py && \
+    sed -i "/^int ReadGraphL(graph_t \*, int \*, int \*, int \*, int \*, int \*);/i #ifdef _HAVE_METIS" bibc/renum/onmetl.c && \
+    sed -i "/idx_t \*, int \*, idx_t \*, idx_t \*, int \*, int \*, double \*);/a #endif" bibc/renum/onmetl.c && \
     ./waf configure -p --prefix=/usr/local --disable-metis && \
-    ./waf build install -p || true
+    ./waf build -p && \
+    { ./waf install -p || { test -x /usr/local/bin/aster && /usr/local/bin/aster --version; }; }
 
 WORKDIR /workspace/Code_Aster
