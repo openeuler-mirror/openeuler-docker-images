@@ -1,0 +1,56 @@
+name: imagej
+category: others
+description: ImageJ 是用于处理和分析科学图像的公共领域软件，使用 Java 编写，可在多种不同平台上运行。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  imagej镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.54-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/imagej/1.54/24.03-lts-sp4/Dockerfile) | ImageJ 1.54 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/imagej:{Tag}
+  ```
+
+usage: |
+  - 无界面运行 ImageJ 宏
+    ```
+    docker run --rm -v "$PWD":/data openeuler/imagej:{Tag} -batch /data/macro.ijm
+    ```
+
+  - 启动 ImageJ 容器用于探索
+    ```
+    docker run -d --name my-imagej --entrypoint sleep openeuler/imagej:{Tag} infinity
+    ```
+
+  - 查看容器运行日志
+    ```
+    docker logs -f my-imagej
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-imagej /bin/bash
+    ```
+
+license: public domain
+similar_packages:
+  - ImageJ2: ImageJ2 是对原始 ImageJ 的重写，面向多维图像数据，重点关注科学成像。
+  - Fiji: Fiji 是基于 ImageJ 构建的图像处理发行版。
+dependency:
+  - openjdk
+
+homepage: https://imagej.net/software/imagej/
+upstream:
+  backend: GitHub
+  version_url: imagej/imagej
+  version_prefix: v
+  version_filter: beta;rc
+  version_scheme: RPM
