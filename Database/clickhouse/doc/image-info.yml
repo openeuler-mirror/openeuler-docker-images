@@ -25,6 +25,7 @@ tags: |
   |[26.12.2.9-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.2.9/24.03-lts-sp4/Dockerfile) | clickhouse 26.12.2.9 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
   |[26.12.3.7-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.3.7/24.03-lts-sp4/Dockerfile) | clickhouse 26.12.3.7 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
   |[26.12.4.14-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.4.14/24.03-lts-sp4/Dockerfile) | clickhouse 26.12.4.14 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+  |[26.12.5.12-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.5.12/24.03-lts-sp4/Dockerfile) | clickhouse 26.12.5.12 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
   |[26.10.2.103-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.10.2.103/24.03-lts-sp4/Dockerfile) | clickhouse 26.10.2.103 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
   |[26.9.25.15-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.9.25.15/24.03-lts-sp4/Dockerfile) | clickhouse 26.9.25.15 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
   |[26.9.24.8-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.9.24.8/24.03-lts-sp4/Dockerfile) | clickhouse 26.9.24.8 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
