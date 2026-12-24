@@ -39,6 +39,19 @@ usage: |
         /workspace/draft.fasta > "$PWD/3d-dna-work/draft.cprops"
     ```
 
+  - 生成最终组装 fasta 输出
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/3d-dna:{Tag} \
+        /opt/3d-dna/finalize/finalize-output.sh \
+        -s 10000 sample.cprops sample.asm sample.fasta draft
+    ```
+
+  - 查看内置 Juicebox 命令行工具帮助
+    ```
+    docker run --rm openeuler/3d-dna:{Tag} \
+        java -jar /opt/3d-dna/visualize/juicebox_tools.jar
+    ```
+
   - 启动用于探索的长期运行容器
     ```
     docker run -d --name my-3d-dna openeuler/3d-dna:{Tag} sleep infinity
