@@ -81,7 +81,7 @@ RUN yum -y remove wget gcc gcc-c++ make git autoconf automake libtool m4 gettext
     rm -f /usr/lib64/libclang.so* /usr/share/cmake/Modules/CMakeDetermineCompileFeatures.cmake && \
     yum clean all
 
-RUN yum -y install fuse3-libs openssl-libs lz4 xz-libs double-conversion libdwarf libunwind libaio gflags glog gperftools boost-filesystem boost-system boost-program-options libuv libatomic && \
+RUN yum -y install fuse3-libs openssl-libs lz4 xz-libs double-conversion libdwarf libunwind libaio gflags glog gperftools boost-filesystem boost-system boost-program-options libuv libatomic snappy libsodium numactl-libs libibverbs libpq && \
     yum clean all
 
 ENV LD_LIBRARY_PATH=/opt/3fs/lib:/usr/local/lib
