@@ -31,6 +31,14 @@ usage: |
         run-asm-pipeline.sh assembly.fasta merged_nodups.txt
     ```
 
+  - 生成排序后的 cprops 文件
+    ```
+    mkdir -p "$PWD/3d-dna-work"
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/3d-dna:{Tag} \
+        gawk -f /opt/3d-dna/utils/generate-sorted-cprops-file.awk \
+        /workspace/draft.fasta > "$PWD/3d-dna-work/draft.cprops"
+    ```
+
   - 启动用于探索的长期运行容器
     ```
     docker run -d --name my-3d-dna openeuler/3d-dna:{Tag} sleep infinity
