@@ -52,4 +52,4 @@ RUN git init /opt/CTKAppLauncher && \
     cd /opt/Slicer-Release/Slicer-build && \
     QT_QPA_PLATFORM=offscreen QT_XCB_FORCE_SOFTWARE_OPENGL=1 LIBGL_ALWAYS_SOFTWARE=1 \
         ./Slicer --no-main-window --disable-modules --ignore-slicerrc \
-        --python-code "import slicer; exit(0 if slicer.app.applicationVersion.startswith('5.12.4') else 1)"
+        --python-code "import re, slicer; exit(0 if re.fullmatch(r'5\.12\.4(-[0-9]{4}-[0-9]{2}-[0-9]{2})?', slicer.app.applicationVersion) else 1)"

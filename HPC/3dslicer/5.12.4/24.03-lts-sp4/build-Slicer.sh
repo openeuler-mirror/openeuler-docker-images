@@ -96,7 +96,7 @@ detect_memory_limit_mb() {
 TOTAL_MEMORY_MB=$(detect_memory_limit_mb)
 echo "Detected available memory: ${TOTAL_MEMORY_MB} MiB"
 
-# Reserve 8 GiB per compiler job: single cc1plus processes compiling the
+# Reserve 2 GiB per compiler job: single cc1plus processes compiling the
 # VTK/vtkITK template-heavy translation units regularly exceed 4 GiB at peak,
 # so the previous ~4 GiB estimate was too optimistic.
 MEMORY_PER_JOB_MB=2048
@@ -117,6 +117,7 @@ cmake \
   -DSlicer_BUILD_EXTENSIONMANAGER_SUPPORT:BOOL=OFF \
   -DSlicer_USE_SimpleITK:BOOL=OFF \
   -DBUILD_TESTING:BOOL=OFF \
+  -DSlicer_USE_SYSTEM_QT:BOOL=ON \
   -DCTKAppLauncher_DIR:PATH=$CTKAppLauncher_DIR \
   -DTBB_DIR:PATH=$TBB_DIR \
   -DTBB_BIN_DIR:PATH=$TBB_BIN_DIR \
