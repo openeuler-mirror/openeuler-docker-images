@@ -6,3 +6,5 @@
   path: 0.7.56/24.03-lts-sp4/Dockerfile
 0.7.56-oe2403sp3:
   path: 0.7.56/24.03-lts-sp3/Dockerfile
+0.7.56-oe2203sp4:
+  path: 0.7.56/22.03-lts-sp4/Dockerfile
