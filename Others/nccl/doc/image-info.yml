@@ -1,0 +1,72 @@
+name: nccl
+category: others
+description: NCCL（NVIDIA Collective Communications Library）是用于 GPU 的独立标准通信例程库，实现 all-reduce、all-gather、reduce、broadcast、reduce-scatter 以及基于 send/receive 的通信模式。它针对 PCIe、NVLink、NVSwitch 以及 InfiniBand Verbs 或 TCP/IP socket 网络进行了高带宽优化，支持单节点或跨节点中任意数量的 GPU，并可用于单进程或多进程（如 MPI）应用。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  nccl镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.32.7-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/nccl/2.32.7/24.03-lts-sp4/Dockerfile) | NCCL 2.32.7 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/nccl:{Tag}
+  ```
+
+usage: |
+  - 使用交互式Shell运行
+
+    启动一个带交互式Shell的容器，使用NCCL编译并运行自己的代码。
+    ```
+    docker run -it --rm openeuler/nccl:{Tag} bash
+    ```
+
+  - 查看已安装的NCCL版本
+
+    ```
+    docker run --rm openeuler/nccl:{Tag} pkg-config --modversion nccl
+    ```
+
+  - 查看NCCL的编译和链接参数
+
+    ```
+    docker run --rm openeuler/nccl:{Tag} pkg-config --cflags --libs nccl
+    ```
+
+  - 启动长时间运行的容器用于探索
+
+    ```
+    docker run -d --name my-nccl openeuler/nccl:{Tag} sleep infinity
+    ```
+
+  - 查看容器运行日志
+
+    ```
+    docker logs -f my-nccl
+    ```
+
+  - 在运行中的容器内获取交互式Shell
+
+    ```
+    docker exec -it my-nccl bash
+    ```
+
+license: Apache-2.0 license
+similar_packages: []
+dependency:
+  - gcc-c++
+  - make
+  - pkgconf
+homepage: https://developer.nvidia.com/nccl
+upstream:
+  backend: GitHub
+  version_url: nvidia/nccl
+  version_prefix: v
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
