@@ -60,6 +60,8 @@ RUN cd Code_Aster && \
     git apply /tmp/aarch64.patch && \
     ./waf configure -p --prefix=/usr/local --disable-metis && \
     ./waf build -p && \
-    { ./waf install -p || { test -x /usr/local/bin/aster && /usr/local/bin/aster --version; }; }
+    ./waf install -p && \
+    test -x /usr/local/bin/aster && \
+    /usr/local/bin/aster --version
 
 WORKDIR /workspace/Code_Aster
