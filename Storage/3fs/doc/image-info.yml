@@ -39,6 +39,12 @@ usage: |
     ```
     docker run -d --name 3fs-storage -v /path/to/config:/opt/3fs/etc -v /path/to/data:/opt/3fs/data openeuler/3fs:{Tag} /opt/3fs/bin/storage_main --cfg /opt/3fs/etc/storage_main_launcher.toml
     ```
+
+  - 校验版本信息与服务程序是否存在（test_release_version、test_service_binaries）
+
+    ```
+    docker run --rm --entrypoint /opt/3fs/bin/mgmtd_main openeuler/3fs:{Tag} --release_version
+    ```
 license: MIT
 similar_packages:
   - MinIO：面向云原生应用的高性能对象存储，兼容 Amazon S3 API，部署更轻量。
