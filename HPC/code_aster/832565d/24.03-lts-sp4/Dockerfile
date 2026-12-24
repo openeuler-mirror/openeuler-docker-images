@@ -39,6 +39,7 @@ RUN set -eux; \
         ln -sf /opt/python27/bin/python2.7 /usr/local/bin/python2; \
         ln -sf /opt/python27/bin/python2.7 /usr/local/bin/python; \
     fi; \
+    python2 -c 'import ssl; print(ssl.OPENSSL_VERSION)'; \
     dnf clean all
 
 RUN wget -q https://bootstrap.pypa.io/pip/2.7/get-pip.py \
