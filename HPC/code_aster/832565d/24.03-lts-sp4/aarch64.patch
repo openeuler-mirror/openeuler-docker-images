@@ -23,3 +23,16 @@ index 0000000..888902e
 +++ b/bibpyt/pkginfo.py
 @@ -0,0 +1 @@
 +pkginfo = ((13, 0, 0), '832565d', 'default', '01/05/2017', 'default', 0, [])
+diff --git a/bibfor/wscript b/bibfor/wscript
+index f161fb706b..94bb377f8c 100644
+--- a/bibfor/wscript
++++ b/bibfor/wscript
+@@ -96,7 +96,7 @@ MAIN = "      program main\n      end program main\n"
+ @Configure.conf
+ def check_fortran_compiler_flags(self):
+     if 'gfortran' in self.env.FC_NAME.lower():
+-        if self.env.DEST_CPU == 'x86_64':
++        if self.env.DEST_CPU in ("x86_64", "aarch64"):
+             flags = ['-fdefault-%s-%i' % (name, 8)
+                       for name in ('double', 'integer', 'real')]
+             self.check_fortran_compiler_options(flags)
