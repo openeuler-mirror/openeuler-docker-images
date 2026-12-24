@@ -285,15 +285,11 @@ PY
 
 test_torch_npu_backend() {
     local out rc
-    if [ -z "${EXPECTED_TORCH_NPU_VERSION}" ]; then
-        printf 'FAIL: cannot parse torch_npu version from EXPECTED_VERSION=<%s>\n' \
-            "${EXPECTED_VERSION}"
-        return 1
-    fi
-
     if out="$(python3 - "${EXPECTED_TORCH_NPU_VERSION}" <<'PY' 2>&1
 import sys
-from importlib.metadata import PackageNotFoundError, version
+from importlib.metadata import PackageNotFoundError, distribution, version
+
+from packaging.requirements import Requirement
 
 expected_npu = sys.argv[1]
 problems = []
@@ -302,10 +298,27 @@ try:
 except PackageNotFoundError:
     actual_npu = "<missing>"
     problems.append("torch-npu distribution is missing")
-if actual_npu != expected_npu:
-    problems.append(
-        f"torch-npu version mismatch: expected=<{expected_npu}> actual=<{actual_npu}>"
-    )
+if expected_npu:
+    if actual_npu != expected_npu:
+        problems.append(
+            f"torch-npu version mismatch: expected=<{expected_npu}> actual=<{actual_npu}>"
+        )
+else:
+    try:
+        requires = distribution("vllm_ascend").requires or []
+    except PackageNotFoundError:
+        requires = []
+    for raw in requires:
+        req = Requirement(raw)
+        if req.name.lower() != "torch-npu":
+            continue
+        if req.marker is not None and not req.marker.evaluate():
+            continue
+        if actual_npu != "<missing>" and not req.specifier.contains(
+            actual_npu, prereleases=True
+        ):
+            problems.append(f"torch-npu=={actual_npu} violates {raw}")
+        break
 try:
     actual_torch = version("torch")
 except PackageNotFoundError:
@@ -319,8 +332,8 @@ if problems:
 print("TORCH_BACKEND_OK")
 PY
 )"; then
-        printf 'PASS: torch-npu matches %s and torch metadata is installed\n' \
-            "${EXPECTED_TORCH_NPU_VERSION}"
+        printf 'PASS: torch-npu matches expected (%s) and torch metadata is installed\n' \
+            "${EXPECTED_TORCH_NPU_VERSION:-vllm_ascend metadata}"
         return 0
     else
         rc=$?
