@@ -52,6 +52,13 @@ usage: |
         java -jar /opt/3d-dna/visualize/juicebox_tools.jar
     ```
 
+  - 运行镜像测试脚本
+    ```
+    docker run --rm -e EXPECTED_VERSION=201008 \
+        -v "$PWD/Others/3d-dna/tests":/tests \
+        openeuler/3d-dna:{Tag} bash /tests/test.sh
+    ```
+
   - 启动用于探索的长期运行容器
     ```
     docker run -d --name my-3d-dna openeuler/3d-dna:{Tag} sleep infinity
