@@ -209,3 +209,4 @@ images:
   linux: linux
   tesseract: tesseract
   plumed: plumed
+  cpython: cpython
