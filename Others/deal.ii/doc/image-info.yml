@@ -1,0 +1,61 @@
+name: "deal.ii"
+category: "others"
+description: "deal.II 是一个面向偏微分方程数值求解的 C++ 程序库，采用自适应有限元方法，并提供现代化的接口以访问复杂的数据结构与算法。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  deal.ii镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[9.8.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/deal.ii/9.8.0/24.03-lts-sp4/Dockerfile) | deal.II 9.8.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/deal.ii:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/deal.ii:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -it --rm openeuler/deal.ii:{Tag} bash
+      ```
+    - 在容器内构建并运行官方 step-1 示例
+      ```bash
+      	docker run -it --rm openeuler/deal.ii:{Tag} bash -c "cp -r /usr/local/examples/step-1 /tmp/step-1 && cmake -S /tmp/step-1 -B /tmp/build && cmake --build /tmp/build -j\$(nproc) && /tmp/build/step-1"
+      ```
+    - 启动后台容器
+      ```bash
+      	docker run -d --name my-dealii openeuler/deal.ii:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-dealii
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-dealii /bin/bash
+      ```
+license: "Apache-2.0 WITH LLVM-exception OR LGPL-2.1-or-later"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "gcc-c++"
+  - "make"
+  - "cmake"
+  - "tbb"
+  - "lapack"
+  - "zlib"
+homepage: "https://dealii.org/"
+upstream:
+  backend: GitHub
+  version_url: "dealii/dealii"
+  version_prefix: "v"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

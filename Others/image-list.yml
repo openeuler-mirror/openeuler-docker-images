@@ -210,3 +210,4 @@ images:
   tesseract: tesseract
   plumed: plumed
   cpython: cpython
+  deal.ii: deal.ii
