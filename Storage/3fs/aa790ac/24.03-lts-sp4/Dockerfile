@@ -23,7 +23,17 @@ ARG FDB_VERSION=7.3.77
 RUN yum -y install --setopt=timeout=60 cmake meson ninja-build pkgconf libuv-devel lz4-devel xz-devel double-conversion-devel libdwarf-devel libaio-devel gflags-devel glog-devel gtest-devel gmock-devel llvm-toolset-18 llvm-toolset-18-clang llvm-toolset-18-lld llvm-toolset-18-clang-devel llvm-toolset-18-compiler-rt llvm-toolset-18-clang-tools-extra gperftools-devel libevent-devel git wget curl tar gzip bzip2 unzip xz file gcc gcc-c++ make fuse3-devel openssl-devel boost-devel libatomic autoconf automake libtool m4 gettext patch rdma-core-devel numactl-devel python3-devel python3-pip bzip2-devel libcap-devel libnl3-devel libpq-devel libsodium-devel snappy-devel nasm zlib-devel && \
     yum clean all
 
-RUN curl --proto '=https' --tlsv1.2 --retry 5 --retry-delay 3 -sSf https://sh.rustup.rs | sh -s -- -y --default-toolchain 1.100.1
+RUN ARCH=$(uname -m) && \
+    case "$ARCH" in \
+        x86_64|amd64) RUSTUP_ARCH=x86_64-unknown-linux-gnu; RUSTUP_SHA256=dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13 ;; \
+        aarch64|arm64) RUSTUP_ARCH=aarch64-unknown-linux-gnu; RUSTUP_SHA256=62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125 ;; \
+        *) echo "Unsupported architecture: $ARCH" >&2; exit 1 ;; \
+    esac && \
+    curl -fsSL --proto '=https' --tlsv1.2 --retry 5 --retry-delay 3 -o /tmp/rustup-init "https://static.rust-lang.org/rustup/archive/1.29.4/${RUSTUP_ARCH}/rustup-init" && \
+    echo "${RUSTUP_SHA256}  /tmp/rustup-init" | sha256sum -c - && \
+    chmod +x /tmp/rustup-init && \
+    /tmp/rustup-init -y --default-toolchain 1.100.1 && \
+    rm -f /tmp/rustup-init
 
 ENV PATH="/root/.cargo/bin:${PATH}"
 
@@ -38,6 +48,7 @@ RUN git config --global http.postBuffer 524288000 && \
     ln -sf /usr/lib64/libatomic.so.1 /usr/lib64/libatomic.so && \
     ln -sf /opt/openEuler/llvm-toolset-18/root/usr/lib64/libclang.so* /usr/lib64/ && \
     curl -fsSL --retry 5 -o /usr/share/cmake/Modules/CMakeDetermineCompileFeatures.cmake https://raw.githubusercontent.com/Kitware/CMake/v3.29.6/Modules/CMakeDetermineCompileFeatures.cmake && \
+    echo "4ad0fcf5035b6fa3c3f69509619cdb829fc9805b9ddbc5f0635ed7bc5b7a7010  /usr/share/cmake/Modules/CMakeDetermineCompileFeatures.cmake" | sha256sum -c - && \
     mkdir -p /usr/lib64/clang/18/lib/linux && \
     for f in /usr/lib64/clang/18/lib/${ARCH}-openEuler-linux-gnu/*.a /usr/lib64/clang/18/lib/${ARCH}-openEuler-linux-gnu/*.o; do \
         ln -sf "$f" "/usr/lib64/clang/18/lib/linux/$(basename $f)" 2>/dev/null || true; \
@@ -65,10 +76,12 @@ RUN git config --global http.postBuffer 524288000 && \
     test -x /opt/3fs/bin/mgmtd_main && \
     rm -rf /tmp/3fs
 
-RUN yum -y remove wget gcc make git llvm-toolset-18 llvm-toolset-18-clang llvm-toolset-18-lld llvm-toolset-18-clang-devel llvm-toolset-18-compiler-rt llvm-toolset-18-clang-tools-extra && \
+RUN yum -y remove wget gcc gcc-c++ make git autoconf automake libtool m4 gettext patch cmake meson ninja-build pkgconf libuv-devel lz4-devel xz-devel double-conversion-devel libdwarf-devel libaio-devel gflags-devel glog-devel gtest-devel gmock-devel gperftools-devel libevent-devel fuse3-devel openssl-devel boost-devel rdma-core-devel numactl-devel python3-devel python3-pip bzip2-devel libcap-devel libnl3-devel libpq-devel libsodium-devel snappy-devel nasm zlib-devel llvm-toolset-18 llvm-toolset-18-clang llvm-toolset-18-lld llvm-toolset-18-clang-devel llvm-toolset-18-compiler-rt llvm-toolset-18-clang-tools-extra && \
+    rm -rf /root/.cargo /root/.rustup /usr/lib64/clang/18 /opt/openEuler/llvm-toolset-18 && \
+    rm -f /usr/lib64/libclang.so* /usr/share/cmake/Modules/CMakeDetermineCompileFeatures.cmake && \
     yum clean all
 
-RUN yum -y install fuse3-libs openssl-libs lz4 xz-libs double-conversion libdwarf libunwind libaio gflags glog gperftools boost-filesystem boost-system boost-program-options libuv libatomic && \
+RUN yum -y install fuse3-libs openssl-libs lz4 xz-libs double-conversion libdwarf libunwind libaio gflags glog gperftools boost-filesystem boost-system boost-program-options libuv libatomic snappy libsodium numactl-libs libibverbs libpq && \
     yum clean all
 
 ENV LD_LIBRARY_PATH=/opt/3fs/lib:/usr/local/lib
