@@ -27,10 +27,10 @@ The tag of each spark docker image is consist of the version of spark and the ve
 |[4.1.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/4.1.2/24.03-lts-sp4/Dockerfile) | spark 4.1.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[4.1.2-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/4.1.2/24.03-lts-sp3/Dockerfile) | spark 4.1.2 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[4.0.1-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/4.0.1/24.03-lts-sp2/Dockerfile) | spark 4.0.1 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
-|[3.3.1-22.03-lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/3.3.1/22.03-lts/Dockerfile)| spark 3.3.1 on openEuler 22.03-LTS | amd64, arm64 |
-|[3.3.2-22.03-lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/3.3.2/22.03-lts/Dockerfile)| spark 3.3.2 on openEuler 22.03-LTS | amd64, arm64 |
-|[3.4.0-22.03-lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/3.4.0/22.03-lts/Dockerfile)| spark 3.4.0 on openEuler 22.03-LTS | amd64, arm64 |
-|[3.5.1-24.03-lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/3.5.1/24.03-lts/Dockerfile)| spark 3.5.1 on openEuler 24.03-LTS | amd64, arm64 |
+|[3.3.1-oe2203lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/3.3.1/22.03-lts/Dockerfile)| spark 3.3.1 on openEuler 22.03-LTS | amd64, arm64 |
+|[3.3.2-oe2203lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/3.3.2/22.03-lts/Dockerfile)| spark 3.3.2 on openEuler 22.03-LTS | amd64, arm64 |
+|[3.4.0-oe2203lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/3.4.0/22.03-lts/Dockerfile)| spark 3.4.0 on openEuler 22.03-LTS | amd64, arm64 |
+|[3.5.1-oe2403lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/3.5.1/24.03-lts/Dockerfile)| spark 3.5.1 on openEuler 24.03-LTS | amd64, arm64 |
 |[3.5.3-oe2003sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/3.5.3/20.03-lts-sp4/Dockerfile)| spark 3.5.3 on openEuler 20.03-LTS-SP4 | amd64, arm64 |
 |[3.5.3-oe2203sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/3.5.3/22.03-lts-sp1/Dockerfile)| spark 3.5.3 on openEuler 22.03-LTS-SP1 | amd64, arm64 |
 |[3.5.3-oe2203sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/spark/3.5.3/22.03-lts-sp3/Dockerfile)| spark 3.5.3 on openEuler 22.03-LTS-SP3 | amd64, arm64 |
