@@ -20,6 +20,7 @@ The tag of each rust docker image is consist of the version of rust and the vers
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[1.100.1-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/rust/1.100.1/24.03-lts-sp4/Dockerfile) | rust 1.100.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.101.0-oe2203sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/rust/1.101.0/22.03-lts-sp4/Dockerfile) | rust 1.101.0 on openEuler 22.03-LTS-SP4 | amd64, arm64 |
 |[1.100.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/rust/1.100.0/24.03-lts-sp4/Dockerfile) | rust 1.100.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.99.1-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/rust/1.99.1/24.03-lts-sp4/Dockerfile) | rust 1.99.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.99.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/rust/1.99.0/24.03-lts-sp4/Dockerfile) | rust 1.99.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
