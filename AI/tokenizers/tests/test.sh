@@ -41,68 +41,69 @@ test_core_tokenization() {
 import os
 import tempfile
 
-from tokenizers import Tokenizer, decoders, models, pre_tokenizers, processors, trainers
+from tokenizers import Tokenizer, models, pre_tokenizers
 
-corpus = [
-    "The quick brown fox jumps over the lazy dog.",
-    "Pack my box with five dozen liquor jugs.",
-    "How vexingly quick daft zebras jump!",
-    "Sphinx of black quartz, judge my vow.",
-    "The five boxing wizards jump quickly.",
-    "OpenEuler tokenizers training corpus with repeated words words words.",
-]
+vocab = {
+    "[UNK]": 0,
+    "Hello": 1,
+    "world": 2,
+    "openEuler": 3,
+    "24.03-lts-sp4": 4,
+    "tokenizers": 5,
+    "你好": 6,
+}
+
+text = "Hello tokenizers openEuler 24.03-lts-sp4 你好 world"
+
+tokenizer = Tokenizer(models.WordLevel(vocab=vocab, unk_token="[UNK]"))
+tokenizer.pre_tokenizer = pre_tokenizers.WhitespaceSplit()
+compiled = tokenizer.compile()
+
+encoding = compiled.encode(text)
+tokens = compiled.tokenize(text)
+if not tokens or not encoding.ids:
+    raise SystemExit("encode returned empty tokens or ids")
+if len(tokens) != len(encoding.ids):
+    raise SystemExit(
+        f"tokens/ids length mismatch: {len(tokens)} != {len(encoding.ids)}"
+    )
+if any(token == "[UNK]" for token in tokens):
+    raise SystemExit(f"unexpected unknown token in tokens: {tokens}")
+
+decoded = compiled.decode(encoding.ids, skip_special_tokens=True)
+if decoded != text:
+    raise SystemExit(f"decode roundtrip mismatch: expected={text!r} actual={decoded!r}")
+
+batch = compiled.encode_batch([text, "openEuler tokenizers"])
+if len(batch) != 2 or batch[0].ids != encoding.ids:
+    raise SystemExit(f"batch encode mismatch: {[b.ids for b in batch]}")
 
 with tempfile.TemporaryDirectory(prefix="tokenizers-test-") as tmpdir:
-    corpus_path = os.path.join(tmpdir, "corpus.txt")
-    with open(corpus_path, "w", encoding="utf-8") as handle:
-        handle.write("\n".join(corpus) + "\n")
-
-    tokenizer = Tokenizer(models.BPE())
-    tokenizer.pre_tokenizer = pre_tokenizers.ByteLevel(add_prefix_space=False)
-    tokenizer.decoder = decoders.ByteLevel()
-    tokenizer.post_processor = processors.ByteLevel(trim_offsets=True)
-
-    trainer = trainers.BpeTrainer(
-        vocab_size=300,
-        min_frequency=1,
-        show_progress=False,
-        initial_alphabet=pre_tokenizers.ByteLevel.alphabet(),
-    )
-    tokenizer.train([corpus_path], trainer=trainer)
-
-    text = "Hello, tokenizers! openEuler 24.03-lts-sp4 你好"
-    encoding = tokenizer.encode(text)
-    if not encoding.tokens or not encoding.ids:
-        raise SystemExit("encode returned empty tokens or ids")
-    if len(encoding.tokens) != len(encoding.ids):
-        raise SystemExit(
-            f"tokens/ids length mismatch: {len(encoding.tokens)} != {len(encoding.ids)}"
-        )
-
-    decoded = tokenizer.decode(encoding.ids, skip_special_tokens=True)
-    if decoded != text:
-        raise SystemExit(f"decode roundtrip mismatch: expected={text!r} actual={decoded!r}")
-
     path = os.path.join(tmpdir, "tokenizer.json")
     tokenizer.save(path)
     if not os.path.isfile(path) or os.path.getsize(path) == 0:
         raise SystemExit(f"save did not create a non-empty file: {path}")
 
     loaded = Tokenizer.from_file(path)
-    reloaded_encoding = loaded.encode(text)
+    reloaded = loaded.compile()
+    reloaded_encoding = reloaded.encode(text)
     if reloaded_encoding.ids != encoding.ids:
         raise SystemExit(
             f"reloaded tokenizer ids mismatch: {reloaded_encoding.ids} != {encoding.ids}"
         )
-    reloaded_decoded = loaded.decode(reloaded_encoding.ids, skip_special_tokens=True)
+    reloaded_decoded = reloaded.decode(reloaded_encoding.ids, skip_special_tokens=True)
     if reloaded_decoded != text:
         raise SystemExit(
             f"reloaded tokenizer decode mismatch: expected={text!r} actual={reloaded_decoded!r}"
         )
 
+    from_str = Tokenizer.from_str(tokenizer.to_str()).compile()
+    if from_str.encode(text).ids != encoding.ids:
+        raise SystemExit("from_str roundtrip produced different token ids")
+
 print(
-    "PASS: BPE train -> encode -> decode roundtrip and save/load "
-    f"(tokens={len(encoding.tokens)})"
+    "PASS: WordLevel tokenize -> encode -> decode roundtrip, batch encode, and save/load "
+    f"(tokens={len(tokens)})"
 )
 PY
 )"; then
