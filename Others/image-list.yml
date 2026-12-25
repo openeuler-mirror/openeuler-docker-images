@@ -216,3 +216,4 @@ images:
   nccl: nccl
   overlaybd: overlaybd
   openanolis: openanolis
+  openpyxl: openpyxl
