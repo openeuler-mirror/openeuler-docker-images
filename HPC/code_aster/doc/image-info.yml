@@ -29,7 +29,7 @@ usage: |
 
   源代码位于 /workspace/Code_Aster，可在容器内进行开发和运行。
 
-  Python 2.7.18 运行时优先使用 dnf 仓库的 python2/python2-devel；若仓库缺失或版本不是 2.7.18，则回退源码编译（dnf 查询结果见容器内 /var/log/code_aster-python2-dnf-query.log）。
+  Python 2 运行时优先使用 dnf 仓库的 python2/python2-devel；仅当仓库缺失 python2 时，才回退源码编译 Python 2.7.18（dnf 查询结果见容器内 /var/log/code_aster-python2-dnf-query.log）。
 
   验证源码与环境（对应 tests/test.sh 的 test_version、test_source_tree、test_python27、test_numpy）：
   ```
