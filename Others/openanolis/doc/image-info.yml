@@ -1,0 +1,75 @@
+name: "openanolis"
+category: "others"
+description: "Cloud Kernel 是龙蜥操作系统(Anolis OS)内核，基于 Linux 社区主线稳定版，为 Anolis OS 以及下游生态合作 OS 发行版提供内核支持。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  openanolis镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[6.6.102-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/openanolis/6.6.102/24.03-lts-sp4/Dockerfile) | OpenAnolis Cloud Kernel 6.6.102 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/openanolis:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/openanolis:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-openanolis openeuler/openanolis:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs my-openanolis
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-openanolis bash
+      ```
+    - 常用示例
+      ```bash
+      	cd /opt/openanolis-6.6.102
+      	make kernelversion
+      	file vmlinux
+      ```
+license: "GPL-2.0 license"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "make"
+  - "binutils"
+  - "bc"
+  - "bison"
+  - "flex"
+  - "openssl"
+  - "openssl-devel"
+  - "elfutils-libelf-devel"
+  - "dwarves"
+  - "perl"
+  - "gawk"
+  - "python3"
+  - "git"
+  - "patch"
+  - "diffutils"
+  - "findutils"
+  - "rsync"
+  - "tar"
+  - "gzip"
+  - "bzip2"
+  - "xz"
+  - "cpio"
+homepage: "https://openanolis.cn/sig/Cloud-Kernel"
+upstream:
+  backend: Gitee
+  version_url: "anolis/cloud-kernel"
+  version_prefix: "v"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
