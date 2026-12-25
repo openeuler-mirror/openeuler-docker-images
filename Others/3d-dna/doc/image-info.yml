@@ -56,7 +56,7 @@ usage: |
     ```
     docker run --rm -e EXPECTED_VERSION=201008 \
         -v "$PWD/Others/3d-dna/tests":/tests \
-        openeuler/3d-dna:{Tag} bash /tests/test.sh
+        openeuler/3d-dna:{Tag} bash /tests/test.sh test_version
     ```
 
   - 启动用于探索的长期运行容器
