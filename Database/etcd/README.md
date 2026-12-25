@@ -24,6 +24,7 @@ The tag of each `etcd` docker image is consist of the version of `etcd` and the 
 |[3.6.11-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/etcd/3.6.11/24.03-lts-sp4/Dockerfile) | etcd 3.6.11 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[3.6.11-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/etcd/3.6.11/24.03-lts-sp3/Dockerfile) | etcd 3.6.11 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[3.6.9-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/etcd/3.6.9/24.03-lts-sp3/Dockerfile) | etcd 3.6.9 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
+|[3.6.4-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/etcd/3.6.4/24.03-lts-sp1/Dockerfile) | etcd 3.6.4 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 |[3.6.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/etcd/3.6.0/24.03-lts-sp1/Dockerfile)| Etcd 3.6.0 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 
 # Usage
