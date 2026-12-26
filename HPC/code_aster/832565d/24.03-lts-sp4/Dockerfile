@@ -18,13 +18,13 @@ RUN dnf install -y \
 RUN set -eux; \
     (dnf list --available python2 python2-devel 2>&1 || true) \
       > /var/log/code_aster-python2-dnf-query.log; \
-    if dnf install -y python2 python2-devel \
-        && python2 --version 2>&1 | grep -qx 'Python 2.7.18'; then \
-        echo "using dnf-provided Python 2.7.18" >> /var/log/code_aster-python2-dnf-query.log; \
-        ln -sf "$(command -v python2)" /usr/local/bin/python2; \
-        ln -sf "$(command -v python2)" /usr/local/bin/python; \
+    if dnf install -y python2 python2-devel; then \
+        echo "using dnf-provided Python 2: $(python2 --version 2>&1)" >> /var/log/code_aster-python2-dnf-query.log; \
+        PY2="$(command -v python2)"; \
+        ln -sf "$PY2" /usr/local/bin/python2; \
+        ln -sf "$PY2" /usr/local/bin/python; \
     else \
-        echo "dnf repository lacks usable Python 2.7.18; building from source" >> /var/log/code_aster-python2-dnf-query.log; \
+        echo "dnf repository lacks python2; building Python 2.7.18 from source" >> /var/log/code_aster-python2-dnf-query.log; \
         wget -q https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tgz \
           -O /tmp/Python-2.7.18.tgz; \
         echo "da3080e3b488f648a3d7a4560ddee895284c3380b11d6de75edb986526b9a814  /tmp/Python-2.7.18.tgz" | sha256sum -c -; \
@@ -57,12 +57,17 @@ RUN git clone https://github.com/ralic/Code_Aster.git && \
 
 COPY aarch64.patch /tmp/aarch64.patch
 
-RUN cd Code_Aster && \
-    git apply /tmp/aarch64.patch && \
-    ./waf configure -p --prefix=/usr/local --disable-metis && \
-    ./waf build -p && \
-    ./waf install -p && \
-    test -x /usr/local/bin/aster && \
-    /usr/local/bin/aster --version
+RUN set -eux; \
+    cd Code_Aster; \
+    git apply /tmp/aarch64.patch; \
+    ./waf configure -p --prefix=/usr/local --disable-metis; \
+    ./waf build -p; \
+    ./waf install -p; \
+    test -x /usr/local/bin/aster; \
+    PKGINFO="$(ls /usr/local/lib*/aster/aster_pkginfo.py 2>/dev/null | head -n1)"; \
+    test -n "${PKGINFO}"; \
+    PKGDIR="$(dirname "${PKGINFO}")"; \
+    python2 -c "import sys; sys.path.insert(0, '${PKGDIR}'); import aster_pkginfo; assert aster_pkginfo.version_info.parentid == '${VERSION}', aster_pkginfo.version_info"; \
+    /usr/local/bin/aster -c "import sys; sys.path.insert(0, '${PKGDIR}'); import aster, aster_pkginfo; assert aster_pkginfo.version_info.parentid == '${VERSION}'"
 
 WORKDIR /workspace/Code_Aster
