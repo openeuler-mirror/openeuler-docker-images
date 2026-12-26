@@ -1,0 +1,63 @@
+name: gemma
+category: others
+description: GEMMA 是一个用于快速将线性混合模型（LMM）及相关模型应用于全基因组关联分析（GWAS）和其他大规模数据集的软件工具包。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  gemma镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.0.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/gemma/1.0.0/24.03-lts-sp4/Dockerfile) | gemma 1.0.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/gemma:{Tag}
+  ```
+
+usage: |
+  - 查看 GEMMA 命令行帮助
+    ```
+    docker run --rm openeuler/gemma:{Tag} gemma -h
+    ```
+
+  - 在当前目录计算亲缘关系矩阵
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/gemma:{Tag} \
+        gemma -g ./example/mouse_hs1940.geno.txt.gz -p ./example/mouse_hs1940.pheno.txt -gk -o mouse_hs1940
+    ```
+
+  - 启动用于探索的长期运行容器
+    ```
+    docker run -d --name my-gemma openeuler/gemma:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-gemma
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-gemma bash
+    ```
+
+license: GPL-3.0 license
+similar_packages:
+  - N/A
+dependency:
+  - gsl
+  - openblas
+  - zlib
+
+homepage: https://github.com/genetics-statistics/GEMMA
+upstream:
+  backend: GitHub
+  version_url: genetics-statistics/GEMMA
+  version_prefix: v
+  version_filter: alpha;beta;rc
+  version_scheme: RPM
