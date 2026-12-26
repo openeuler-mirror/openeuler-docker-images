@@ -1,0 +1,14 @@
+--- a/third_party/libevent/BUILD
++++ b/third_party/libevent/BUILD
+@@ -57,9 +57,10 @@
+         "export TMP_DIR=$$(mktemp -d -t libevent.XXXXXX)",
+         "mkdir -p $$TMP_DIR",
+         "cp -R $$(pwd)/external/com_github_libevent_libevent/* $$TMP_DIR",
++        "export SRC_ROOT=$$(pwd -P)",
+         "cd $$TMP_DIR",
+         "./autogen.sh",
+-        "./configure --prefix=$$INSTALL_DIR CFLAGS=-fPIC CXXFLAGS=-fPIC --enable-shared=no --disable-openssl",
++        'CC="$$SRC_ROOT/external/llvm18_linux_aarch64/bin/clang --target=aarch64-linux-gnu --sysroot=$$SRC_ROOT/external/sysroot_linux_aarch64_glibc_2_27 -isystem $$SRC_ROOT/external/sysroot_linux_aarch64_glibc_2_27/usr/include/aarch64-linux-gnu -fuse-ld=lld" ./configure --prefix=$$INSTALL_DIR CFLAGS=-fPIC CXXFLAGS=-fPIC --enable-shared=no --disable-openssl || { cat config.log; exit 1; }',
+         "make install",
+         "rm -rf $$TMP_DIR",
+     ]),
