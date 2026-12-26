@@ -81,6 +81,7 @@ RUN set -euxo pipefail; \
         patch -Np1 < /tmp/libevent-hermetic-toolchain.patch; \
         for attempt in 1 2 3; do \
           if bazel build --color=no --curses=no --verbose_failures \
+            --copt=-O1 --host_copt=-O1 \
             --extra_toolchains=@rules_ml_toolchain//cc:linux_aarch64_linux_aarch64 \
             tensorflow_serving/model_servers:tensorflow_model_server 2>&1 | tee /tmp/bazel-build.log; then \
             break; \
