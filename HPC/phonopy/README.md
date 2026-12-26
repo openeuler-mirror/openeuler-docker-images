@@ -20,6 +20,7 @@ The tag of each `phonopy` docker image is consist of the version of `phonopy` an
 |-----|-----------|---------------|
 |[4.14.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/phonopy/4.14.0/24.03-lts-sp4/Dockerfile)| Phonopy 4.14.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[4.15.0-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/phonopy/4.15.0/24.03-lts-sp3/Dockerfile)| Phonopy 4.15.0 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
+|[4.15.1-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/phonopy/4.15.1/24.03-lts-sp3/Dockerfile)| Phonopy 4.15.1 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[4.15.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/phonopy/4.15.0/24.03-lts-sp4/Dockerfile)| Phonopy 4.15.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[4.15.0-oe2203sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/phonopy/4.15.0/22.03-lts-sp4/Dockerfile)| Phonopy 4.15.0 on openEuler 22.03-LTS-SP4 | amd64, arm64 |
 |[4.15.1-oe2203sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/phonopy/4.15.1/22.03-lts-sp4/Dockerfile)| Phonopy 4.15.1 on openEuler 22.03-LTS-SP4 | amd64, arm64 |
