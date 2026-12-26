@@ -16,15 +16,18 @@ RUN dnf install -y \
     dnf clean all
 
 RUN set -eux; \
-    (dnf list --available python2 python2-devel 2>&1 || true) \
-      > /var/log/code_aster-python2-dnf-query.log; \
-    if dnf install -y python2 python2-devel; then \
+    DNF_QUERY="$(dnf list --available python2 python2-devel 2>&1 || true)"; \
+    printf '%s\n' "${DNF_QUERY}" > /var/log/code_aster-python2-dnf-query.log; \
+    if printf '%s\n' "${DNF_QUERY}" | grep -Eq '^python2\.(x86_64|aarch64|noarch)' && \
+       printf '%s\n' "${DNF_QUERY}" | grep -Eq '^python2-devel\.(x86_64|aarch64|noarch)'; then \
+        echo "dnf repository provides python2/python2-devel; installing via dnf" >> /var/log/code_aster-python2-dnf-query.log; \
+        dnf install -y python2 python2-devel; \
         echo "using dnf-provided Python 2: $(python2 --version 2>&1)" >> /var/log/code_aster-python2-dnf-query.log; \
         PY2="$(command -v python2)"; \
         ln -sf "$PY2" /usr/local/bin/python2; \
         ln -sf "$PY2" /usr/local/bin/python; \
     else \
-        echo "dnf repository lacks python2; building Python 2.7.18 from source" >> /var/log/code_aster-python2-dnf-query.log; \
+        echo "dnf repository lacks python2/python2-devel; building Python 2.7.18 from source" >> /var/log/code_aster-python2-dnf-query.log; \
         wget -q https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tgz \
           -O /tmp/Python-2.7.18.tgz; \
         echo "da3080e3b488f648a3d7a4560ddee895284c3380b11d6de75edb986526b9a814  /tmp/Python-2.7.18.tgz" | sha256sum -c -; \
@@ -42,11 +45,14 @@ RUN set -eux; \
     python2 -c 'import ssl; print(ssl.OPENSSL_VERSION)'; \
     dnf clean all
 
-RUN wget -q https://bootstrap.pypa.io/pip/2.7/get-pip.py \
-      -O /tmp/get-pip.py && \
-    echo "40ee07eac6674b8d60fce2bbabc148cf0e2f1408c167683f110fd608b8d6f416  /tmp/get-pip.py" | sha256sum -c - && \
-    /usr/local/bin/python2 /tmp/get-pip.py && \
-    rm /tmp/get-pip.py
+RUN set -eux; \
+    if ! /usr/local/bin/python2 -m pip --version >/dev/null 2>&1; then \
+        /usr/local/bin/python2 -m ensurepip >/dev/null 2>&1 \
+          || dnf install -y python2-pip; \
+    fi; \
+    /usr/local/bin/python2 -m pip install --no-cache-dir --upgrade "pip==20.3.4"; \
+    /usr/local/bin/python2 -m pip --version; \
+    dnf clean all
 
 RUN /usr/local/bin/python2 -m pip install --no-cache-dir "numpy==1.16.6"
 
