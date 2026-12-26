@@ -18,6 +18,7 @@ The tag of each Ruby docker image is consist of the version of Ruby and the vers
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[4.0.10-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ruby/4.0.10/24.03-lts-sp4/Dockerfile) | ruby 4.0.10 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[4.1.0-oe2203sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ruby/4.1.0/22.03-lts-sp4/Dockerfile) | ruby 4.1.0 on openEuler 22.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` based on their requirements.
