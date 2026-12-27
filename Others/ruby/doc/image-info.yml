@@ -13,6 +13,7 @@ tags: |
   |----------|-------------|------------------|
   |[4.0.10-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ruby/4.0.10/24.03-lts-sp4/Dockerfile) | ruby 4.0.10 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
   |[4.1.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ruby/4.1.0/24.03-lts-sp1/Dockerfile) | ruby 4.1.0 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
+  |[4.1.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/ruby/4.1.0/24.03-lts-sp4/Dockerfile) | ruby 4.1.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
   注意，以下`{Tag}`的值按照需求，替换为上述表格中的tag内容。
 
