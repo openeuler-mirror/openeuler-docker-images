@@ -21,7 +21,9 @@ The tag of each consul docker image is consist of the version of consul and the 
 |[2.0.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/consul/2.0.4/24.03-lts-sp4/Dockerfile) | consul 2.0.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.22.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/consul/1.22.3/24.03-lts-sp4/Dockerfile) | consul 1.22.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.22.3-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/consul/1.22.3/24.03-lts-sp3/Dockerfile) | consul 1.22.3 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
+|[1.22.2-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/consul/1.22.2/24.03-lts-sp1/Dockerfile) | consul 1.22.2 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 |[1.22.0-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/consul/1.22.0/24.03-lts-sp2/Dockerfile) | consul 1.22.0 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
+|[1.21.4-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/consul/1.21.4/24.03-lts-sp1/Dockerfile) | consul 1.21.4 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 |[1.20.5-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/consul/1.20.5/24.03-lts-sp1/Dockerfile)| Consul 1.20.5 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 
 # Usage
