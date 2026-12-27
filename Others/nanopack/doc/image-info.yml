@@ -1,0 +1,84 @@
+name: nanopack
+category: others
+description: NanoPack 是一套用于 Oxford Nanopore 长读长测序数据处理与分析的 Python 工具集合，包含 NanoPlot、NanoComp、NanoQC、NanoStat、NanoFilt 和 NanoLyse 等工具，以及 nanoget 和 nanomath 模块。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  nanopack镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[4059a0a-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/nanopack/4059a0a/24.03-lts-sp4/Dockerfile) | nanopack 4059a0a on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/nanopack:{Tag}
+  ```
+
+usage: |
+  - 拉取镜像到本地
+    ```
+    docker pull openeuler/nanopack:{Tag}
+    ```
+
+  - 查看已安装的 NanoPlot 版本
+    ```
+    docker run --rm openeuler/nanopack:{Tag} NanoPlot --version
+    ```
+
+  - 对当前目录下的 fastq 文件生成统计结果
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/nanopack:{Tag} \
+        NanoStat --fastq reads.fastq.gz --outdir statreports
+    ```
+
+  - 使用 NanoFilt 过滤和修剪读段
+    ```
+    gunzip -c reads.fastq.gz | docker run --rm -i openeuler/nanopack:{Tag} \
+        NanoFilt -q 10 -l 500 --headcrop 50 | gzip > filtered-reads.fastq.gz
+    ```
+
+  - 启动用于探索的长期运行容器
+    ```
+    docker run -d --name my-nanopack openeuler/nanopack:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-nanopack
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-nanopack bash
+    ```
+
+license: GPL-3.0 license
+similar_packages:
+  - NanoPlot: NanoPack 中包含的 Oxford Nanopore 数据绘图与质量控制工具
+  - NanoStat: NanoPack 中包含的长读长测序数据统计摘要工具
+  - NanoComp: NanoPack 中包含的多组测序数据比较工具
+  - NanoFilt: NanoPack 中包含的长读长测序数据过滤与修剪工具
+  - NanoLyse: NanoPack 中包含的去除 lambda 噬菌体比对读段的过滤工具
+  - nanoQC: NanoPack 中包含的长读长测序数据质量控制工具
+dependency:
+  - python3
+  - NanoPlot
+  - NanoStat
+  - NanoFilt
+  - NanoLyse
+  - nanoget
+  - nanomath
+  - NanoComp
+  - nanoQC
+homepage: https://github.com/wdecoster/nanopack
+upstream:
+  backend: GitHub
+  version_url: wdecoster/nanopack
+  version_prefix:
+  version_filter: alpha;beta;rc;candidate;pre
+  version_scheme: RPM
