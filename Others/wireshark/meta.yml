@@ -18,3 +18,5 @@
   path: 5.0.0/24.03-lts-sp4/Dockerfile
 5.0.1-oe2403sp1:
   path: 5.0.1/24.03-lts-sp1/Dockerfile
+5.0.1-oe2203sp4:
+  path: 5.0.1/22.03-lts-sp4/Dockerfile
