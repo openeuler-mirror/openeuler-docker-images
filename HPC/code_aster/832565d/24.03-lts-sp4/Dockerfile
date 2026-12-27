@@ -86,6 +86,6 @@ RUN set -eux; \
     test -n "${PKGINFO}"; \
     PKGDIR="$(dirname "${PKGINFO}")"; \
     python2 -c "import sys; sys.path.insert(0, '${PKGDIR}'); import aster_pkginfo; print(aster_pkginfo.version_info)"; \
-    /usr/local/bin/aster -c "import aster; print(aster.__file__)"
+    /usr/local/bin/aster -c "import aster; print(aster.__name__)"
 
 WORKDIR /workspace/Code_Aster
