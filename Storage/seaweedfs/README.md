@@ -23,6 +23,7 @@ The tag of each `seaweedfs` docker image is consist of the version of `seaweedfs
 |[4.57-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/seaweedfs/4.57/24.03-lts-sp4/Dockerfile) | seaweedfs 4.57 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[4.58-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/seaweedfs/4.58/24.03-lts-sp4/Dockerfile) | seaweedfs 4.58 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[4.59-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/seaweedfs/4.59/24.03-lts-sp3/Dockerfile) | seaweedfs 4.59 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
+|[4.59-oe2203sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/seaweedfs/4.59/22.03-lts-sp4/Dockerfile) | seaweedfs 4.59 on openEuler 22.03-LTS-SP4 | amd64, arm64 |
 |[4.59-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/seaweedfs/4.59/24.03-lts-sp4/Dockerfile) | seaweedfs 4.59 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[3.97-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/seaweedfs/3.97/24.03-lts-sp1/Dockerfile) | seaweedfs 3.97 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 |[4.59-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/seaweedfs/4.59/24.03-lts-sp1/Dockerfile) | seaweedfs 4.59 on openEuler 24.03-LTS-SP1 | amd64, arm64 |

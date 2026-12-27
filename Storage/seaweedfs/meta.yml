@@ -24,3 +24,5 @@
   path: 4.59/24.03-lts-sp3/Dockerfile
 4.59-oe2403sp1:
   path: 4.59/24.03-lts-sp1/Dockerfile
+4.59-oe2203sp4:
+  path: 4.59/22.03-lts-sp4/Dockerfile
