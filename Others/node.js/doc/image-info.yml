@@ -1,0 +1,61 @@
+name: "node.js"
+category: "others"
+description: "Node.js 是一个开源、跨平台的 JavaScript 运行时环境。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  node.js镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[26.15.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/node.js/26.15.1/24.03-lts-sp4/Dockerfile) | node.js 26.15.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/node.js:{Tag}
+  ```
+usage: |
+  - 拉取 `openeuler/node.js` 镜像
+    ```
+    docker pull openeuler/node.js:{Tag}
+    ```
+
+  - 查看已安装的 Node.js 版本
+    ```
+    docker run --rm openeuler/node.js:{Tag} node --version
+    ```
+
+  - 运行 JavaScript 程序
+    ```
+    docker run --rm openeuler/node.js:{Tag} node -e "console.log('Hello, Node.js!')"
+    ```
+
+  - 在后台启动容器以便交互使用
+    ```
+    docker run -d --name my-nodejs openeuler/node.js:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-nodejs
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-nodejs bash
+    ```
+license: "MIT license"
+similar_packages: []
+dependency:
+  - "libatomic"
+  - "ca-certificates"
+homepage: "https://nodejs.org/en/"
+upstream:
+  backend: GitHub
+  version_url: "nodejs/node"
+  version_prefix: "v"
+  version_filter: "rc;temptable;hotfix"
+  version_scheme: RPM
