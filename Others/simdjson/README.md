@@ -20,6 +20,7 @@ The tag of each `simdjson` docker image is consist of the version of `simdjson` 
 |-----|-----------|---------------|
 |[5.5.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/simdjson/5.5.0/24.03-lts-sp4/Dockerfile) | simdjson 5.5.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[5.6.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/simdjson/5.6.0/24.03-lts-sp1/Dockerfile) | simdjson 5.6.0 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
+|[5.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/simdjson/5.6.0/24.03-lts-sp4/Dockerfile) | simdjson 5.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` based on their requirements.
