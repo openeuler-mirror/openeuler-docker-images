@@ -1,0 +1,72 @@
+name: bedtools
+category: others
+description: bedtools 是一套用于广泛基因组学分析任务的工具集合，最常用的功能是基因组算术（即基因组上的集合运算），例如对 BAM、BED、GFF/GTF、VCF 等多种基因组文件格式的区间进行 intersect、merge、count、complement 和 shuffle。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  bedtools镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.31.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/bedtools/2.31.1/24.03-lts-sp4/Dockerfile) | bedtools 2.31.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/bedtools:{Tag}
+  ```
+
+usage: |
+  - 查看 bedtools 版本
+    ```
+    docker run --rm openeuler/bedtools:{Tag} bedtools --version
+    ```
+
+  - 对当前目录下的两个 BED 文件求交集
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/bedtools:{Tag} \
+        bedtools intersect -a A.bed -b B.bed
+    ```
+
+  - 合并已排序 BED 文件中的重叠区间
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/bedtools:{Tag} \
+        bedtools merge -i sorted.bed
+    ```
+
+  - 启动用于探索的长期运行容器
+    ```
+    docker run -d --name my-bedtools openeuler/bedtools:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-bedtools
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-bedtools bash
+    ```
+
+license: MIT license
+similar_packages:
+  - BEDOPS: 用于大规模基因组区间运算的工具集，其 bedmap 与 bedtools intersect 功能类似
+  - pybedtools: bedtools 的 Python 封装库
+dependency:
+  - zlib
+  - bzip2-libs
+  - xz-libs
+  - libstdc++
+  - libgcc
+
+homepage: https://bedtools.readthedocs.io/en/latest/
+upstream:
+  backend: GitHub
+  version_url: arq5x/bedtools2
+  version_prefix: v
+  version_filter: alpha;beta;rc
+  version_scheme: RPM
