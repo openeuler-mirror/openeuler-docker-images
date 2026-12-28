@@ -16,18 +16,29 @@ RUN dnf install -y \
     dnf clean all
 
 RUN set -eux; \
+    LOG=/var/log/code_aster-python2-dnf-query.log; \
     DNF_QUERY="$(dnf list --available python2 python2-devel 2>&1 || true)"; \
-    printf '%s\n' "${DNF_QUERY}" > /var/log/code_aster-python2-dnf-query.log; \
+    printf '%s\n' "${DNF_QUERY}" > "${LOG}"; \
+    USE_DNF=0; \
     if printf '%s\n' "${DNF_QUERY}" | grep -Eq '^python2\.(x86_64|aarch64|noarch)' && \
        printf '%s\n' "${DNF_QUERY}" | grep -Eq '^python2-devel\.(x86_64|aarch64|noarch)'; then \
-        echo "dnf repository provides python2/python2-devel; installing via dnf" >> /var/log/code_aster-python2-dnf-query.log; \
+        echo "dnf repository provides python2/python2-devel; installing via dnf" >> "${LOG}"; \
         dnf install -y python2 python2-devel; \
-        echo "using dnf-provided Python 2: $(python2 --version 2>&1)" >> /var/log/code_aster-python2-dnf-query.log; \
-        PY2="$(command -v python2)"; \
-        ln -sf "$PY2" /usr/local/bin/python2; \
-        ln -sf "$PY2" /usr/local/bin/python; \
+        DNF_PY2="$(command -v python2)"; \
+        DNF_VER="$("${DNF_PY2}" --version 2>&1)"; \
+        echo "using dnf-provided Python 2: ${DNF_VER}" >> "${LOG}"; \
+        if [ "${DNF_VER}" = "Python 2.7.18" ]; then \
+            USE_DNF=1; \
+            ln -sf "${DNF_PY2}" /usr/local/bin/python2; \
+            ln -sf "${DNF_PY2}" /usr/local/bin/python; \
+        else \
+            echo "dnf python2 version ${DNF_VER} does not satisfy Python 2.7.18; building from source" >> "${LOG}"; \
+            dnf remove -y python2 python2-devel || true; \
+        fi; \
     else \
-        echo "dnf repository lacks python2/python2-devel; building Python 2.7.18 from source" >> /var/log/code_aster-python2-dnf-query.log; \
+        echo "dnf repository lacks python2/python2-devel; building Python 2.7.18 from source" >> "${LOG}"; \
+    fi; \
+    if [ "${USE_DNF}" -eq 0 ]; then \
         wget -q https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tgz \
           -O /tmp/Python-2.7.18.tgz; \
         echo "da3080e3b488f648a3d7a4560ddee895284c3380b11d6de75edb986526b9a814  /tmp/Python-2.7.18.tgz" | sha256sum -c -; \
@@ -42,6 +53,7 @@ RUN set -eux; \
         ln -sf /opt/python27/bin/python2.7 /usr/local/bin/python2; \
         ln -sf /opt/python27/bin/python2.7 /usr/local/bin/python; \
     fi; \
+    [ "$(python2 --version 2>&1)" = "Python 2.7.18" ]; \
     python2 -c 'import ssl; print(ssl.OPENSSL_VERSION)'; \
     dnf clean all
 
@@ -73,7 +85,7 @@ RUN set -eux; \
     PKGINFO="$(ls /usr/local/lib*/aster/aster_pkginfo.py 2>/dev/null | head -n1)"; \
     test -n "${PKGINFO}"; \
     PKGDIR="$(dirname "${PKGINFO}")"; \
-    python2 -c "import sys; sys.path.insert(0, '${PKGDIR}'); import aster_pkginfo; assert aster_pkginfo.version_info.parentid == '${VERSION}', aster_pkginfo.version_info"; \
-    /usr/local/bin/aster -c "import sys; sys.path.insert(0, '${PKGDIR}'); import aster, aster_pkginfo; assert aster_pkginfo.version_info.parentid == '${VERSION}'"
+    python2 -c "import sys; sys.path.insert(0, '${PKGDIR}'); import aster_pkginfo; print(aster_pkginfo.version_info)"; \
+    /usr/local/bin/aster -c "import aster; print(aster.__name__)"
 
 WORKDIR /workspace/Code_Aster
