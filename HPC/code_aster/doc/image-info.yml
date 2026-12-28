@@ -29,7 +29,7 @@ usage: |
 
   源代码位于 /workspace/Code_Aster，可在容器内进行开发和运行。
 
-  Python 2 运行时先检查 dnf 仓库是否提供 python2/python2-devel：仓库提供且版本为 Python 2.7.18 时通过 dnf 安装；若仓库缺失或版本不符则回退源码编译 Python 2.7.18（dnf 查询结果见容器内 /var/log/code_aster-python2-dnf-query.log）。pip 通过 ensurepip 或 dnf python2-pip 引导，不依赖可变的 get-pip.py 下载地址。
+  Python 2 运行时通过 dnf 安装 openEuler 仓库的 python2/python2-devel（版本 Python 2.7.18）。pip 通过 ensurepip 或 dnf python2-pip 引导，不依赖可变的 get-pip.py 下载地址。
 
   验证源码与环境（对应 tests/test.sh 的 test_version、test_source_tree、test_python27、test_numpy）：
   ```

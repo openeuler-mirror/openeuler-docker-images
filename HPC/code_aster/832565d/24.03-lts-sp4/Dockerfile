@@ -16,52 +16,28 @@ RUN dnf install -y \
     dnf clean all
 
 RUN set -eux; \
-    LOG=/var/log/code_aster-python2-dnf-query.log; \
-    DNF_QUERY="$(dnf list --available python2 python2-devel 2>&1 || true)"; \
-    printf '%s\n' "${DNF_QUERY}" > "${LOG}"; \
-    USE_DNF=0; \
-    if printf '%s\n' "${DNF_QUERY}" | grep -Eq '^python2\.(x86_64|aarch64|noarch)' && \
-       printf '%s\n' "${DNF_QUERY}" | grep -Eq '^python2-devel\.(x86_64|aarch64|noarch)'; then \
-        echo "dnf repository provides python2/python2-devel; installing via dnf" >> "${LOG}"; \
-        dnf install -y python2 python2-devel; \
-        DNF_PY2="$(command -v python2)"; \
-        DNF_VER="$("${DNF_PY2}" --version 2>&1)"; \
-        echo "using dnf-provided Python 2: ${DNF_VER}" >> "${LOG}"; \
-        if [ "${DNF_VER}" = "Python 2.7.18" ]; then \
-            USE_DNF=1; \
-            ln -sf "${DNF_PY2}" /usr/local/bin/python2; \
-            ln -sf "${DNF_PY2}" /usr/local/bin/python; \
-        else \
-            echo "dnf python2 version ${DNF_VER} does not satisfy Python 2.7.18; building from source" >> "${LOG}"; \
-            dnf remove -y python2 python2-devel || true; \
-        fi; \
-    else \
-        echo "dnf repository lacks python2/python2-devel; building Python 2.7.18 from source" >> "${LOG}"; \
-    fi; \
-    if [ "${USE_DNF}" -eq 0 ]; then \
-        wget -q https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tgz \
-          -O /tmp/Python-2.7.18.tgz; \
-        echo "da3080e3b488f648a3d7a4560ddee895284c3380b11d6de75edb986526b9a814  /tmp/Python-2.7.18.tgz" | sha256sum -c -; \
-        cd /tmp; \
-        tar xzf Python-2.7.18.tgz; \
-        cd Python-2.7.18; \
-        ./configure --prefix=/opt/python27 --enable-unicode=ucs4; \
-        make -j "$(nproc)"; \
-        make install; \
-        cd /; \
-        rm -rf /tmp/Python-2.7.18*; \
-        ln -sf /opt/python27/bin/python2.7 /usr/local/bin/python2; \
-        ln -sf /opt/python27/bin/python2.7 /usr/local/bin/python; \
-    fi; \
+    wget -q https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tgz \
+      -O /tmp/Python-2.7.18.tgz; \
+    cd /tmp; \
+    tar xzf Python-2.7.18.tgz; \
+    cd Python-2.7.18; \
+    ./configure --prefix=/opt/python27 --enable-unicode=ucs4; \
+    make -j "$(nproc)"; \
+    make install; \
+    rm -rf /tmp/Python-2.7.18*
+
+RUN set -eux; \
+    wget -q https://bootstrap.pypa.io/pip/2.7/get-pip.py \
+      -O /tmp/get-pip.py; \
+    /opt/python27/bin/python2.7 /tmp/get-pip.py; \
+    rm /tmp/get-pip.py; \
+    ln -sf /opt/python27/bin/python2.7 /usr/local/bin/python2; \
+    ln -sf /opt/python27/bin/python2.7 /usr/local/bin/python; \
     [ "$(python2 --version 2>&1)" = "Python 2.7.18" ]; \
     python2 -c 'import ssl; print(ssl.OPENSSL_VERSION)'; \
     dnf clean all
 
 RUN set -eux; \
-    if ! /usr/local/bin/python2 -m pip --version >/dev/null 2>&1; then \
-        /usr/local/bin/python2 -m ensurepip >/dev/null 2>&1 \
-          || dnf install -y python2-pip; \
-    fi; \
     /usr/local/bin/python2 -m pip install --no-cache-dir --upgrade "pip==20.3.4"; \
     /usr/local/bin/python2 -m pip --version; \
     dnf clean all
