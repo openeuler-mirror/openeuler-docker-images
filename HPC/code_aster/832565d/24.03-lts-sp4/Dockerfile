@@ -10,25 +10,34 @@ RUN rm -rf /var/cache/dnf /var/cache/yum \
 ARG VERSION=832565d
 
 RUN dnf install -y \
-      git gcc gcc-c++ gcc-gfortran make cmake \
-      python2 python2-devel \
+      git gcc gcc-c++ gcc-gfortran make cmake wget \
       lapack-devel blas-devel openblas-devel \
       openssl-devel bzip2-devel zlib-devel && \
     dnf clean all
 
 RUN set -eux; \
-    DNF_PY2="$(command -v python2)"; \
-    ln -sf "${DNF_PY2}" /usr/local/bin/python2; \
-    ln -sf "${DNF_PY2}" /usr/local/bin/python; \
+    wget -q https://www.python.org/ftp/python/2.7.18/Python-2.7.18.tgz \
+      -O /tmp/Python-2.7.18.tgz; \
+    cd /tmp; \
+    tar xzf Python-2.7.18.tgz; \
+    cd Python-2.7.18; \
+    ./configure --prefix=/opt/python27 --enable-unicode=ucs4; \
+    make -j "$(nproc)"; \
+    make install; \
+    rm -rf /tmp/Python-2.7.18*
+
+RUN set -eux; \
+    wget -q https://bootstrap.pypa.io/pip/2.7/get-pip.py \
+      -O /tmp/get-pip.py; \
+    /opt/python27/bin/python2.7 /tmp/get-pip.py; \
+    rm /tmp/get-pip.py; \
+    ln -sf /opt/python27/bin/python2.7 /usr/local/bin/python2; \
+    ln -sf /opt/python27/bin/python2.7 /usr/local/bin/python; \
     [ "$(python2 --version 2>&1)" = "Python 2.7.18" ]; \
     python2 -c 'import ssl; print(ssl.OPENSSL_VERSION)'; \
     dnf clean all
 
 RUN set -eux; \
-    if ! /usr/local/bin/python2 -m pip --version >/dev/null 2>&1; then \
-        /usr/local/bin/python2 -m ensurepip >/dev/null 2>&1 \
-          || dnf install -y python2-pip; \
-    fi; \
     /usr/local/bin/python2 -m pip install --no-cache-dir --upgrade "pip==20.3.4"; \
     /usr/local/bin/python2 -m pip --version; \
     dnf clean all
