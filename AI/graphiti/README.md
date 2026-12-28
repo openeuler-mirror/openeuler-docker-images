@@ -17,6 +17,7 @@ This image provides the experimental Model Context Protocol (MCP) server impleme
 | Tags | Currently | Architectures |
 |--|--|--|
 | [1.1.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/graphiti/1.1.5/24.03-lts-sp4/Dockerfile) | graphiti 1.1.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+| [2.0.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/graphiti/2.0.0/24.03-lts-sp4/Dockerfile) | graphiti 2.0.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 
