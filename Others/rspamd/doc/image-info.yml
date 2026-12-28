@@ -12,6 +12,7 @@ tags: |
   |    Tag   |  Currently  |   Architectures  |
   |----------|-------------|------------------|
   |[4.3.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/rspamd/4.3.4/24.03-lts-sp4/Dockerfile) | rspamd 4.3.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+  |[4.3.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/rspamd/4.3.5/24.03-lts-sp4/Dockerfile) | rspamd 4.3.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 download: |
   拉取镜像到本地
