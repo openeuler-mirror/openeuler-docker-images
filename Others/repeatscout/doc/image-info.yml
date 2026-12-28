@@ -1,0 +1,57 @@
+name: repeatscout
+category: others
+description: RepeatScout 是一个用于从头鉴定 DNA 序列中重复元件家族的软件工具，包含 build_lmer_table 和 RepeatScout 两个程序。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  repeatscout镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.0.7-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/repeatscout/1.0.7/24.03-lts-sp4/Dockerfile) | RepeatScout 1.0.7 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/repeatscout:{Tag}
+  ```
+
+usage: |
+  - 查看 RepeatScout 版本及命令行参数
+    ```
+    docker run --rm openeuler/repeatscout:{Tag} RepeatScout --h
+    ```
+  - 查看 build_lmer_table 版本及命令行参数
+    ```
+    docker run --rm openeuler/repeatscout:{Tag} build_lmer_table --h
+    ```
+  - 启动常驻容器用于探索
+    ```
+    docker run -d --name my-repeatscout openeuler/repeatscout:{Tag} sleep infinity
+    ```
+  - 查看容器日志
+    ```
+    docker logs -f my-repeatscout
+    ```
+  - 进入交互式 shell
+    ```
+    docker exec -it my-repeatscout bash
+    ```
+
+license: CC0-1.0
+similar_packages:
+  - N/A
+dependency:
+  - glibc
+  - ca-certificates
+
+homepage: https://github.com/Dfam-consortium/RepeatScout
+upstream:
+  backend: GitHub
+  version_url: Dfam-consortium/RepeatScout
+  version_prefix: v
+  version_filter: rc;alpha;beta;candidate
+  version_scheme: RPM
