@@ -35,9 +35,9 @@ similar_packages:
 dependency:
   - N/A
 
-homepage: https://github.com/aphache/parquet-format
+homepage: https://github.com/apache/parquet-format
 upstream:
-  version_url: aphache/parquet-format
+  version_url: apache/parquet-format
   backend: GitHub
   version_scheme: RPM
   version_prefix: apache-parquet-format
