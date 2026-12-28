@@ -82,9 +82,9 @@ import sys
 server_source = sys.argv[1]
 
 releases = {
-    "ab0052a2858926523d06afbf7ec0ba822cfb0885e0b95e000c0e421575ff640d": {
-        "version": "1.1.5",
-        "graphiti_core": "0.32.1",
+    "95a1cb612124cd97351a20f3e1517c223d4fa848d19812f23e97c115621bdaa1": {
+        "version": "2.0.0",
+        "graphiti_core": "1.0.1",
     },
 }
 
@@ -281,7 +281,7 @@ checks = {
     "llm.provider": (config.llm.provider, "openai"),
     "embedder.provider": (config.embedder.provider, "openai"),
     "database.provider": (config.database.provider, "falkordb"),
-    "graphiti.group_id": (config.graphiti.group_id, "main"),
+    "graphiti.entity_types": (len(config.graphiti.entity_types), 10),
 }
 for name, (actual, expected) in checks.items():
     if actual != expected:
@@ -290,12 +290,12 @@ for name, (actual, expected) in checks.items():
         )
 
 print(
-    "transport={transport} host={host} port={port} db={db} group={group}".format(
+    "transport={transport} host={host} port={port} db={db} entity_types={entities}".format(
         transport=config.server.transport,
         host=config.server.host,
         port=config.server.port,
         db=config.database.provider,
-        group=config.graphiti.group_id,
+        entities=len(config.graphiti.entity_types),
     )
 )
 PY
