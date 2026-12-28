@@ -19,6 +19,7 @@ The tag of each rabitq-library docker image is consist of the version of rabitq-
 |[0.10.1-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/rabitq-library/0.10.1/24.03-lts-sp4/Dockerfile) | rabitq 0.10.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[0.11.0-oe2403sp3](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/rabitq-library/0.11.0/24.03-lts-sp3/Dockerfile) | rabitq 0.11.0 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[0.11.0-oe2203sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/rabitq-library/0.11.0/22.03-lts-sp4/Dockerfile) | rabitq 0.11.0 on openEuler 22.03-LTS-SP4 | amd64, arm64 |
+|[0.11.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Others/rabitq-library/0.11.0/24.03-lts-sp4/Dockerfile) | rabitq 0.11.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[0.7.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/rabitq-library/0.7.0/24.03-lts-sp4/Dockerfile) | rabitq 0.7.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[0.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/rabitq-library/0.6.0/24.03-lts-sp4/Dockerfile) | rabitq 0.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[0.4.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/rabitq-library/0.4.0/24.03-lts-sp4/Dockerfile) | rabitq 0.4.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
