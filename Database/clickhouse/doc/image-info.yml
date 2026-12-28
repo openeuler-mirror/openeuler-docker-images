@@ -63,6 +63,7 @@ tags: |
   |[26.12.7.8-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.7.8/24.03-lts-sp1/Dockerfile)| Clickhouse 26.12.7.8 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
   |[26.12.8.12-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.8.12/24.03-lts-sp1/Dockerfile)| Clickhouse 26.12.8.12 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
   |[26.12.9.19-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.9.19/24.03-lts-sp1/Dockerfile)| Clickhouse 26.12.9.19 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
+  |[26.12.10.4-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.10.4/24.03-lts-sp1/Dockerfile)| Clickhouse 26.12.10.4 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
   |[26.12.5.12-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.5.12/24.03-lts-sp1/Dockerfile)| Clickhouse 26.12.5.12 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 
 download: |
