@@ -105,3 +105,5 @@
   path: 26.12.8.12/22.03-lts-sp4/Dockerfile
 26.12.9.19-oe2203sp4:
   path: 26.12.9.19/22.03-lts-sp4/Dockerfile
+26.12.9.19-oe2403sp3:
+  path: 26.12.9.19/24.03-lts-sp3/Dockerfile
