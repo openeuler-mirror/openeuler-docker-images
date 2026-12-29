@@ -1,0 +1,66 @@
+name: cnvnator
+category: hpc
+description: CNVnator是一个基于比对读段覆盖深度（depth-of-coverage）进行拷贝数变异（CNV）发现与基因分型的工具。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  cnvnator镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.4.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/cnvnator/0.4.1/24.03-lts-sp4/Dockerfile)| CNVnator 0.4.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/cnvnator:{Tag}
+  ```
+
+usage: |
+  - 拉取镜像
+    ```
+    docker pull openeuler/cnvnator:{Tag}
+    ```
+  - 启动并保持容器运行
+    ```
+    docker run -dit --name my-cnvnator openeuler/cnvnator:{Tag} sleep infinity
+    ```
+  - 查看运行日志
+    ```
+    docker logs -f my-cnvnator
+    ```
+  - 进入容器shell
+    ```
+    docker exec -it my-cnvnator bash
+    ```
+  - 在容器内验证安装
+    ```
+    cnvnator
+    ```
+  - 运行上游CNV检测流程
+    ```
+    cnvnator -root file.root -tree file.bam -chrom 1 2 3
+    cnvnator -root file.root -his 1000 -d dir_with_genome_fa/
+    cnvnator -root file.root -stat 1000
+    cnvnator -root file.root -partition 1000
+    cnvnator -root file.root -call 1000
+    ```
+
+license: MIT License
+similar_packages:
+  - N/A
+dependency:
+  - ROOT
+  - samtools
+  - numpy
+  - matplotlib
+homepage: https://github.com/abyzovlab/CNVnator
+upstream:
+  backend: GitHub
+  version_url: abyzovlab/CNVnator
+  version_prefix: v
+  version_filter: ""
+  version_scheme: RPM
