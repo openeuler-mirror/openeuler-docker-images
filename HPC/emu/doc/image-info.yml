@@ -1,0 +1,58 @@
+name: emu
+category: hpc
+description: Emu是一种用于16S基因组序列的相对丰度估计工具。该方法针对易出错的全长读长进行了优化，但也可用于短读长数据。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  emu镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[3.6.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/emu/3.6.2/24.03-lts-sp4/Dockerfile) | Emu 3.6.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/emu:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 Emu 镜像:
+    ```
+    docker pull openeuler/emu:{Tag}
+    ```
+  - 启动交互式 Emu 容器
+    ```
+    docker run -it --name my-emu openeuler/emu:{Tag}
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs my-emu
+    ```
+  - 在运行中的容器内打开交互式 shell
+    ```
+    docker exec -it my-emu bash
+    ```
+  - 在容器内验证 Emu 安装
+    ```
+    emu --version
+    ```
+license: MIT
+similar_packages:
+  - N/A
+dependency:
+  - python3
+  - minimap2
+  - pysam
+  - biopython
+  - numpy
+  - pandas
+  - flatten-dict
+homepage: https://github.com/treangenlab/emu
+upstream:
+  backend: GitHub
+  version_url: treangenlab/emu
+  version_prefix: v
+  version_filter:
+  version_scheme: RPM
