@@ -1,0 +1,51 @@
+name: fastx_toolkit
+category: hpc
+description: FASTX-Toolkit 是一组用于短读长 FASTA/FASTQ 文件预处理的命令行工具集合。它提供 FASTQ 到 FASTA 转换、质量统计、质量分数转换与过滤、测序伪影过滤、条码拆分、接头剪切、反向互补以及序列截取等功能，可用于在将序列比对到参考基因组之前对 FASTA/FASTQ 数据进行预处理。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  fastx_toolkit镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.0.14-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/fastx_toolkit/0.0.14/24.03-lts-sp4/Dockerfile) | fastx_toolkit 0.0.14 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/fastx_toolkit:{Tag}
+  ```
+usage: |
+  - 根据需求选择对应的 `{Tag}`。
+  - 从 DockerHub 拉取 fastx_toolkit 镜像
+    ```
+    docker pull openeuler/fastx_toolkit:{Tag}
+    ```
+  - 启动容器使用 FASTX-Toolkit 命令行工具
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/fastx_toolkit:{Tag} fastx_trimmer -h
+    ```
+  - 将 FASTQ 文件转换为 FASTA 文件
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/fastx_toolkit:{Tag} fastq_to_fasta -i input.fastq -o output.fasta
+    ```
+  - 查看运行容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 进入运行容器的交互式 shell
+    ```
+    docker exec -it <container> bash
+    ```
+license: AGPL-3.0-or-later
+similar_packages: []
+dependency:
+  - libgtextutils 0.7
+homepage: https://github.com/agordon/fastx_toolkit
+upstream:
+  backend: GitHub
+  version_url: agordon/fastx_toolkit
+  version_prefix:
+  version_filter:
+  version_scheme: RPM
