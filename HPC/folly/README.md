@@ -22,6 +22,7 @@ The tag of each `folly` docker image is consist of the version of `folly` and th
 |[2026.12.14.00-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/folly/2026.12.14.00/24.03-lts-sp4/Dockerfile)| Folly 2026.12.14.00 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2026.12.28.00-oe2203sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/folly/2026.12.28.00/22.03-lts-sp4/Dockerfile)| Folly 2026.12.28.00 on openEuler 22.03-LTS-SP4 | amd64, arm64 |
 |[2026.12.28.00-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/folly/2026.12.28.00/24.03-lts-sp4/Dockerfile)| Folly 2026.12.28.00 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2026.12.28.00-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/folly/2026.12.28.00/24.03-lts-sp3/Dockerfile)| Folly 2026.12.28.00 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` based on their requirements.
