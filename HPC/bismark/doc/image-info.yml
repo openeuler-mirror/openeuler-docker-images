@@ -1,0 +1,60 @@
+name: bismark
+category: hpc
+description: Bismark 是一个将亚硫酸氢盐处理后的测序读段比对到目标基因组并在单一步骤中完成甲基化检测的程序。它支持单端和双端读段比对、非空位/空位或剪接比对，并可区分 CpG、CHG 和 CHH 环境中的胞嘧啶甲基化；输出结果可导入 SeqMonk 等基因组浏览器。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  bismark镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[3.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/bismark/3.6.0/24.03-lts-sp4/Dockerfile) | Bismark 3.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/bismark:{Tag}
+  ```
+usage: |
+  - 拉取镜像
+    ```
+    docker pull openeuler/bismark:{Tag}
+    ```
+  - 查看版本并运行容器
+    ```
+    docker run --rm openeuler/bismark:{Tag} bismark --version
+    ```
+  - 运行基因组准备
+    ```
+    docker run --rm -v $(pwd):/data -w /data openeuler/bismark:{Tag} bismark prepare --verbose /data/genome
+    ```
+  - 运行比对
+    ```
+    docker run --rm -v $(pwd):/data -w /data openeuler/bismark:{Tag} bismark --genome /data/genome test_dataset.fastq
+    ```
+  - 启动常驻容器以便查看日志和执行命令
+    ```
+    docker run -dit --name my-bismark --entrypoint /bin/bash openeuler/bismark:{Tag} -c 'exec sleep infinity'
+    ```
+  - 查看容器日志
+    ```
+    docker logs -f my-bismark
+    ```
+  - 在容器内执行命令
+    ```
+    docker exec -it my-bismark bismark --version
+    ```
+license: GPL-3.0 license
+similar_packages:
+  - N/A
+dependency:
+  - bowtie2
+  - perl
+homepage: https://felixkrueger.github.io/Bismark/
+upstream:
+  backend: GitHub
+  version_url: FelixKrueger/Bismark
+  version_prefix: bismark-rust-v
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: semver
