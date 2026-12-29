@@ -1,0 +1,33 @@
+--- a/src/Deletions.cpp
++++ b/src/Deletions.cpp
+@@ -211,7 +211,7 @@
+ 	uint medianBpPos1 =  medianBp1.first;
+ 	uint medianBpPos2 =  medianBp2.first;
+ 
+-	uint svSize = abs(medianBpPos2-(medianBpPos1+1))+1;
++	uint svSize = std::abs(static_cast<int>(medianBpPos2-(medianBpPos1+1)))+1;
+ 
+ 	std::stringstream output, bpSeq;
+ 
+--- a/src/Inversions.cpp
++++ b/src/Inversions.cpp
+@@ -255,7 +255,7 @@
+ 		bpSeq2 << "";
+ 	}
+ 
+-	uint svSize = abs(medianBpPos2-(medianBpPos1+1))+1;
++	uint svSize = std::abs(static_cast<int>(medianBpPos2-(medianBpPos1+1)))+1;
+ 
+ 	// Outpu format:
+ 	// Chr	Start	End	Support(PE)	Support(SC)	Upstream-breakpoint-sequence	Downstream-breakpoint-sequence
+--- a/src/Tandems.cpp
++++ b/src/Tandems.cpp
+@@ -174,7 +174,7 @@
+ 	uint medianBpPos1 =  medianBp1.first;
+ 	uint medianBpPos2 =  medianBp2.first;
+ 
+-	uint svSize = abs(medianBpPos2-(medianBpPos1+1))+1;
++	uint svSize = std::abs(static_cast<int>(medianBpPos2-(medianBpPos1+1)))+1;
+ 
+ 	std::stringstream output, bpSeq;
+ 
