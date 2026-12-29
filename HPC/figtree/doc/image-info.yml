@@ -1,0 +1,57 @@
+name: figtree
+category: hpc
+description: FigTree是一款用于图形化查看系统发育树以及制作可用于出版的图表的软件。与大多数同类程序一样，它最初是为作者自身需求而编写，因此可能不如商业软件那样完善、功能齐全。它特别适合展示BEAST生成的有汇总与注释的树。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  figtree镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.4.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/figtree/1.4.4/24.03-lts-sp4/Dockerfile) | FigTree 1.4.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/figtree:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 FigTree 镜像:
+    ```
+    docker pull openeuler/figtree:{Tag}
+    ```
+  - 启动容器进入 FigTree 环境
+    ```
+    docker run -it --name my-figtree openeuler/figtree:{Tag}
+    ```
+  - 使用命令行模式将树文件导出为 PNG 图片
+    ```
+    docker run --rm -v "$(pwd)":/workspace openeuler/figtree:{Tag} figtree -graphic PNG -width 800 -height 600 /opt/figtree/influenza.tree /workspace/out.png
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs my-figtree
+    ```
+  - 在运行中的容器内打开交互式 shell
+    ```
+    docker exec -it my-figtree bash
+    ```
+  - 在容器内验证安装
+    ```
+    figtree -help
+    ```
+license: GPL-2.0-or-later
+similar_packages:
+  - Tracer: 同属系统发育分析领域的可视化软件，用于查看和编辑MCMC运行结果
+  - BEAST: 贝叶斯系统发育分析软件，FigTree可展示其生成的带注释与汇总的树
+dependency:
+  - Java 17 Runtime (java-17-openjdk-headless)
+homepage: http://tree.bio.ed.ac.uk/software/figtree/
+upstream:
+  backend: GitHub
+  version_url: rambaut/figtree
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
