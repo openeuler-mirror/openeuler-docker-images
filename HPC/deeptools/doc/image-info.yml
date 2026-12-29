@@ -1,0 +1,70 @@
+name: deeptools
+category: hpc
+description: deepTools 是一套用于高效分析高通量测序数据（如 ChIP-seq、RNA-seq 或 MNase-seq）的 Python 工具套件，可处理比对后的读段数据完成多项质量控制，生成标准 bedGraph 和 bigWig 格式的归一化覆盖度文件，并创建适用于发表的富集识别与基因组功能注释可视化图表。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  deeptools镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tags | Currently | Architectures |
+  |------|-----------|---------------|
+  |[4.1.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/deeptools/4.1.0/24.03-lts-sp4/Dockerfile) | deepTools 4.1.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/deeptools:{Tag}
+  ```
+
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 deeptools 镜像:
+    ```
+    docker pull openeuler/deeptools:{Tag}
+    ```
+  - 查看已安装的 deepTools 版本:
+    ```
+    docker run --rm openeuler/deeptools:{Tag} deeptools --version
+    ```
+  - 启动交互式容器进入 deepTools 环境:
+    ```
+    docker run -it --rm openeuler/deeptools:{Tag} bash
+    ```
+  - 将当前目录挂载为 /data 并运行 deepTools 工具:
+    ```
+    docker run --rm -v $(pwd):/data -w /data openeuler/deeptools:{Tag} bamCoverage --help
+    ```
+  - 启动后台容器用于查看日志和执行命令:
+    ```
+    docker run -dit --name my-deeptools --entrypoint /bin/bash openeuler/deeptools:{Tag} -c 'exec sleep infinity'
+    ```
+  - 查看运行中容器的日志:
+    ```
+    docker logs my-deeptools
+    ```
+  - 在运行中的容器内打开交互式 shell:
+    ```
+    docker exec -it my-deeptools bash
+    ```
+
+license: MIT
+similar_packages:
+  - N/A
+dependency:
+  - numpy >= 2.0
+  - scipy >= 1.13
+  - matplotlib >= 3.10
+  - pysam >= 0.23
+  - pyBigWig >= 0.3
+  - deeptoolsintervals >= 0.1
+
+homepage: https://deeptools.readthedocs.io/en/latest/
+upstream:
+  backend: GitHub
+  version_url: deeptools/deepTools
+  version_prefix: ''
+  version_filter: alpha;beta;rc;pre
+  version_scheme: RPM
