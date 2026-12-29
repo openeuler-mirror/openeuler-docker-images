@@ -1,0 +1,59 @@
+name: substrate
+category: others
+description: Agent Substrate 是面向沙箱化智能体的安全加固零信任运行时，旨在以高于标准容器 10 倍的密度安全运行数百万智能体和工具。镜像提供用于管理 Substrate Actor 与 Worker 生命周期的 Kubernetes 原生 CLI 插件 kubectl-ate。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  substrate镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.1.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/substrate/1.1.0/24.03-lts-sp4/Dockerfile) | substrate 1.1.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/substrate:{Tag}
+  ```
+
+usage: |
+  - 查看已安装的 `kubectl-ate` 版本
+    ```bash
+    docker run --rm openeuler/substrate:{Tag} kubectl-ate --version
+    ```
+
+  - 使用本地 kubeconfig 对集群运行 `kubectl-ate`
+    ```bash
+    docker run --rm -v "$HOME/.kube":/root/.kube openeuler/substrate:{Tag} \
+        kubectl-ate get actors --atespace <atespace>
+    ```
+
+  - 启动用于探索的长期运行容器
+    ```bash
+    docker run -d --name my-substrate openeuler/substrate:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```bash
+    docker logs -f my-substrate
+    ```
+
+  - 进入交互式 shell
+    ```bash
+    docker exec -it my-substrate bash
+    ```
+
+license: Apache-2.0
+similar_packages: []
+dependency:
+  - N/A
+homepage: https://ate.dev
+upstream:
+  backend: GitHub
+  version_url: agent-substrate/substrate
+  version_prefix: v
+  version_filter: alpha;beta;rc;candidate;pre
+  version_scheme: RPM

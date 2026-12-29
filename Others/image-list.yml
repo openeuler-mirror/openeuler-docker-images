@@ -226,3 +226,4 @@ images:
   bedtools: bedtools
   idba: idba
   bioawk: bioawk
+  substrate: substrate
