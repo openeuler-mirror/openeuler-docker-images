@@ -1,0 +1,52 @@
+name: fasttree
+category: hpc
+description: FastTree从核苷酸或蛋白质序列比对中推断近似最大似然系统发育树。FastTree能够在合理的时间和内存开销下处理多达一百万个序列的比对。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  fasttree镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[2.2.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/fasttree/2.2.0/24.03-lts-sp4/Dockerfile)| FastTree 2.2.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/fasttree:{Tag}
+  ```
+
+usage: |
+  - 启动一个交互式容器
+    ```
+    docker run -it --name my-fasttree openeuler/fasttree:{Tag}
+    ```
+  - 使用JTT+CAT模型为蛋白质序列比对推断系统发育树
+    ```
+    FastTree alignment.file > tree_file
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-fasttree
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it my-fasttree bash
+    ```
+license: GPL-3.0
+similar_packages:
+  - PhyML: 基于最大似然法的系统发育树推断工具
+  - RAxML: 基于最大似然法的大规模系统发育树推断工具
+dependency:
+  - gcc
+  - libgomp
+homepage: https://morgannprice.github.io/fasttree/
+upstream:
+  backend: GitHub
+  version_url: morgannprice/fasttree
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
