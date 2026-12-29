@@ -1,0 +1,56 @@
+name: beast
+category: hpc
+description: BEAST X 是一个使用 MCMC 对分子序列进行贝叶斯分析的跨平台程序。它完全面向使用严格或松弛分子钟模型推断的有根、时间标定的系统发育树。它既可用于重建系统发育树，也是一个无需以单一树拓扑为条件即可检验进化假设的框架。BEAST X 使用 MCMC 对树空间进行平均，因此每棵树按其后验概率成比例加权。项目还包含一个简单易用的用户界面程序用于设置标准分析，以及一整套用于分析结果的程序。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  beast镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[10.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/beast/10.6.0/24.03-lts-sp4/Dockerfile) | BEAST X 10.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/beast:{Tag}
+  ```
+usage: |
+  - 拉取镜像
+
+    ```
+    docker pull openeuler/beast:{Tag}
+    ```
+  - 启动交互式 BEAST 容器
+
+    ```
+    docker run -it --name my-beast openeuler/beast:{Tag}
+    ```
+  - 在容器中运行 BEAST 分析
+
+    ```
+    docker run --rm -v /path/to/data:/data openeuler/beast:{Tag} beast analysis.xml
+    ```
+  - 查看运行中容器的日志
+
+    ```
+    docker logs -f my-beast
+    ```
+  - 在运行中的容器内执行 BEAST 命令
+
+    ```
+    docker exec -it my-beast beast -version
+    ```
+license: LGPL-2.1
+similar_packages:
+  - N/A
+dependency:
+  - Java
+homepage: https://beast.community
+upstream:
+  backend: GitHub
+  version_url: beast-dev/beast-mcmc
+  version_prefix: v
+  version_filter: alpha;beta;rc;candidate;pre;dev
+  version_scheme: semver
