@@ -1,0 +1,55 @@
+name: "numpy"
+category: "ai"
+description: "NumPy 是 Python 科学计算的基础软件包，提供强大的 N 维数组对象、广播函数、C/C++/Fortran 集成工具以及线性代数、傅里叶变换和随机数生成能力。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  NumPy镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[2.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/numpy/2.6.0/24.03-lts-sp4/Dockerfile)| NumPy 2.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/numpy:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/numpy:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-numpy -v /path/to/data:/data openeuler/numpy:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-numpy
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-numpy /bin/bash
+      ```
+    - 验证安装
+      ```bash
+      	python3 -c "import numpy as np; print(np.__version__)"
+      ```
+    - 运行基础数组计算
+      ```bash
+      	python3 -c "import numpy as np; a = np.array([1, 2, 3]); print(a * 2)"
+      ```
+license: "BSD-3-Clause license"
+similar_packages: []
+dependency:
+  - python3
+homepage: "https://numpy.org/"
+upstream:
+  backend: GitHub
+  version_url: "numpy/numpy"
+  version_prefix: v
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
