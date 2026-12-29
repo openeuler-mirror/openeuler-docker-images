@@ -1,0 +1,80 @@
+name: allhic
+category: hpc
+description: ALLHiC 是基于 Hi-C 数据对基因组 contig 进行挂载（scaffolding）的工具，特别适用于同源多倍体或杂合二倍体基因组。它提供 extract、prune、partition、optimize、build 和 plot 等子命令，分别用于提取 contig 间 Hi-C 连接、去除等位及交叉等位连接、划分 contig 分组、利用遗传算法优化 contig 顺序与方向、构建包含 .agp 与 .fasta 的基因组释放结果，以及使用 d3.js 可视化热图。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  allhic镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.9.14-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/allhic/0.9.14/24.03-lts-sp4/Dockerfile) | allhic 0.9.14 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/allhic:{Tag}
+  ```
+
+usage: |
+  - 从 Docker 拉取 `openeuler/allhic` 镜像
+    ```
+    docker pull openeuler/allhic:{Tag}
+    ```
+
+  - 查看 ALLHiC 帮助信息
+    ```
+    docker run --rm openeuler/allhic:{Tag} --help
+    ```
+
+  - 查看已安装的 ALLHiC 版本
+    ```
+    docker run --rm openeuler/allhic:{Tag} --version
+    ```
+
+  - 使用内置测试数据运行上游仿真 optimize 示例
+    ```
+    docker run --rm openeuler/allhic:{Tag} optimize /opt/allhic/tests/simulation/test.ids /opt/allhic/tests/simulation/test.clm --skipGA
+    ```
+
+  - 对挂载自宿主机的数据运行 ALLHiC
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/allhic:{Tag} extract input.bam genome.fasta
+    ```
+
+  - 启动用于探索的长期运行容器
+    ```
+    docker run -dit --name my-allhic --entrypoint /bin/bash openeuler/allhic:{Tag} -c 'exec sleep infinity'
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-allhic
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-allhic bash
+    ```
+
+  - 在运行中的容器内执行 ALLHiC 命令
+    ```
+    docker exec -it my-allhic allhic --version
+    ```
+
+license: BSD-3-Clause license
+similar_packages:
+  - LACHESIS: 基于 Hi-C 数据的层次聚类基因组挂载工具，ALLHiC 的 partition 算法参考了其平均连接方法。
+  - ALLMAPS: 利用遗传图谱和序列组装进行染色体级挂载的工具，ALLHiC 的 optimize 步骤参考了其遗传算法。
+dependency:
+  - golang
+homepage: https://github.com/tanghaibao/allhic
+upstream:
+  backend: GitHub
+  version_url: tanghaibao/allhic
+  version_prefix: v
+  version_filter: 
+  version_scheme: RPM
