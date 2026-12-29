@@ -225,3 +225,4 @@ images:
   repeatscout: repeatscout
   bedtools: bedtools
   idba: idba
+  bioawk: bioawk
