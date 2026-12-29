@@ -1,0 +1,30 @@
+--- a/alphafold/relax/amber_minimize.py	2026-12-29 20:20:04.232904171 +0800
++++ b/alphafold/relax/amber_minimize.py	2026-12-29 20:29:34.949781532 +0800
+@@ -27,10 +27,10 @@
+ import ml_collections
+ import numpy as np
+ import jax
+-from simtk import openmm
+-from simtk import unit
+-from simtk.openmm import app as openmm_app
+-from simtk.openmm.app.internal.pdbstructure import PdbStructure
++import openmm
++from openmm import app as openmm_app
++from openmm import unit
++from openmm.app.internal.pdbstructure import PdbStructure
+ 
+ 
+ ENERGY = unit.kilocalories_per_mole
+--- a/alphafold/relax/cleanup.py	2026-12-29 20:20:04.232904171 +0800
++++ b/alphafold/relax/cleanup.py	2026-12-29 20:29:34.949781532 +0800
+@@ -20,8 +20,8 @@
+ import io
+ 
+ import pdbfixer
+-from simtk.openmm import app
+-from simtk.openmm.app import element
++from openmm import app
++from openmm.app import element
+ 
+ 
+ def fix_pdb(pdbfile, alterations_info):
