@@ -1,0 +1,60 @@
+name: eigensoft
+category: hpc
+description: EIGENSOFT软件包实现了以下两篇论文中的方法：Patterson等人2006年PLoS Genet 2:e190（群体结构），Price等人2006年Nat Genet 38:904-9（EIGENSTRAT分层校正）。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  eigensoft镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[9.0.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/eigensoft/9.0.0/24.03-lts-sp4/Dockerfile)| EIGENSOFT 9.0.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/eigensoft:{Tag}
+  ```
+
+usage: |
+  - 启动容器验证smartpca版本
+    ```
+    docker run --rm openeuler/eigensoft:{Tag} smartpca -v
+    ```
+  - 挂载工作目录并使用参数文件运行smartpca
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/eigensoft:{Tag} smartpca -p parfile
+    ```
+  - 使用convertf转换基因型格式
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/eigensoft:{Tag} convertf -p parfile
+    ```
+  - 启动保持运行的容器，用于查看日志和执行命令
+    ```
+    docker run -dit --name my-eigensoft --entrypoint /bin/bash openeuler/eigensoft:{Tag} -c 'exec sleep infinity'
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-eigensoft
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it my-eigensoft /bin/bash
+    ```
+
+license: BSD-3-Clause
+similar_packages:
+  - N/A
+dependency:
+  - gsl
+  - openblas
+  - perl
+homepage: https://github.com/DReichLab/EIG
+upstream:
+  backend: GitHub
+  version_url: DReichLab/EIG
+  version_prefix: v
+  version_scheme: semver
