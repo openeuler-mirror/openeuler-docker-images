@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="glean-gene-aarch64" tests="1" failures="0" errors="0" time="464.72"><testcase classname="native-image-validation" name="build-runtime-tests" time="464.72" /></testsuite>
