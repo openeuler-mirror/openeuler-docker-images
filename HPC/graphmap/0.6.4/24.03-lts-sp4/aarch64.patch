@@ -1,0 +1,83 @@
+--- a/Makefile
++++ b/Makefile
+@@ -44,12 +44,12 @@
+ # INCLUDE = -I"./src/" -I"/usr/include/" -I"src/libs/seqan-library-1.4.2/include"
+ INCLUDE = -I"./src/" -I"/usr/include/" -I"$(CODEBASE)/seqlib/src/libs/seqan-library-2.0.1/include" -I"$(CODEBASE)/seqlib/src/libs/libdivsufsort-2.0.1-64bit/" $(CODEBASE_SRC_FOLDERS)
+ 
+-CC_FLAGS_DEBUG = -O3 -g -rdynamic -c -fmessage-length=0 -ffreestanding -fopenmp -m64 -std=c++11 -Werror=return-type -pthread -march=native
+-CC_FLAGS_RELEASE = -DRELEASE_VERSION -g -O3 -fdata-sections -ffunction-sections -c -fmessage-length=0 -ffreestanding -fopenmp -m64 -std=c++11 -Werror=return-type -pthread # -march=native
+-CC_FLAGS_EXTCIGAR = -DRELEASE_VERSION -DUSE_EXTENDED_CIGAR_FORMAT -g -O3 -fdata-sections -ffunction-sections -c -fmessage-length=0 -ffreestanding -fopenmp -m64 -std=c++11 -Werror=return-type -pthread -march=native
+-CC_FLAGS_NOT_RELEASE = -g -O3 -fdata-sections -ffunction-sections -c -fmessage-length=0 -ffreestanding -fopenmp -m64 -std=c++11 -Werror=return-type -Wuninitialized -pthread -march=native
+-CC_FLAGS_NOT_RELEASE_EXT = -g -O3 -DUSE_EXTENDED_CIGAR_FORMAT -fdata-sections -ffunction-sections -c -fmessage-length=0 -ffreestanding -fopenmp -m64 -std=c++11 -Werror=return-type -Wuninitialized -pthread -march=native
+-LD_FLAGS = -static-libgcc -static-libstdc++ -m64 -ffreestanding
++CC_FLAGS_DEBUG = -O3 -g -rdynamic -c -fmessage-length=0 -ffreestanding -fopenmp -std=c++11 -Werror=return-type -pthread -march=native
++CC_FLAGS_RELEASE = -DRELEASE_VERSION -g -O3 -fdata-sections -ffunction-sections -c -fmessage-length=0 -ffreestanding -fopenmp -std=c++11 -Werror=return-type -pthread # -march=native
++CC_FLAGS_EXTCIGAR = -DRELEASE_VERSION -DUSE_EXTENDED_CIGAR_FORMAT -g -O3 -fdata-sections -ffunction-sections -c -fmessage-length=0 -ffreestanding -fopenmp -std=c++11 -Werror=return-type -pthread -march=native
++CC_FLAGS_NOT_RELEASE = -g -O3 -fdata-sections -ffunction-sections -c -fmessage-length=0 -ffreestanding -fopenmp -std=c++11 -Werror=return-type -Wuninitialized -pthread -march=native
++CC_FLAGS_NOT_RELEASE_EXT = -g -O3 -DUSE_EXTENDED_CIGAR_FORMAT -fdata-sections -ffunction-sections -c -fmessage-length=0 -ffreestanding -fopenmp -std=c++11 -Werror=return-type -Wuninitialized -pthread -march=native
++LD_FLAGS = -static-libgcc -static-libstdc++ -ffreestanding
+ # LD_LIBS = -lpthread -lgomp -lm -lz -ldivsufsort64
+ LD_LIBS = -lpthread -lgomp -lm -lz
+ 
+--- a/src/ksw2/ksw2_extd2_sse.cc
++++ b/src/ksw2/ksw2_extd2_sse.cc
+@@ -3,8 +3,12 @@
+ #include <assert.h>
+ #include "ksw2.h"
+ 
+-#ifdef __SSE2__
++#if defined(__SSE2__) || defined(__aarch64__)
++#if defined(__aarch64__)
++#include "sse2neon.h"
++#else
+ #include <emmintrin.h>
++#endif
+ 
+ #ifdef __SSE4_1__
+ #include <smmintrin.h>
+--- a/src/ksw2/ksw2_exts2_sse.cc
++++ b/src/ksw2/ksw2_exts2_sse.cc
+@@ -3,8 +3,12 @@
+ #include <assert.h>
+ #include "ksw2.h"
+ 
+-#ifdef __SSE2__
++#if defined(__SSE2__) || defined(__aarch64__)
++#if defined(__aarch64__)
++#include "sse2neon.h"
++#else
+ #include <emmintrin.h>
++#endif
+ 
+ #ifdef __SSE4_1__
+ #include <smmintrin.h>
+--- a/src/ksw2/ksw2_extz2_sse.cc
++++ b/src/ksw2/ksw2_extz2_sse.cc
+@@ -2,8 +2,12 @@
+ #include <assert.h>
+ #include "ksw2.h"
+ 
+-#ifdef __SSE2__
++#if defined(__SSE2__) || defined(__aarch64__)
++#if defined(__aarch64__)
++#include "sse2neon.h"
++#else
+ #include <emmintrin.h>
++#endif
+ 
+ #ifdef __SSE4_1__
+ #include <smmintrin.h>
+--- a/src/ksw2/ksw2_ll_sse.cc
++++ b/src/ksw2/ksw2_ll_sse.cc
+@@ -1,7 +1,11 @@
+ #include <stdlib.h>
+ #include <stdint.h>
+ #include <string.h>
++#if defined(__aarch64__)
++#include "sse2neon.h"
++#else
+ #include <emmintrin.h>
++#endif
+ #include "ksw2.h"
+ 
+ #ifdef __GNUC__
