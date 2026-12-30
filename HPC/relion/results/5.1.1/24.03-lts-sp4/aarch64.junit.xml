@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="relion-aarch64" tests="1" failures="0" errors="0" time="782.964"><testcase classname="native-image-validation" name="build-runtime-tests" time="782.964" /></testsuite>
