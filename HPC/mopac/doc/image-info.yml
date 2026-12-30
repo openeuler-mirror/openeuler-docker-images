@@ -1,0 +1,60 @@
+name: mopac
+category: hpc
+description: MOPAC 是一个流行的半经验量子化学软件包，最初发布于1983年。MOPAC 可以像 Gaussian 等从头算量子化学软件包一样对分子和材料进行量子力学计算。半经验计算比从头算计算快约1000倍，但通常精度和预测能力较低，因为它们依赖基于实验数据拟合的简化模型，而不是更复杂、更全面的理论。MOPAC 的速度和易用性使其成为良好的教学工具，既可用于向学生讲授物理化学概念，也可用于为使用更昂贵的量子化学软件做准备。它还可用于筛选和信息学应用中的高通量计算。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  mopac镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[23.2.6-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/mopac/23.2.6/24.03-lts-sp4/Dockerfile)| MOPAC 23.2.6 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/mopac:{Tag}
+  ```
+
+usage: |
+  - 启动容器验证 MOPAC 版本
+    ```
+    docker run --rm openeuler/mopac:{Tag} mopac --version
+    ```
+  - 运行 MOPAC 计算
+    MOPAC 通过`.mop`输入文件读取计算参数。挂载包含输入文件的工作目录后运行计算：
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/mopac:{Tag} mopac example_scf.mop
+    ```
+  - 启动交互式容器
+    ```
+    docker run -it --name my-mopac openeuler/mopac:{Tag}
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs my-mopac
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it my-mopac bash
+    ```
+
+license: Apache-2.0
+similar_packages:
+  - Gaussian: 从头算量子化学软件包，MOPAC README 中作为同类量子化学软件提及
+dependency:
+  - gfortran
+  - cmake
+  - OpenBLAS
+  - LAPACK
+  - OpenMP
+homepage: https://openmopac.net/
+upstream:
+  backend: GitHub
+  version_url: openmopac/mopac
+  version_prefix: v
+  version_filter: alpha;beta;rc;candidate;pre
+  version_scheme: semver
