@@ -119,3 +119,4 @@ images:
   apptainer: apptainer
   qperf: qperf
   perftest: perftest
+  hisat2: hisat2
