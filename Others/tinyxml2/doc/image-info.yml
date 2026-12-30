@@ -1,0 +1,77 @@
+name: tinyxml2
+category: others
+description: TinyXML-2 是一个简单、小巧、高效的 C++ XML 解析器，可以轻松集成到其他程序中。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  tinyxml2镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[11.0.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/tinyxml2/11.0.0/24.03-lts-sp4/Dockerfile) | tinyxml2 11.0.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/tinyxml2:{Tag}
+  ```
+
+usage: |
+  - 拉取镜像到本地
+    ```bash
+    	docker pull openeuler/tinyxml2:{Tag}
+    ```
+  - 使用交互式Shell运行
+    ```bash
+    	docker run -it --rm openeuler/tinyxml2:{Tag} bash
+    ```
+  - 示例：编译并运行一个最小的 TinyXML-2 程序
+
+    创建 `example.cpp`:
+    ```cpp
+    	#include <cstdio>
+    	#include "tinyxml2.h"
+
+    	int main() {
+    	  tinyxml2::XMLDocument doc;
+    	  doc.Parse("<root><item>hello</item></root>");
+    	  const char* text = doc.FirstChildElement("root")->FirstChildElement("item")->GetText();
+    	  std::printf("%s\n", text);
+    	  return 0;
+    	}
+    ```
+
+    在容器中编译并运行:
+    ```bash
+    	docker run --rm -v "$(pwd)":/work -w /work openeuler/tinyxml2:{Tag} \
+    	  bash -c "g++ example.cpp -ltinyxml2 -o example && ./example"
+    ```
+  - 启动一个长期运行的容器用于探索
+    ```bash
+    	docker run -d --name my-tinyxml2 openeuler/tinyxml2:{Tag} sleep infinity
+    ```
+  - 查看容器运行日志
+    ```bash
+    	docker logs -f my-tinyxml2
+    ```
+  - 进入容器交互式 shell
+    ```bash
+    	docker exec -it my-tinyxml2 /bin/bash
+    ```
+
+license: Zlib license
+similar_packages: []
+dependency:
+  - gcc
+  - gcc-c++
+  - make
+  - cmake
+homepage: http://leethomason.github.io/tinyxml2/
+upstream:
+  backend: GitHub
+  version_url: leethomason/tinyxml2
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
