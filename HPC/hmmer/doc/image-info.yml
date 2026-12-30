@@ -1,0 +1,53 @@
+name: hmmer
+category: hpc
+description: HMMER使用配置文件隐马尔可夫模型（profile HMM）在生物序列数据库中搜索同源序列，查询既可以是单条序列也可以是多序列比对。HMMER被众多蛋白质家族结构域数据库和大规模注释流程广泛使用，其中包括InterPro联盟的许多成员。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  hmmer镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[3.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/hmmer/3.4/24.03-lts-sp4/Dockerfile)| HMMER 3.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/hmmer:{Tag}
+  ```
+
+usage: |
+  - 运行`hmmsearch`命令查看HMMER版本与用法
+    ```
+    docker run --rm openeuler/hmmer:{Tag} hmmsearch -h
+    ```
+  - 对挂载的序列数据库执行搜索
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/hmmer:{Tag} hmmsearch query.hmm targets.fa
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it <container> bash
+    ```
+
+license: BSD-3-Clause
+similar_packages:
+  - BLAST: NCBI sequence similarity search tool mentioned on the official HMMER website
+dependency:
+  - gcc
+  - make
+  - autoconf
+homepage: https://www.hmmer.org/
+upstream:
+  backend: GitHub
+  version_url: EddyRivasLab/hmmer
+  version_prefix: hmmer-
+  version_filter:
+  version_scheme: RPM
