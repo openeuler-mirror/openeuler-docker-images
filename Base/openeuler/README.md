@@ -8,7 +8,12 @@ The version numbers of openEuler are used as the tags,  such as 24.03-lts, 22.03
 - `24.03` or `22.03` represents the recommended version of respective `LTS` series.
 - `latest` is the latest recommended version.
 ## Supported tags
-- `24.03-lts-sp2, 24.03, latest`
+- `24.03-lts-sp5, 24.03, latest`
+- `24.03-lts-sp4`
+- `26.09`
+- `24.03-lts-sp3`
+- `25.09`
+- `24.03-lts-sp2`
 - `25.03`
 - `24.03-lts-sp1`
 - `24.03-lts`
