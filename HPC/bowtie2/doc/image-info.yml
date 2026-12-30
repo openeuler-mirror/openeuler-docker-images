@@ -1,0 +1,62 @@
+name: bowtie2
+category: hpc
+description: Bowtie 2是一个超快速且内存高效的测序读段比对工具，可将测序读段比对到长参考序列，特别适用于50到100或1000个字符长度的读段以及哺乳动物等长基因组。Bowtie 2使用FM索引进行基因组建库以保持较低的内存占用，并支持带空位、局部和双端比对模式。
+show-on-appstore: false
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  bowtie2镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.5.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/bowtie2/2.5.5/24.03-lts-sp4/Dockerfile)| Bowtie 2 2.5.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/bowtie2:{Tag}
+  ```
+
+usage: |
+  - 启动容器
+    ```
+    docker run -dit --name my-bowtie2 openeuler/bowtie2:{Tag}
+    ```
+    用户可根据自身需求选择对应版本的{Tag}、容器启动的选项。
+
+  - 查看运行日志
+    ```
+    docker logs -f my-bowtie2
+    ```
+
+  - 使用shell交互
+    ```
+    docker exec -it my-bowtie2 /bin/bash
+    ```
+
+  - 在容器内验证安装
+    ```
+    bowtie2 --version
+    ```
+
+license: GPL-3.0
+similar_packages:
+  - BWA: Burrow-Wheeler Aligner，用于将测序读段比对到参考基因组的工具。
+  - BLAST: 用于比对和识别生物序列的工具，广泛用于序列相似性搜索和注释。
+  - HISAT2: 用于将测序读段比对到参考基因组的快速且灵敏的比对工具。
+dependency:
+  - gcc
+  - gcc-c++
+  - make
+  - zlib-devel
+  - perl
+homepage: https://github.com/BenLangmead/bowtie2
+upstream:
+  backend: GitHub
+  version_url: BenLangmead/bowtie2
+  version_prefix: v
+  version_filter:
+  version_scheme: RPM
