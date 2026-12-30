@@ -1,0 +1,61 @@
+name: augustus
+category: hpc
+description: AUGUSTUS 是一个用于在单基因组或多基因组中预测基因及其结构的程序。它既可作为从头预测程序仅基于序列进行预测，也可结合来自 RNA-Seq、EST、MS/MS、蛋白质比对和共线性基因组比对等外部来源的基因结构提示信息，对基因进行预测和注释。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  augustus镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[3.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/augustus/3.6.0/24.03-lts-sp4/Dockerfile) | AUGUSTUS 3.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/augustus:{Tag}
+  ```
+
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 AUGUSTUS 镜像:
+    ```
+    docker pull openeuler/augustus:{Tag}
+    ```
+  - 启动容器进入 AUGUSTUS 环境
+    ```
+    docker run -it --name my-augustus openeuler/augustus:{Tag}
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs my-augustus
+    ```
+  - 在运行中的容器内打开交互式 shell
+    ```
+    docker exec -it my-augustus bash
+    ```
+  - 在容器内验证安装
+    ```
+    augustus
+    ```
+
+license: Artistic-1.0
+similar_packages:
+  - BRAKER: 使用 AUGUSTUS 进行全基因组基因注释的流程
+dependency:
+  - C/C++编译器 (gcc/g++)
+  - GNU Make
+  - Boost (boost-iostreams)
+  - zlib
+  - Perl
+  - Python 3
+homepage: https://bioinf.uni-greifswald.de/augustus/
+upstream:
+  backend: GitHub
+  version_url: Gaius-Augustus/Augustus
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
