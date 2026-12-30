@@ -62,9 +62,12 @@ set {
 energy('scf')
 INPUT
 
-    PSI_SCRATCH="${WORK_DIR}/scratch" psi4 \
-        -i "${WORK_DIR}/input.dat" \
-        -o "${WORK_DIR}/output.dat" >/dev/null 2>&1 &
+    (
+        cd "${WORK_DIR}" || exit 1
+        export HOME="${WORK_DIR}"
+        export PSI_SCRATCH="${WORK_DIR}/scratch"
+        exec psi4 -i input.dat -o output.dat
+    ) >/dev/null 2>&1 &
     pid=$!
     PSI_PID="${pid}"
     waited=0
