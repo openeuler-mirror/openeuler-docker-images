@@ -1,0 +1,62 @@
+name: siesta
+category: hpc
+description: SIESTA是一个用于在密度泛函理论（DFT）框架下对分子和固体进行高效电子结构计算和从头算分子动力学模拟的程序。SIESTA的效率源于其使用严格局域原子轨道基组。该代码的一个重要特点是其精度和成本可以在很宽范围内调节，从快速探索性计算到与其他方法（如平面波方法）质量相当的高精度模拟。SIESTA的性能优势使其能够在普通硬件上处理数百个原子的系统，并在超级计算机上扩展到数万乃至更多原子。TranSiesta现已包含在SIESTA可执行文件中。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  siesta镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[5.4.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/siesta/5.4.2/24.03-lts-sp4/Dockerfile)| SIESTA 5.4.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/siesta:{Tag}
+  ```
+
+usage: |
+  - 启动容器验证SIESTA版本
+    ```
+    docker run --rm openeuler/siesta:{Tag} siesta --version
+    ```
+  - 运行SIESTA计算
+    SIESTA通过`.fdf`输入文件读取计算参数。挂载包含输入文件和赝势的工作目录后运行计算：
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/siesta:{Tag} siesta input.fdf
+    ```
+  - 使用MPI并行运行
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/siesta:{Tag} mpirun -np 4 siesta input.fdf
+    ```
+    其中`4`为使用的MPI进程数。
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it <container> bash
+    ```
+
+license: GNU General Public License v3.0 (GPL-3.0)
+similar_packages:
+  - N/A
+dependency:
+  - openmpi
+  - openblas
+  - scalapack
+  - netcdf
+  - netcdf-fortran
+  - libxc
+homepage: https://siesta-project.org/
+upstream:
+  backend: GitLab
+  version_url: siesta-project/siesta
+  version_prefix: ''
+  version_filter: alpha;beta;rc;candidate
+  version_scheme: semver
