@@ -145,3 +145,4 @@ images:
   emu: emu
   fasttree: fasttree
   fastp: fastp
+  ecflow: ecflow

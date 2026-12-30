@@ -1,0 +1,64 @@
+name: ecflow
+category: hpc
+description: ecFlow 是由 ECMWF 开发的客户端/服务器工作流软件包，使用户能够在受控环境中运行大量程序（程序之间以及时间上存在依赖关系）。它提供对硬件和软件故障的容错能力，并具备重启恢复功能。ECMWF 使用它在其各类平台上运行所有业务套件。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  ecflow镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[5.19.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/ecflow/5.19.0/24.03-lts-sp4/Dockerfile)| ecFlow 5.19.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/ecflow:{Tag}
+  ```
+
+usage: |
+  - 查看ecFlow服务器版本
+    ```
+    docker run --rm openeuler/ecflow:{Tag} ecflow_server --version
+    ```
+  - 启动ecFlow服务器容器
+    ```
+    docker run -d --name my-ecflow -p 3141:3141 openeuler/ecflow:{Tag}
+    ```
+  - 探测运行中的ecFlow服务器
+    ```
+    docker exec my-ecflow ecflow_client --ping --host=localhost --port=3141
+    ```
+  - 查看Python API版本
+    ```
+    docker run --rm openeuler/ecflow:{Tag} python3 -c "import ecflow; print(ecflow.__version__)"
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-ecflow
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it my-ecflow bash
+    ```
+
+license: Apache-2.0
+similar_packages: []
+dependency:
+  - boost-chrono
+  - boost-date-time
+  - boost-program-options
+  - boost-system
+  - openssl-libs
+  - python3
+  - zlib
+homepage: https://ecflow.readthedocs.io/
+upstream:
+  backend: GitHub
+  version_url: ecmwf/ecflow
+  version_prefix: 
+  version_filter: alpha;beta;rc;candidate;pre
+  version_scheme: semantic
