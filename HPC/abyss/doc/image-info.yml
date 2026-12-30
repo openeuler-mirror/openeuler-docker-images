@@ -1,0 +1,66 @@
+name: abyss
+category: hpc
+description: ABySS 是面向短双端测序读段以及各种大小基因组的 de novo 序列组装软件。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  abyss镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.3.10-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/abyss/2.3.10/24.03-lts-sp4/Dockerfile) | ABySS 2.3.10 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/abyss:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 ABySS 镜像:
+    ```
+    docker pull openeuler/abyss:{Tag}
+    ```
+  - 启动容器进入 ABySS 环境:
+    ```
+    docker run -it openeuler/abyss:{Tag}
+    ```
+  - 在容器内验证安装:
+    ```
+    abyss-pe version
+    ```
+  - 启动用于探索的长期运行容器:
+    ```
+    docker run -dit --name my-abyss openeuler/abyss:{Tag} sleep infinity
+    ```
+  - 查看运行中容器的日志:
+    ```
+    docker logs my-abyss
+    ```
+  - 在运行中的容器内打开交互式 shell:
+    ```
+    docker exec -it my-abyss bash
+    ```
+license: GPL-3.0
+similar_packages:
+  - Trans-ABySS: 用于转录组数据 de novo 组装的工具，基于 ABySS 构建
+dependency:
+  - gcc gcc-c++
+  - boost-devel
+  - openmpi openmpi-devel
+  - sparsehash
+  - btllib
+  - sqlite-devel sqlite
+  - make
+  - perl
+  - bc
+  - hostname
+  - xz
+homepage: https://www.bcgsc.ca/platform/bioinfo/software/abyss
+upstream:
+  backend: GitHub
+  version_url: BirolLab/abyss
+  version_prefix: ''
+  version_filter:
+  version_scheme: semantic
