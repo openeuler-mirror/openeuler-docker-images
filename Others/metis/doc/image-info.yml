@@ -1,0 +1,58 @@
+name: "metis"
+category: "others"
+description: "METIS 是一组用于划分图、划分有限元网格以及为稀疏矩阵生成减少填充的排序的串行程序。METIS 中实现的算法基于我们实验室开发的多级递归二分、多级 k 路以及多约束划分方案。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  metis镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[5.2.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/metis/5.2.1/24.03-lts-sp4/Dockerfile) | METIS 5.2.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/metis:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      docker pull openeuler/metis:{Tag}
+      ```
+    - 运行 gpmetis 帮助命令
+      ```bash
+      docker run --rm openeuler/metis:{Tag} gpmetis -help
+      ```
+    - 划分图文件
+      将图文件（例如 `graph.txt`）放在当前目录，输出划分文件会写入同一目录。
+      ```bash
+      docker run --rm -v "$PWD":/workspace -w /workspace openeuler/metis:{Tag} \
+          gpmetis graph.txt 4
+      ```
+    - 启动一个长期运行的容器以供探索
+      ```bash
+      docker run -d --name my-metis openeuler/metis:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      docker logs -f my-metis
+      ```
+    - 进入运行中容器的交互式 shell
+      ```bash
+      docker exec -it my-metis /bin/bash
+      ```
+license: "Apache-2.0 license"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "make"
+  - "cmake"
+homepage: "https://github.com/KarypisLab/METIS"
+upstream:
+  backend: GitHub
+  version_url: "KarypisLab/METIS"
+  version_filter: alpha;rc;candidate
+  version_scheme: RPM
