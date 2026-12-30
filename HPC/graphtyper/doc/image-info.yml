@@ -1,0 +1,68 @@
+name: graphtyper
+category: hpc
+description: graphtyper是一个基于图的变异检测工具，能够对群体规模的短读长测序数据进行基因分型。它使用无环图结构（泛基因组参考）表示参考基因组和基因组区域的已知变异，将高通量测序reads重新比对到该图上，用于发现和分型SNP、小插入缺失以及结构变异。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  graphtyper镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.7.7-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/graphtyper/2.7.7/24.03-lts-sp4/Dockerfile) | graphtyper 2.7.7 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/graphtyper:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 graphtyper 镜像:
+    ```
+    docker pull openeuler/graphtyper:{Tag}
+    ```
+  - 启动容器进入 graphtyper 环境
+    ```
+    docker run -it --name my-graphtyper openeuler/graphtyper:{Tag}
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs my-graphtyper
+    ```
+  - 在运行中的容器内打开交互式 shell
+    ```
+    docker exec -it my-graphtyper bash
+    ```
+  - 在容器内验证安装
+    ```
+    graphtyper --help
+    ```
+  - 使用 genotype 子命令进行小变异分型
+    ```
+    graphtyper genotype <REFERENCE.fa> --sams=<BAMLIST_OR_CRAMLIST> --region=<chrA:begin-end> --threads=<T>
+    ```
+  - 使用 genotype_sv 子命令进行结构变异分型
+    ```
+    graphtyper genotype_sv <REFERENCE.fa> <input.vcf.gz> --sams=<BAMLIST_OR_CRAMLIST> --region=<chrA:begin-end> --threads=<T>
+    ```
+license: MIT
+similar_packages: []
+dependency:
+  - gcc-c++
+  - cmake
+  - make
+  - git
+  - autoconf
+  - automake
+  - libtool
+  - zlib-devel
+  - bzip2-devel
+  - xz-devel
+homepage: https://github.com/DecodeGenetics/graphtyper
+upstream:
+  backend: GitHub
+  version_url: DecodeGenetics/graphtyper
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
