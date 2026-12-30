@@ -1,0 +1,56 @@
+name: "mpi4py"
+category: "others"
+description: "mpi4py 为消息传递接口（MPI）标准提供 Python 绑定，基于 MPI 规范实现，并公开基于标准 MPI-2 C++ 绑定的 API。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  mpi4py镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[4.1.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/mpi4py/4.1.2/24.03-lts-sp4/Dockerfile) | mpi4py 4.1.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/mpi4py:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/mpi4py:{Tag}
+      ```
+    - 查看已安装的 mpi4py 版本
+      ```bash
+      	docker run --rm openeuler/mpi4py:{Tag} python3 -c "import mpi4py; print(mpi4py.__version__)"
+      ```
+    - 使用 Open MPI 运行 MPI 程序
+      ```bash
+      	docker run --rm openeuler/mpi4py:{Tag} mpiexec --allow-run-as-root -n 2 python3 -c "from mpi4py import MPI; comm = MPI.COMM_WORLD; print('rank', comm.Get_rank(), 'of', comm.Get_size())"
+      ```
+    - 启动常驻容器用于探索
+      ```bash
+      	docker run -d --name my-mpi4py openeuler/mpi4py:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-mpi4py
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-mpi4py bash
+      ```
+license: "BSD-3-Clause license"
+similar_packages: []
+dependency:
+  - "python3"
+  - "openmpi"
+homepage: "https://mpi4py.readthedocs.io/en/stable/"
+upstream:
+  backend: GitHub
+  version_url: "mpi4py/mpi4py"
+  version_prefix: ""
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
