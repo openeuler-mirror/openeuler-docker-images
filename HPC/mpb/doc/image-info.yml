@@ -1,0 +1,62 @@
+name: mpb
+category: hpc
+description: MPB是一款免费开源的电磁能带结构与模式计算软件包。它支持一维、二维和三维全矢量计算、迭代本征求解技术、直接频域本征求解器、目标频率本征求解器，支持任意各向异性介质（包括旋磁/磁光材料）以及非正交晶胞，并支持以HDF5数据格式输出场数据。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  mpb镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.12.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/mpb/1.12.1/24.03-lts-sp4/Dockerfile) | mpb 1.12.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/mpb:{Tag}
+  ```
+usage: |
+  - 从 DockerHub 拉取 MPB 镜像:
+    ```
+    docker pull openeuler/mpb:{Tag}
+    ```
+  - 启动容器进入 MPB 交互环境
+    ```
+    docker run -it --name my-mpb openeuler/mpb:{Tag}
+    ```
+  - 在容器内验证安装
+    ```
+    docker run --rm openeuler/mpb:{Tag} mpb --version
+    ```
+  - 运行 MPB 控制文件
+    ```
+    docker run --rm -v /path/to/your/file.ctl:/workspace/file.ctl openeuler/mpb:{Tag} mpb file.ctl
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-mpb
+    ```
+  - 在运行中的容器内执行命令
+    ```
+    docker exec -it my-mpb mpb --version
+    ```
+license: GPL-2.0
+similar_packages:
+  - N/A
+dependency:
+  - gcc
+  - gcc-gfortran
+  - guile
+  - libctl
+  - fftw
+  - openblas
+  - hdf5
+  - zlib
+homepage: https://github.com/NanoComp/mpb
+upstream:
+  backend: GitHub
+  version_url: NanoComp/mpb
+  version_prefix: v
+  version_filter: 
+  version_scheme: semantic
