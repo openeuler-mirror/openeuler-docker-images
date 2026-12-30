@@ -144,3 +144,4 @@ images:
   ensembl-vep: ensembl-vep
   emu: emu
   fasttree: fasttree
+  fastp: fastp
