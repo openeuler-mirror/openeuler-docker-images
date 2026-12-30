@@ -1,0 +1,77 @@
+name: tornado
+category: others
+description: Tornado 是一个 Python Web 框架和异步网络库，最初由 FriendFeed 开发。通过使用非阻塞网络 I/O，Tornado 可以扩展到数万个开放连接，非常适合长轮询、WebSocket 以及其他需要与每个用户保持长连接的应用程序。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  tornado镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[6.6.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/tornado/6.6.2/24.03-lts-sp4/Dockerfile) | Tornado 6.6.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/tornado:{Tag}
+  ```
+
+usage: |
+  - 查看已安装的 Tornado 版本
+
+    ```bash
+    docker run --rm openeuler/tornado:{Tag} python3 -c "import tornado; print(tornado.version)"
+    ```
+
+  - 运行 Hello, world 应用
+
+    ```bash
+    docker run -d --name my-tornado -p 8888:8888 openeuler/tornado:{Tag} python3 -c "
+    import asyncio
+    import tornado
+
+    class MainHandler(tornado.web.RequestHandler):
+        def get(self):
+            self.write('Hello, world')
+
+    def make_app():
+        return tornado.web.Application([(r'/', MainHandler)])
+
+    async def main():
+        app = make_app()
+        app.listen(8888)
+        await asyncio.Event().wait()
+
+    if __name__ == '__main__':
+        asyncio.run(main())
+    "
+    ```
+
+    然后在浏览器中打开 http://127.0.0.1:8888/ 。
+
+  - 查看容器运行日志
+
+    ```bash
+    docker logs -f my-tornado
+    ```
+
+  - 进入容器交互式 shell
+
+    ```bash
+    docker exec -it my-tornado python3
+    ```
+
+license: Apache-2.0 license
+similar_packages: []
+dependency:
+  - python3
+homepage: https://www.tornadoweb.org/en/stable/
+upstream:
+  version_url: tornadoweb/tornado
+  backend: GitHub
+  version_scheme: RPM
+  version_prefix: v
+  version_filter: alpha;beta;rc;dev
