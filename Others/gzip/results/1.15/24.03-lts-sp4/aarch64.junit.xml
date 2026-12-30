@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="gzip-aarch64" tests="1" failures="0" errors="0" time="130.731"><testcase classname="native-image-validation" name="build-runtime-tests" time="130.731" /></testsuite>
