@@ -1,0 +1,53 @@
+name: gridss
+category: hpc
+description: GRIDSS（the Genomic Rearrangement IDentification Software Suite）是一个用于检测基因组重排的模块化软件套件。GRIDSS包含全基因组断端组装器以及面向Illumina测序数据的结构变异检测工具，基于比对引导的位置de Bruijn图全基因组断端组装、split read和read pair证据来识别变异。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  gridss镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.13.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/gridss/2.13.2/24.03-lts-sp4/Dockerfile) | GRIDSS 2.13.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/gridss:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 GRIDSS 镜像:
+    ```
+    docker pull openeuler/gridss:{Tag}
+    ```
+  - 启动交互式 GRIDSS 容器
+    ```
+    docker run -it --name my-gridss openeuler/gridss:{Tag}
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-gridss
+    ```
+  - 在运行中的容器内执行 GRIDSS 命令
+    ```
+    docker exec -it my-gridss gridss
+    ```
+license: GPL-3.0
+similar_packages:
+  - GRIPSS: Hartwig Medical Foundation 使用 Java 重新实现的体细胞过滤工具
+  - TIGRA: 用于结构变异检测的断端组装工具
+dependency:
+  - Java 11
+  - R (>= 4.0)
+  - samtools (>= 1.13)
+  - bwa
+  - util-linux
+homepage: https://github.com/PapenfussLab/gridss
+upstream:
+  backend: GitHub
+  version_url: PapenfussLab/gridss
+  version_prefix: v
+  version_filter:
+  version_scheme: semver
