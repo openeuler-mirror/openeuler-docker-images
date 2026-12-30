@@ -1,0 +1,60 @@
+name: "delft3d"
+category: "others"
+description: "Delft3D 包含由 Deltares 开发的 Delft3D 4 和 Delft3D Flexible Mesh 套件的仿真引擎源代码。两套建模套件均可用于海岸、河口、河流、乡村和城市应用。Delft3D 4 套件仅支持结构化网格。其继任者 Delft3D FM 套件支持包括一维网络在内的非结构化网格。仿真引擎涵盖水动力（D-Flow FM、Delft3D-FLOW）、水文（D-Hydrology）、实时控制（D-Real Time Control）、地貌动力学（D-Morphology）、波浪（D-Waves、Delft3D-WAVE）、水质（D-Water Quality、Delft3D-WAQ）和粒子追踪（Delft3D-PART）。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  delft3d镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2027.01-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/delft3d/2027.01/24.03-lts-sp4/Dockerfile) | Delft3D 2027.01 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/delft3d:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/delft3d:{Tag}
+      ```
+    - 启动交互式 shell
+      ```bash
+      	docker run -it --rm openeuler/delft3d:{Tag} bash
+      ```
+    - 在容器内运行 D-Flow FM 顺序示例
+      ```bash
+      	docker run --rm openeuler/delft3d:{Tag} bash -c "cp -r /opt/delft3d/examples/01_dflowfm_sequential /tmp/example && cd /tmp/example && ./run_example.sh"
+      ```
+    - 启动后台容器用于探索
+      ```bash
+      	docker run -d --name my-delft3d openeuler/delft3d:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-delft3d
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-delft3d /bin/bash
+      ```
+license: "AGPL-3.0 OR GPL-3.0 OR LGPL-2.1"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "gcc-c++"
+  - "gcc-gfortran"
+  - "cmake"
+  - "openmpi"
+  - "lapack"
+homepage: "https://www.deltares.nl/en/software-and-data/products/delft3d-flexible-mesh-suite"
+upstream:
+  backend: GitHub
+  version_url: "deltares/delft3d"
+  version_prefix: "DIMRset_"
+  version_filter: "alpha;beta;rc;candidate;pre"
+  version_scheme: RPM
