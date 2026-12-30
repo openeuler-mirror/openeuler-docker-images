@@ -1,0 +1,24 @@
+--- a/setup.py
++++ b/setup.py
+@@ -22,8 +22,8 @@
+ 
+ 
+ def main():
+-    if sys.version_info < (3, 12):
+-        sys.stderr.write("CRITICAL: Python version must >= 3.12!\n")
++    if sys.version_info < (3, 11):
++        sys.stderr.write("CRITICAL: Python version must >= 3.11!\n")
+         sys.exit(1)
+ 
+     # NumPy include dir
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -9,7 +9,7 @@
+ authors = [{name = "Tao Liu", email = "vladimir.liu@gmail.com"},
+ 	   {name = "Philippa Doherty", email = "Philippa.Doherty@RoswellPark.org"}]
+ readme = "README.md"
+-requires-python = ">=3.12"
++requires-python = ">=3.11"
+ license = "BSD-3-Clause"
+ license-files = ["LICENSE", "MACS3/IO/libdeflate/COPYING",
+                  "MACS3/Signal/NUMPY_LICENSE.txt", "MACS3/fermi-lite/LICENSE.txt",
