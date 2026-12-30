@@ -1,0 +1,58 @@
+name: openbabel
+category: hpc
+description: Open Babel 是一个化学工具箱，用于处理多种化学数据格式，支持分子文件搜索、转换、分析和存储，涵盖分子建模、化学信息学、生物信息学、有机化学、无机化学及固态材料等领域。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  openbabel镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[3.2.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/openbabel/3.2.1/24.03-lts-sp4/Dockerfile)| Open Babel 3.2.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/openbabel:{Tag}
+  ```
+
+usage: |
+  - 启动交互式容器
+    ```
+    docker run -it --name my-openbabel openeuler/openbabel:{Tag}
+    ```
+  - 验证容器内Open Babel安装
+    ```
+    docker run --rm openeuler/openbabel:{Tag} obabel -V
+    ```
+  - 使用`obabel`命令转换SMILES字符串
+    ```
+    docker run --rm openeuler/openbabel:{Tag} obabel -:"CCO" -osmi
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs my-openbabel
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it my-openbabel bash
+    ```
+
+license: GPL-2.0-only
+similar_packages:
+  - N/A
+dependency:
+  - boost
+  - libxml2
+  - zlib
+  - cairo
+homepage: https://openbabel.org/
+upstream:
+  backend: GitHub
+  version_url: openbabel/openbabel
+  version_prefix: openbabel-
+  version_filter: alpha;beta;rc;candidate;pre
+  version_scheme: semver
