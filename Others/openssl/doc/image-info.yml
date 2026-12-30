@@ -1,0 +1,59 @@
+name: "openssl"
+category: "others"
+description: "OpenSSL 是一个强大、商业级、功能齐全的开源工具包，用于传输层安全（TLS，原称 SSL）、数据报传输层安全（DTLS）和 QUIC 协议。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  openssl镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  | [4.1.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/openssl/4.1.1/24.03-lts-sp4/Dockerfile) | OpenSSL 4.1.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/openssl:{Tag}
+  ```
+usage: |
+  - 拉取镜像到本地
+    ```bash
+    docker pull openeuler/openssl:{Tag}
+    ```
+  - 查看已安装的 OpenSSL 版本
+    ```bash
+    docker run --rm openeuler/openssl:{Tag} openssl version
+    ```
+  - 计算字符串的 SHA-256 摘要
+    ```bash
+    docker run --rm openeuler/openssl:{Tag} sh -c 'echo -n "OpenSSL" | openssl dgst -sha256'
+    ```
+  - 使用交互式Shell运行
+    ```bash
+    docker run -it --rm openeuler/openssl:{Tag} bash
+    ```
+  - 启动一个长期运行的容器
+    ```bash
+    docker run -d --name my-openssl openeuler/openssl:{Tag} sleep infinity
+    ```
+  - 查看容器运行日志
+    ```bash
+    docker logs -f my-openssl
+    ```
+  - 进入容器交互式 shell
+    ```bash
+    docker exec -it my-openssl bash
+    ```
+license: "Apache-2.0 license"
+similar_packages: []
+dependency:
+  - libc
+homepage: "https://www.openssl.org/"
+upstream:
+  backend: GitHub
+  version_url: "openssl/openssl"
+  version_prefix: "openssl-"
+  version_filter: alpha;beta;pre;candidate
+  version_scheme: RPM
