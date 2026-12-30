@@ -201,3 +201,4 @@ images:
   openhands: openhands
   tencentdb-agent-memory: tencentdb-agent-memory
   audio: audio
+  numpy: numpy
