@@ -1,0 +1,75 @@
+name: alphafold
+category: hpc
+description: 本软件包提供 AlphaFold v2 推理流程的实现。为简便起见，下文将该模型统称为 AlphaFold。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  alphafold镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[2.3.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/alphafold/2.3.2/24.03-lts-sp4/Dockerfile)| AlphaFold 2.3.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/alphafold:{Tag}
+  ```
+
+usage: |
+  - 查看AlphaFold可用选项
+    ```
+    docker run --rm openeuler/alphafold:{Tag} --help
+    ```
+
+  - 运行AlphaFold预测
+    需要在数据目录中准备好遗传数据库和模型参数。挂载输入和输出目录，并直接向容器传递AlphaFold参数：
+    ```
+    docker run --rm \
+      -v /path/to/fasta:/data/fasta \
+      -v /path/to/download_dir:/data \
+      -v /path/to/output:/output \
+      openeuler/alphafold:{Tag} \
+      --fasta_paths=/data/fasta/your_protein.fasta \
+      --max_template_date=2022-01-01 \
+      --data_dir=/data \
+      --output_dir=/output
+    ```
+
+  - 在容器中启动交互式shell
+    ```
+    docker run -it --rm --entrypoint bash openeuler/alphafold:{Tag}
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs <container>
+    ```
+
+  - 在运行中的容器内执行命令
+    ```
+    docker exec -it <container> bash
+    ```
+
+license: Apache License 2.0
+similar_packages:
+  - ColabFold: 社区提供的 AlphaFold2 Colab notebook，使用 MMseqs2 生成多序列比对。
+dependency:
+  - python3
+  - openmm
+  - pdbfixer
+  - jax
+  - tensorflow
+  - hmmer
+  - kalign
+  - hh-suite
+homepage: https://github.com/google-deepmind/alphafold
+upstream:
+  backend: GitHub
+  version_url: google-deepmind/alphafold
+  version_prefix: v
+  version_filter: alpha;beta;rc;candidate;pre
+  version_scheme: semantic
