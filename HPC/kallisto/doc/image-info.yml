@@ -1,0 +1,66 @@
+name: kallisto
+category: hpc
+description: kallisto是一个用于从RNA-Seq数据（或更一般地，从高通量测序读段对目标序列）量化转录本丰度的程序。它基于伪比对（pseudoalignment）思想，无需比对即可快速确定读段与目标序列的兼容性，能够快速且准确地完成转录本定量分析，广泛应用于生物信息学转录组学研究。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  kallisto镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.52.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/kallisto/0.52.0/24.03-lts-sp4/Dockerfile) | kallisto 0.52.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/kallisto:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 拉取 kallisto 镜像
+    ```
+    docker pull openeuler/kallisto:{Tag}
+    ```
+  - 启动容器进入 kallisto 环境
+    ```
+    docker run -it openeuler/kallisto:{Tag}
+    ```
+  - 在容器内验证安装
+    ```
+    docker run --rm openeuler/kallisto:{Tag} kallisto version
+    ```
+  - 使用转录组 FASTA 文件构建索引
+    ```
+    docker run --rm -v /path/to/data:/data -w /data openeuler/kallisto:{Tag} kallisto index -i index.idx transcripts.fasta
+    ```
+  - 使用索引对双端测序读段进行定量
+    ```
+    docker run --rm -v /path/to/data:/data -w /data openeuler/kallisto:{Tag} kallisto quant -i index.idx -o output_dir R1.fastq.gz R2.fastq.gz
+    ```
+  - 启动常驻容器以便查看日志和执行命令
+    ```
+    docker run -dit --name my-kallisto openeuler/kallisto:{Tag}
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-kallisto
+    ```
+  - 在运行中的容器内执行 kallisto 命令
+    ```
+    docker exec -it my-kallisto kallisto version
+    ```
+license: BSD-2-Clause
+similar_packages:
+  - bustools: 与kallisto配合用于单细胞RNA-seq数据预处理的工具
+  - sleuth: 用于分析kallisto定量结果的差异表达分析工具
+dependency:
+  - zlib
+  - libstdc++
+homepage: https://pachterlab.github.io/kallisto/
+upstream:
+  backend: GitHub
+  version_url: pachterlab/kallisto
+  version_prefix: v
+  version_filter:
+  version_scheme: RPM
