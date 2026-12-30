@@ -1,0 +1,75 @@
+name: flatbuffers
+category: others
+description: FlatBuffers 是一个跨平台的序列化库，专为最大内存效率而设计。它允许直接访问序列化数据而无需先解析/解包，同时保持良好的前后向兼容性。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  flatbuffers镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[26.12.11-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/flatbuffers/26.12.11/24.03-lts-sp4/Dockerfile) | flatbuffers 26.12.11 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/flatbuffers:{Tag}
+  ```
+
+usage: |
+  - 检查已安装的 flatc 版本
+    ```
+    docker run --rm openeuler/flatbuffers:{Tag} flatc --version
+    ```
+  - 从 schema 生成 C++ 代码
+
+    在当前目录下创建 monster.fbs 文件:
+    ```
+    table Monster {
+      name:string;
+      health:int;
+    }
+
+    root_type Monster;
+    ```
+
+    使用 flatc 编译器从 schema 生成 C++ 源代码:
+    ```
+    docker run --rm -v "$(pwd)":/work -w /work openeuler/flatbuffers:{Tag} \
+        flatc --cpp monster.fbs
+    ```
+
+    生成的 monster_generated.h 文件会写入当前目录。
+  - 启动常驻容器用于探索
+    ```
+    docker run -d --name my-flatbuffers openeuler/flatbuffers:{Tag} sleep infinity
+    ```
+  - 查看容器日志
+    ```
+    docker logs -f my-flatbuffers
+    ```
+  - 进入交互式 shell
+    ```
+    docker exec -it my-flatbuffers bash
+    ```
+
+license: Apache License 2.0
+similar_packages:
+  - Protocol Buffers: 与 FlatBuffers 类似的数据序列化方案，但访问数据前需要进行解析/解包。
+dependency:
+  - glibc
+  - libstdc++
+  - gcc-c++
+  - make
+  - cmake
+
+homepage: https://flatbuffers.dev/
+upstream:
+  backend: GitHub
+  version_url: google/flatbuffers
+  version_prefix: v
+  version_filter: rc;alpha;beta;candidate
+  version_scheme: RPM
