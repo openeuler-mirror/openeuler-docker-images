@@ -1,0 +1,72 @@
+name: manta
+category: hpc
+description: Manta 从比对后的双端测序 reads 中检测结构变异（SV）和插入缺失。它针对少量个体的生殖系变异分析以及肿瘤/正常样本对的体细胞变异分析进行了优化，能够在单个高效的工作流中发现、组装并评分大规模 SV、中等大小的插入缺失和大片段插入，并接受 BAM 或 CRAM 比对文件作为输入，以 VCF 4.1 格式报告所有 SV 和插入缺失推断结果。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  manta镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tags | Currently | Architectures |
+  |------|-----------|---------------|
+  |[1.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/manta/1.6.0/24.03-lts-sp4/Dockerfile)| Manta 1.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/manta:{Tag}
+  ```
+usage: |
+  - 拉取镜像
+
+    ```
+    docker pull openeuler/manta:{Tag}
+    ```
+    用户可根据自身需求选择对应版本的{Tag}、容器启动的选项。
+
+  - 启动交互式 manta 容器
+
+    ```
+    docker run -it --name my-manta openeuler/manta:{Tag}
+    ```
+
+  - 运行安装自带的 Manta 工作流演示
+
+    ```
+    docker run --rm -v /path/to/data:/data openeuler/manta:{Tag} bash -c "cd /data && python /opt/manta/bin/runMantaWorkflowDemo.py"
+    ```
+
+  - 配置并运行 Manta 分析
+
+    ```
+    configManta.py \
+    --normalBam HCC1187BL.cram \
+    --tumorBam HCC1187C.cram \
+    --referenceFasta hg19.fa \
+    --runDir MantaWorkflow
+    MantaWorkflow/runWorkflow.py -j 8
+    ```
+
+  - 查看运行容器的日志
+
+    ```
+    docker logs -f my-manta
+    ```
+
+  - 在运行容器中执行 Manta 命令
+
+    ```
+    docker exec -it my-manta configManta.py --version
+    ```
+license: GPL-3.0 license
+similar_packages:
+  - N/A
+dependency:
+  - libicu
+  - zlib
+homepage: https://github.com/Illumina/manta
+upstream:
+  version_url: Illumina/manta
+  backend: GitHub
+  version_scheme: RPM
