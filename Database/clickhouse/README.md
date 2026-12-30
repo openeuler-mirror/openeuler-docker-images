@@ -74,6 +74,7 @@ The tag of each `clickhouse` docker image is consist of the version of `clickhou
 |[26.12.9.19-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.9.19/24.03-lts-sp1/Dockerfile)| Clickhouse 26.12.9.19 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 |[26.12.10.4-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.10.4/24.03-lts-sp1/Dockerfile)| Clickhouse 26.12.10.4 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 |[26.12.11.7-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.11.7/24.03-lts-sp1/Dockerfile)| Clickhouse 26.12.11.7 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
+|[26.12.12.6-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.12.6/24.03-lts-sp1/Dockerfile)| Clickhouse 26.12.12.6 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 |[26.12.5.12-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/26.12.5.12/24.03-lts-sp1/Dockerfile)| Clickhouse 26.12.5.12 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 |[25.7.5.34-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/25.7.5.34/24.03-lts-sp2/Dockerfile)| Clickhouse 25.7.5.34 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
 |[25.7.5.34-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/clickhouse/25.7.5.34/24.03-lts-sp4/Dockerfile)| Clickhouse 25.7.5.34 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
