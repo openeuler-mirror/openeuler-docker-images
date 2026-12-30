@@ -1,0 +1,58 @@
+name: maigespack
+category: hpc
+description: maigesPack 是一个用于处理 cDNA 微阵列数据的 R 包，包含多种数据分析方法。该包以协调的方式组合其他各种包的功能与自身功能，用于处理和分析 cDNA 微阵列数据。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  maigespack镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.64.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/maigespack/1.64.0/24.03-lts-sp4/Dockerfile) | maigesPack 1.64.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/maigespack:{Tag}
+  ```
+
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 maigesPack 镜像:
+    ```
+    docker pull openeuler/maigespack:{Tag}
+    ```
+  - 启动容器进入 maigesPack R 环境
+    ```
+    docker run -it openeuler/maigespack:{Tag}
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式 shell
+    ```
+    docker exec -it <container> bash
+    ```
+  - 在容器内验证安装
+    ```
+    R -e "library(maigesPack); packageVersion('maigesPack')"
+    ```
+
+license: GPL-2.0
+similar_packages:
+  - limma: 用于微阵列数据分析的线性模型 R 包（maigesPack 的依赖）
+  - marray: 用于双通道微阵列数据探索与归一化的 R 包（maigesPack 的依赖）
+dependency:
+  - R (>= 2.10)
+  - Bioconductor 包: convert, graph, limma, marray
+homepage: https://bioconductor.org/packages/3.17/bioc/html/maigesPack.html
+upstream:
+  backend: custom
+  version_url: https://bioconductor.org/packages/3.17/bioc/html/maigesPack.html
+  version_prefix:
+  version_filter:
+  version_scheme: RPM
