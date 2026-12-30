@@ -1,0 +1,60 @@
+name: lastz
+category: hpc
+description: LASTZ是BLASTZ的直接替代品，并向后兼容BLASTZ的命令行语法。LASTZ是一个用于(1)比对两条DNA序列以及(2)自动推断合适打分参数的工具。镜像提供两个基本相同的可执行程序，区别在于lastz使用整数打分，而lastz_D使用浮点打分。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  lastz镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.04.60-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/lastz/1.04.60/24.03-lts-sp4/Dockerfile)| lastz 1.04.60 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/lastz:{Tag}
+  ```
+
+usage: |
+  用户可根据自身需求选择对应版本的{Tag}、容器启动的选项。
+  - 拉取 openeuler/lastz 镜像
+    ```
+    docker pull openeuler/lastz:{Tag}
+    ```
+  - 启动容器进入 lastz 环境
+    ```
+    docker run -it --name my-lastz openeuler/lastz:{Tag}
+    ```
+  - 在容器内验证安装
+    ```
+    lastz --version
+    ```
+  - 比对两条DNA序列
+    ```
+    lastz target.fa query.fa --format=maf > alignment.maf
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it my-lastz /bin/bash
+    ```
+license: MIT License
+similar_packages:
+  - BLASTZ: LASTZ的直接替代目标，保持其命令行语法兼容
+  - BLASTN: LASTZ的SAM输出格式参照其2.2.24+版本设计
+dependency:
+  - gcc
+  - make
+homepage: https://github.com/lastz/lastz
+upstream:
+  backend: GitHub
+  version_url: lastz/lastz
+  version_prefix: 
+  version_filter: 
+  version_scheme: RPM
