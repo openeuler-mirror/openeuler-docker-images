@@ -1,0 +1,71 @@
+name: py4vasp
+category: hpc
+description: py4vasp是一个用于提取VASP计算数据的Python接口，主要用于快速查看数据并将数据导出为常见格式以供其他更复杂的后处理工具使用，同时也面向希望基于VASP计算数据编写Python脚本的用户。该工具直接读取新的HDF5文件格式，从而避免了解析XML或OUTCAR文件时可能出现的问题。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  py4vasp镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tags | Currently | Architectures |
+  |------|-----------|---------------|
+  |[1.0.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/py4vasp/1.0.0/24.03-lts-sp4/Dockerfile)| py4vasp 1.0.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/py4vasp:{Tag}
+  ```
+
+usage: |
+  - 拉取镜像
+
+    ```
+    docker pull openeuler/py4vasp:{Tag}
+    ```
+
+  - 启动 py4vasp 容器
+
+    ```
+    docker run -it --name my-py4vasp openeuler/py4vasp:{Tag}
+    ```
+
+  - 验证 py4vasp 安装
+
+    ```
+    docker run --rm openeuler/py4vasp:{Tag} py4vasp --help
+    ```
+
+  - 查看已安装的 py4vasp 版本
+
+    ```
+    docker run --rm openeuler/py4vasp:{Tag} python3 -c "import py4vasp; print(py4vasp.__version__)"
+    ```
+
+  - 查看容器日志
+
+    ```
+    docker logs my-py4vasp
+    ```
+
+  - 进入运行中的容器
+
+    ```
+    docker exec -it my-py4vasp bash
+    ```
+license: Apache-2.0
+similar_packages:
+  - N/A
+dependency:
+  - Python >=3.11
+  - numpy>=2.0
+  - h5py>=3.11.0
+homepage: https://vasp.at/py4vasp/latest/
+upstream:
+  backend: GitHub
+  version_url: vasp-dev/py4vasp
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
