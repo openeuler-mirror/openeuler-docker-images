@@ -1,0 +1,54 @@
+name: wise2
+category: hpc
+description: Wise2 是一个已经存在相当长时间的经典生物信息学软件包。其核心程序 genewise 用于将蛋白质或蛋白质 HMM 比对到 DNA，dynamite 则是一种用于自动生成动态规划程序的宏语言。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  wise2镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[2.4.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/wise2/2.4.1/24.03-lts-sp4/Dockerfile)| Wise2 2.4.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/wise2:{Tag}
+  ```
+
+usage: |
+  - 运行`genewise`命令查看Wise2版本
+    ```
+    docker run --rm openeuler/wise2:{Tag} genewise -version
+    ```
+  - 对挂载的数据执行蛋白质与DNA比对
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/wise2:{Tag} genewise protein.pep genomic.dna
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it <container> bash
+    ```
+
+license: GPL-2.0
+similar_packages:
+  - Exonerate: protein-to-genome alignment tool mentioned in the official Wise2 README
+dependency:
+  - gcc
+  - make
+  - pkgconf
+  - glib2-devel
+homepage: https://www.ebi.ac.uk/~birney/wise2
+upstream:
+  backend: custom
+  version_url: https://www.ebi.ac.uk/~birney/wise2
+  version_prefix: wise
+  version_filter:
+  version_scheme: RPM
