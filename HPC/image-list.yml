@@ -164,3 +164,4 @@ images:
   hisat2: hisat2
   cutadapt: cutadapt
   cd-hit: cd-hit
+  allhic: allhic
