@@ -1,0 +1,57 @@
+name: openh264
+category: others
+description: OpenH264 是一个支持 H.264 编码和解码的编解码库，适用于 WebRTC 等实时应用。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  openh264镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.7.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/openh264/2.7.0/24.03-lts-sp4/Dockerfile) | openh264 2.7.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/openh264:{Tag}
+  ```
+
+usage: |
+  - 拉取镜像到本地
+    ```
+    docker pull openeuler/openh264:{Tag}
+    ```
+  - 查看编码器帮助
+    ```
+    docker run --rm openeuler/openh264:{Tag} h264enc -h
+    ```
+  - 启动常驻容器用于探索
+    ```
+    docker run -d --name my-openh264 openeuler/openh264:{Tag} sleep infinity
+    ```
+  - 查看容器日志
+    ```
+    docker logs -f my-openh264
+    ```
+  - 进入交互式 shell
+    ```
+    docker exec -it my-openh264 bash
+    ```
+
+license: BSD-2-Clause
+similar_packages:
+  - N/A
+dependency:
+  - glibc
+  - libstdc++
+
+homepage: http://www.openh264.org/
+upstream:
+  backend: GitHub
+  version_url: cisco/openh264
+  version_prefix: v
+  version_filter: rc;alpha;beta;candidate
+  version_scheme: RPM
