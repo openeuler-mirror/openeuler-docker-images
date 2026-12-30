@@ -1,0 +1,96 @@
+name: isa-l
+category: others
+description: ISA-L（Intel(R) Intelligent Storage Acceleration Library）是一组面向存储应用优化的底层函数库，包含纠删码、CRC、RAID、压缩与解压缩等功能，并提供 igzip 命令行工具。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  isa-l镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.32.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/isa-l/2.32.1/24.03-lts-sp4/Dockerfile) | ISA-L 2.32.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/isa-l:{Tag}
+  ```
+
+usage: |
+  - 查看 igzip 版本
+    ```bash
+    docker run --rm openeuler/isa-l:{Tag} igzip --version
+    ```
+
+  - 使用 igzip 压缩和解压文件
+    ```bash
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/isa-l:{Tag} sh -c 'igzip -c input.txt > input.txt.gz && igzip -d -c input.txt.gz > output.txt'
+    ```
+
+  - 编译并运行使用 ISA-L 的 C 程序
+
+    创建名为 `example.c` 的文件：
+    ```c
+    #include <stdio.h>
+    #include <string.h>
+    #include <isa-l.h>
+
+    int main(void)
+    {
+        const char *data = "123456789";
+        uint32_t crc = crc32_ieee(0, (const unsigned char *)data, strlen(data));
+        printf("crc32_ieee(\"%s\") = 0x%08x\n", data, crc);
+        return 0;
+    }
+    ```
+
+    编译程序：
+    ```bash
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/isa-l:{Tag} gcc example.c -o example -lisal
+    ```
+
+    运行程序：
+    ```bash
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/isa-l:{Tag} ./example
+    ```
+
+    预期输出：
+    ```
+    crc32_ieee("123456789") = 0xcbf43926
+    ```
+
+  - 使用交互式Shell运行
+    ```bash
+    docker run -it --rm openeuler/isa-l:{Tag} bash
+    ```
+
+  - 启动用于探索的长期运行容器
+    ```bash
+    docker run -d --name my-isa-l openeuler/isa-l:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```bash
+    docker logs -f my-isa-l
+    ```
+
+  - 进入运行中容器的交互式Shell
+    ```bash
+    docker exec -it my-isa-l bash
+    ```
+
+license: BSD-3-Clause
+similar_packages: []
+dependency:
+  - gcc
+  - make
+homepage: https://github.com/intel/isa-l
+upstream:
+  backend: GitHub
+  version_url: intel/isa-l
+  version_prefix: v
+  version_filter: alpha;beta;rc;candidate;pre
+  version_scheme: RPM
