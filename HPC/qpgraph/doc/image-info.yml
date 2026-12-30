@@ -1,0 +1,60 @@
+name: qpgraph
+category: hpc
+description: qpgraph 用于从高通量表达和基因分型检测数据中估计基因网络和 eQTL 网络。其实现方法基于无向高斯图模型，更具体地说是 q 阶偏相关图（简称 qp-graph）。qp-graph 方法提供了一种稳健的方式来估计多变量数据中的直接关联，其中随机变量数量 p（即行中的基因数量）远大于多变量观测数量 n（即列中的样本数量），即 p >> n。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  qpgraph镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.48.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/qpgraph/2.48.0/24.03-lts-sp4/Dockerfile) | qpgraph 2.48.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/qpgraph:{Tag}
+  ```
+
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 qpgraph 镜像:
+    ```
+    docker pull openeuler/qpgraph:{Tag}
+    ```
+  - 启动容器进入 qpgraph R 环境:
+    ```
+    docker run -it openeuler/qpgraph:{Tag}
+    ```
+  - 查看运行中容器的日志:
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式 shell:
+    ```
+    docker exec -it <container> bash
+    ```
+  - 在容器内验证安装:
+    ```
+    R -e "library(qpgraph); packageVersion('qpgraph')"
+    ```
+
+license: GPL-2.0-or-later
+similar_packages:
+  - clipper: 基于 qpgraph 进行通路与信号传导分析的 Bioconductor R 包
+  - MOSClip: 导入 qpgraph 进行多组学通路分析的 Bioconductor R 包
+  - topologyGSA: 导入 qpgraph 进行通路拓扑分析的 R 包
+dependency:
+  - R (>= 3.5)
+  - Bioconductor 包: annotate, graph (>= 1.45.1), Biobase, S4Vectors, BiocParallel, AnnotationDbi, IRanges, Seqinfo, GenomicRanges, GenomicFeatures, Rgraphviz
+  - CRAN 包: Matrix (>= 1.5-0), mvtnorm, qtl
+homepage: https://bioconductor.org/packages/release/bioc/html/qpgraph.html
+upstream:
+  backend: custom
+  version_url: https://bioconductor.org/packages/release/bioc/html/qpgraph.html
+  version_prefix:
+  version_filter:
+  version_scheme: RPM
