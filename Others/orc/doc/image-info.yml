@@ -1,0 +1,76 @@
+name: "orc"
+category: "others"
+description: "Apache ORC 是一种自描述、类型感知的列式文件格式，专为 Hadoop 工作负载设计。它针对大规模流式读取进行了优化，同时通过内置索引支持快速定位所需行。项目包含相互独立的 Java 库和 C++ 库，用于读写 Optimized Row Columnar（ORC）文件格式。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  orc镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.3.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/orc/2.3.1/24.03-lts-sp4/Dockerfile) | orc 2.3.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/orc:{Tag}
+  ```
+usage: |
+  - 拉取镜像到本地
+
+    根据需求选择对应的 `{Tag}`。
+    ```
+    docker pull openeuler/orc:{Tag}
+    ```
+
+  - 启动交互式容器
+
+    ```
+    docker run -it --name my-orc openeuler/orc:{Tag} bash
+    ```
+
+  - 查看 ORC 文件元数据
+
+    `orc-metadata` 以 JSON 文档形式显示 ORC 文件的元数据。使用 verbose 选项还会额外打印文件的布局信息。
+    ```
+    orc-metadata [ -v ] [ --raw ] <filename>
+    ```
+
+  - 查看 ORC 文件内容
+
+    `orc-contents` 以 JSON 文档形式显示 ORC 文件的内容。使用 columns 参数时只打印选中的列。
+    ```
+    orc-contents [ options ] <filename>
+    ```
+
+  - 查看容器日志
+
+    ```
+    docker logs my-orc
+    ```
+
+  - 进入运行中的容器
+
+    ```
+    docker exec -it my-orc bash
+    ```
+license: "Apache-2.0 license"
+similar_packages: []
+dependency:
+  - "cmake"
+  - "gcc-c++"
+  - "make"
+  - "protobuf"
+  - "snappy"
+  - "lz4"
+  - "zstd"
+  - "zlib"
+homepage: "https://orc.apache.org/"
+upstream:
+  backend: GitHub
+  version_url: "apache/orc"
+  version_prefix: "v"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
