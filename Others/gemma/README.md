@@ -21,6 +21,7 @@ The tag of each `gemma` docker image is consist of the version of `gemma` and th
 |    Tag   |  Currently  |   Architectures  |
 |----------|-------------|------------------|
 |[1.0.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/gemma/1.0.0/24.03-lts-sp4/Dockerfile) | gemma 1.0.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.0.1-oe2203sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/gemma/1.0.1/22.03-lts-sp4/Dockerfile) | gemma 1.0.1 on openEuler 22.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 
