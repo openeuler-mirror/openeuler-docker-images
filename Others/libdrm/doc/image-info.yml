@@ -1,0 +1,54 @@
+name: "libdrm"
+category: "others"
+description: "libdrm 是 Linux 等操作系统上访问 DRM（Direct Rendering Manager）的用户态库。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  libdrm镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.4.129-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/libdrm/2.4.129/24.03-lts-sp4/Dockerfile) | libdrm 2.4.129 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/libdrm:{Tag}
+  ```
+
+usage: |
+  - 检查已安装的 libdrm 版本
+    ```
+    docker run --rm openeuler/libdrm:{Tag} pkg-config --modversion libdrm
+    ```
+  - 查看 libdrm 库的编译和链接参数
+    ```
+    docker run --rm openeuler/libdrm:{Tag} pkg-config --cflags --libs libdrm
+    ```
+  - 启动常驻容器用于探索
+    ```
+    docker run -d --name my-libdrm openeuler/libdrm:{Tag} sleep infinity
+    ```
+  - 查看容器日志
+    ```
+    docker logs -f my-libdrm
+    ```
+  - 进入容器交互式 shell
+    ```
+    docker exec -it my-libdrm bash
+    ```
+
+license: "MIT license"
+similar_packages: []
+dependency:
+  - pkgconf
+  - libpciaccess
+homepage: "https://gitlab.freedesktop.org/mesa/drm"
+upstream:
+  backend: GitLab
+  version_url: "https://gitlab.freedesktop.org/mesa/drm"
+  version_filter: rc;alpha;beta;candidate;pre
+  version_scheme: RPM
