@@ -1,0 +1,52 @@
+name: lzo
+category: others
+description: LZO 是一个用 ANSI C 编写的可移植无损数据压缩库，提供较快的压缩速度和极快的解压缩速度，并附带 miniLZO 轻量级子集与开发头文件。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  lzo镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.10-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/lzo/2.10/24.03-lts-sp4/Dockerfile) | lzo 2.10 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/lzo:{Tag}
+  ```
+
+usage: |
+  - 检查已安装的 lzo 版本
+    ```
+    docker run --rm openeuler/lzo:{Tag} pkg-config --modversion lzo2
+    ```
+  - 启动常驻容器用于探索
+    ```
+    docker run -d --name my-lzo openeuler/lzo:{Tag} sleep infinity
+    ```
+  - 查看容器日志
+    ```
+    docker logs -f my-lzo
+    ```
+  - 进入交互式 shell
+    ```
+    docker exec -it my-lzo bash
+    ```
+
+license: GPL-2.0-or-later
+similar_packages:
+  - zlib: 上游官网推荐的通用压缩库
+  - bzip2: 上游官网提到的高压缩比压缩库
+dependency:
+  - glibc
+
+homepage: https://www.oberhumer.com/opensource/lzo/
+upstream:
+  backend: custom
+  version_url: https://www.oberhumer.com/opensource/lzo/
+  regex: Version\s+(\d+\.\d+)
+  version_scheme: RPM
