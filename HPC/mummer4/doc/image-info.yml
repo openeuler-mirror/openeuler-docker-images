@@ -1,0 +1,57 @@
+name: mummer4
+category: hpc
+description: MUMmer是一个用于DNA和蛋白质序列的多功能比对工具。当前版本（4.x发行版）可在典型的1.8 GHz Linux台式计算机上，使用90 MB内存，在20秒内找到两个约500万碱基对的细菌基因组之间所有20个碱基对的最大精确匹配。MUMmer还可以比对不完整的基因组，能够轻松处理鸟枪法测序项目中的数百或数千个contig，并使用系统自带的`nucmer`工具将其比对到另一组contig或基因组。`promer`工具更进一步，根据两个输入序列的六框翻译生成比对结果。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  mummer4镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[4.0.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/mummer4/4.0.1/24.03-lts-sp4/Dockerfile)| MUMmer 4.0.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/mummer4:{Tag}
+  ```
+usage: |
+  - 从DockerHub拉取`openeuler/mummer4`镜像
+    ```
+    docker pull openeuler/mummer4:{Tag}
+    ```
+  - 启动容器检查MUMmer版本
+    ```
+    docker run --rm openeuler/mummer4:{Tag} nucmer --version
+    ```
+  - 启动交互式容器使用MUMmer环境
+    ```
+    docker run -it openeuler/mummer4:{Tag}
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it <container> bash
+    ```
+license: Artistic-2.0
+similar_packages:
+  - N/A
+dependency:
+  - gcc
+  - gcc-c++
+  - make
+  - perl
+  - gnuplot
+homepage: https://mummer4.github.io/
+upstream:
+  backend: GitHub
+  version_url: mummer4/mummer
+  version_prefix: v
+  version_filter:
+  version_scheme: RPM

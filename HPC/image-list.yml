@@ -119,3 +119,4 @@ images:
   apptainer: apptainer
   qperf: qperf
   perftest: perftest
+  mummer4: mummer4
