@@ -1,0 +1,65 @@
+name: flye
+category: hpc
+description: Flye 是一个用于单分子测序读长（如 PacBio 和 Oxford Nanopore Technologies 产生的读长）的从头组装软件。它适用于从小型细菌项目到大型哺乳动物规模组装的各种数据集。该软件包构成完整流程：以原始 PacBio / ONT 读长作为输入，并输出经过打磨的 contig。Flye 还具有用于宏基因组组装的专用模式。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  flye镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.9.7-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/flye/2.9.7/24.03-lts-sp4/Dockerfile) | Flye 2.9.7 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/flye:{Tag}
+  ```
+
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 flye 镜像:
+    ```
+    docker pull openeuler/flye:{Tag}
+    ```
+  - 启动 flye 容器:
+    ```
+    docker run -dit --name my-flye openeuler/flye:{Tag} sleep infinity
+    ```
+  - 在挂载了输入读长的容器中运行 Flye 组装:
+    ```
+    docker run --rm -v $(pwd):/workspace openeuler/flye:{Tag} flye --nano-raw /workspace/reads.fastq --out-dir /workspace/flye_out
+    ```
+  - 查看运行中容器的日志:
+    ```
+    docker logs -f my-flye
+    ```
+  - 在运行中的容器内打开交互式 shell:
+    ```
+    docker exec -it my-flye /bin/bash
+    ```
+  - 在容器内验证安装:
+    ```
+    flye --version
+    ```
+
+license: BSD-3-Clause
+similar_packages:
+  - N/A
+dependency:
+  - gcc
+  - gcc-c++
+  - make
+  - zlib-devel
+  - python3
+  - python3-setuptools
+homepage: https://github.com/mikolmogorov/Flye
+upstream:
+  backend: GitHub
+  version_url: mikolmogorov/Flye
+  version_prefix:
+  version_filter:
+  version_scheme: RPM
