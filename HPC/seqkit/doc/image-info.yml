@@ -1,0 +1,55 @@
+name: seqkit
+category: hpc
+description: SeqKit是跨平台、超快速的FASTA/Q文件操作工具包，提供静态链接的可执行文件，开箱即用、无需依赖和编译。它可无缝解析FASTA与FASTQ格式，支持gzip/xz/zstd/bzip2/lz4压缩的STDIN/STDOUT和输入输出文件，便于在管道中集成，并提供39个子命令用于序列转换、统计、提取、搜索、集合运算、编辑、排序及BAM处理等。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  seqkit镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[2.14.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/seqkit/2.14.0/24.03-lts-sp4/Dockerfile)| SeqKit 2.14.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/seqkit:{Tag}
+  ```
+
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 SeqKit 镜像：
+    ```
+    docker pull openeuler/seqkit:{Tag}
+    ```
+  - 启动容器进入 SeqKit 环境：
+    ```
+    docker run -dit --name my-seqkit openeuler/seqkit:{Tag} sleep infinity
+    ```
+  - 查看容器运行日志：
+    ```
+    docker logs -f my-seqkit
+    ```
+  - 使用 shell 交互在容器内执行 SeqKit 命令：
+    ```
+    docker exec -it my-seqkit /bin/bash
+    ```
+  - 在容器内查看 SeqKit 版本：
+    ```
+    docker exec my-seqkit seqkit version
+    ```
+
+license: MIT
+similar_packages:
+  - samtools: 用于处理SAM/BAM/CRAM比对文件的工具套件，SeqKit faidx提供比samtools faidx更丰富的功能
+dependency: []
+
+homepage: https://github.com/shenwei356/seqkit
+upstream:
+  backend: GitHub
+  version_url: shenwei356/seqkit
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
