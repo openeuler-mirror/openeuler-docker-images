@@ -1,0 +1,61 @@
+name: "pandas"
+category: "others"
+description: "pandas 是一个 Python 包，提供快速、灵活且富有表现力的数据结构，旨在让“关系型”或“带标签”数据的处理既简单又直观。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  pandas镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[3.1.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/pandas/3.1.2/24.03-lts-sp4/Dockerfile) | pandas 3.1.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/pandas:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/pandas:{Tag}
+      ```
+    - 查看已安装的 pandas 版本
+      ```bash
+      	docker run --rm openeuler/pandas:{Tag} python3 -c "import pandas; print(pandas.__version__)"
+      ```
+    - 在当前目录创建 DataFrame 并保存为 CSV
+      ```bash
+      	docker run --rm -v "$PWD":/workspace -w /workspace openeuler/pandas:{Tag} python3 -c "
+      	import pandas as pd
+      	df = pd.DataFrame({'a': [1, 2, 3], 'b': ['x', 'y', 'z']})
+      	df.to_csv('sample.csv', index=False)
+      	print(df)
+      	"
+      ```
+    - 启动用于探索的长期运行容器
+      ```bash
+      	docker run -d --name my-pandas openeuler/pandas:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-pandas
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-pandas python3
+      ```
+license: "BSD-3-Clause"
+similar_packages: []
+dependency:
+  - numpy
+  - python-dateutil
+homepage: "https://pandas.pydata.org/"
+upstream:
+  backend: GitHub
+  version_url: "pandas-dev/pandas"
+  version_prefix: "v"
+  version_filter: "alpha;rc;candidate;beta;pre"
+  version_scheme: "RPM"
