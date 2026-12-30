@@ -1,1 +1,1 @@
-openEuler-24.03-LTS-SP4
+openEuler-24.03-LTS-SP5
