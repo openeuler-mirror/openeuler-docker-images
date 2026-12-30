@@ -1,0 +1,47 @@
+name: phylophlan
+category: hpc
+description: PhyloPhlAn 是一个用于基因组和宏基因组大规模系统发育分析的综合流程，可对微生物基因组进行表征和系统发育分析，并将基因组及宏基因组组装基因组（MAGs）分配到物种级基因组箱（SGBs）。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  phylophlan镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tags | Currently | Architectures |
+  |------|-----------|---------------|
+  |[3.2.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/phylophlan/3.2.1/24.03-lts-sp4/Dockerfile)| PhyloPhlAn 3.2.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/phylophlan:{Tag}
+  ```
+usage: |
+  - 拉取 `openeuler/phylophlan` 镜像
+    ```
+    docker pull openeuler/phylophlan:{Tag}
+    ```
+  - 启动 `phylophlan` 容器
+    ```
+    docker run -itd --name my-phylophlan openeuler/phylophlan:{Tag}
+    ```
+  - 查看容器日志
+    ```
+    docker logs my-phylophlan
+    ```
+  - 在运行中的容器内执行命令
+    ```
+    docker exec -it my-phylophlan phylophlan --version
+    ```
+    之后可按照[PhyloPhlAn 用户手册](https://github.com/biobakery/phylophlan/wiki)使用 PhyloPhlAn。
+license: MIT
+similar_packages: []
+dependency: []
+homepage: https://github.com/biobakery/phylophlan
+upstream:
+  backend: GitHub
+  version_url: biobakery/phylophlan
+  version_prefix:
+  version_filter:
+  version_scheme: semantic
