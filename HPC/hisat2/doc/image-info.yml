@@ -1,0 +1,53 @@
+name: hisat2
+category: hpc
+description: HISAT2是一个快速且灵敏的比对程序，用于将下一代测序读段（全基因组、转录组和外显子组测序数据）比对到人类基因组群体以及单个参考基因组。HISAT2基于图结构的BWT扩展，设计并实现了图FM索引（GFM），并使用大量覆盖全基因组的局部GFM索引，结合多种比对策略实现高效准确的测序读段比对。这种新的索引方案称为分层图FM索引（HGFM）。HISAT2基于HISAT和Bowtie 2实现开发。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  HISAT2镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+  | Tags | Currently | Architectures |
+  |------|-----------|---------------|
+  |[2.2.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/hisat2/2.2.3/24.03-lts-sp4/Dockerfile)| HISAT2 2.2.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/hisat2:{Tag}
+  ```
+
+usage: |
+  - 启动交互式容器进入 HISAT2 环境
+    ```
+    docker run -it --name my-hisat2 openeuler/hisat2:{Tag}
+    ```
+  - 在容器内验证安装
+    ```
+    docker run --rm openeuler/hisat2:{Tag} hisat2 --version
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-hisat2
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it my-hisat2 bash
+    ```
+
+license: GPL-3.0
+similar_packages:
+  - Bowtie 2: 快速且内存高效的短读段比对工具
+  - HISAT: 内存需求较低的快速剪接比对工具
+  - TopHat2: 基于Bowtie的剪接比对工具
+dependency:
+  - perl
+  - python3
+homepage: https://daehwankimlab.github.io/hisat2/
+upstream:
+  backend: GitHub
+  version_url: DaehwanKimLab/hisat2
+  version_prefix: v
+  version_filter:
+  version_scheme: RPM
