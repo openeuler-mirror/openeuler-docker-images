@@ -72,7 +72,7 @@ test_genome_preparation() {
     local ct_header="" ga_header="" ct_seq="" ga_seq=""
     local ct_expected ga_expected
 
-    if output="$(bismark prepare --verbose --genomic_composition "${GENOME_DIR}" 2>&1)"; then
+    if output="$(cd "${WORK_DIR}" && bismark prepare --verbose --genomic_composition "${GENOME_DIR}" 2>&1)"; then
         :
     else
         rc=$?
@@ -128,7 +128,7 @@ test_alignment_and_extraction() {
     local output rc bam report cpg_context cpg_report split_report
     local first_line
 
-    if output="$(bismark --genome "${GENOME_DIR}" --output_dir "${OUT_DIR}" "${READS_FASTQ}" 2>&1)"; then
+    if output="$(cd "${WORK_DIR}" && bismark --genome "${GENOME_DIR}" --output_dir "${OUT_DIR}" "${READS_FASTQ}" 2>&1)"; then
         :
     else
         rc=$?
