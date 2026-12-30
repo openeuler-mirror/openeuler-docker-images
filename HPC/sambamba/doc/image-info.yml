@@ -1,0 +1,64 @@
+name: sambamba
+category: hpc
+description: Sambamba 是一个高性能、高度并行、稳健且快速的工具（及库），使用 D 语言编写，用于处理 SAM 和 BAM 文件。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  sambamba镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[1.0.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/sambamba/1.0.1/24.03-lts-sp4/Dockerfile)| Sambamba 1.0.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/sambamba:{Tag}
+  ```
+
+usage: |
+  - 拉取镜像到本地
+    ```bash
+    docker pull openeuler/sambamba:{Tag}
+    ```
+  - 启动容器验证sambamba版本
+    ```bash
+    docker run --rm openeuler/sambamba:{Tag} sambamba --version
+    ```
+  - 在挂载的工作目录中将SAM文件转换为BAM文件
+    ```bash
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/sambamba:{Tag} sambamba view -S -f bam -o output.bam input.sam
+    ```
+  - 在后台启动容器
+    ```bash
+    docker run -dit --name my-sambamba openeuler/sambamba:{Tag} sleep infinity
+    ```
+  - 查看运行中容器的日志
+    ```bash
+    docker logs my-sambamba
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```bash
+    docker exec -it my-sambamba bash
+    ```
+
+license: GPL-2.0-or-later
+similar_packages:
+  - samtools: 用于处理 SAM/BAM 文件的工具集
+dependency:
+  - gcc
+  - gcc-c++
+  - make
+  - zlib-devel
+  - lz4-devel
+  - ldc
+homepage: https://github.com/biod/sambamba
+upstream:
+  backend: GitHub
+  version_url: biod/sambamba
+  version_prefix: v
+  version_filter: alpha;beta;rc;candidate
+  version_scheme: semver
