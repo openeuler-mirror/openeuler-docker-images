@@ -1,0 +1,55 @@
+name: nwchem
+category: hpc
+description: NWChem是一个开源的高性能计算化学软件包，由开发者联盟积极开发，并由位于华盛顿州太平洋西北国家实验室（PNNL）的美国能源部科学办公室用户设施环境分子科学实验室（EMSL）维护。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  nwchem镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[7.3.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/nwchem/7.3.1/24.03-lts-sp4/Dockerfile)| NWChem 7.3.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/nwchem:{Tag}
+  ```
+
+usage: |
+  - 使用输入文件运行NWChem
+
+    NWChem通过`.nw`输入文件读取计算参数。将包含输入文件的工作目录挂载到`/data`，然后运行：
+    ```
+    docker run --rm -v $PWD:/data openeuler/nwchem:{Tag} h2o.nw
+    ```
+  - 使用MPI并行运行
+    ```
+    docker run --rm --shm-size=1g -v $PWD:/data --entrypoint mpirun openeuler/nwchem:{Tag} -np 4 nwchem h2o.nw
+    ```
+    其中`4`为使用的MPI进程数。
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it <container> bash
+    ```
+
+license: Educational Community License v2.0 (ECL-2.0)
+similar_packages:
+  - N/A
+dependency:
+  - openmpi
+  - openblas
+homepage: https://nwchemgit.github.io/
+upstream:
+  backend: GitHub
+  version_url: nwchemgit/nwchem
+  version_prefix: v
+  version_filter: alpha;beta;rc;candidate
+  version_scheme: RPM
