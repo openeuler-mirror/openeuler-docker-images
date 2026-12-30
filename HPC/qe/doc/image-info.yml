@@ -1,0 +1,59 @@
+name: qe
+category: hpc
+description: 这是Quantum ESPRESSO代码套件的发行版（ESPRESSO：用于电子结构、模拟与优化的开源软件包）。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  qe镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  | [7.6-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/qe/7.6/24.03-lts-sp4/Dockerfile) | Quantum ESPRESSO 7.6 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/qe:{Tag}
+  ```
+
+usage: |
+  - 启动容器
+    ```
+    docker run -it --rm openeuler/qe:{Tag}
+    ```
+  - 运行Quantum ESPRESSO计算
+    Quantum ESPRESSO从输入文件读取计算参数，并从`pseudo_dir`指定或`ESPRESSO_PSEUDO`环境变量指定的目录读取赝势文件。挂载包含输入文件和赝势文件的工作目录后运行计算：
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/qe:{Tag} pw.x -in pw.scf.in
+    ```
+  - 使用MPI并行运行
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/qe:{Tag} mpirun -np 4 pw.x -in pw.scf.in
+    ```
+    其中`4`为使用的MPI进程数。
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it <container> bash
+    ```
+
+license: GNU General Public License v2.0 or later (GPL-2.0-or-later)
+similar_packages:
+  - N/A
+dependency:
+  - openmpi
+  - openblas
+  - fftw
+homepage: https://www.quantum-espresso.org/
+upstream:
+  backend: GitHub
+  version_url: QEF/q-e
+  version_prefix: qe-
+  version_filter: rc;alpha;beta;candidate
+  version_scheme: semver
