@@ -1,0 +1,56 @@
+name: primer3
+category: hpc
+description: Primer3是一个用于从DNA序列设计PCR引物的工具，支持错配文库、序列质量数据以及内部寡核苷酸生成等功能，广泛应用于分子生物学和基因组学研究。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  primer3镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.6.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/primer3/2.6.1/24.03-lts-sp4/Dockerfile) | primer3 2.6.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/primer3:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 primer3 镜像:
+    ```
+    docker pull openeuler/primer3:{Tag}
+    ```
+  - 启动容器进入 primer3 环境:
+    ```
+    docker run -it --name my-primer3 openeuler/primer3:{Tag}
+    ```
+  - 在容器内使用输入文件运行 primer3_core:
+    ```
+    primer3_core /path/to/input.txt
+    ```
+  - 查看运行中容器的日志:
+    ```
+    docker logs -f my-primer3
+    ```
+  - 在运行中的容器内打开交互式 shell:
+    ```
+    docker exec -it my-primer3 bash
+    ```
+license: GPL-2.0 & GPL-3.0
+similar_packages:
+  - Primer3Plus: primer3 的 Web 界面工具
+  - Primer-BLAST: NCBI 提供的 PCR 引物设计与特异性检查工具
+  - Primer3web: primer3 官方在线引物设计工具
+dependency:
+  - gcc
+  - gcc-c++
+  - make
+homepage: https://primer3.org/
+upstream:
+  backend: GitHub
+  version_url: primer3-org/primer3
+  version_prefix: v
+  version_filter: 
+  version_scheme: RPM
