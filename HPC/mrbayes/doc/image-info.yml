@@ -1,0 +1,58 @@
+name: mrbayes
+category: hpc
+description: MrBayes是一个用于在广泛的系统发育和进化模型中进行贝叶斯推断与模型选择的程序。MrBayes使用马尔可夫链蒙特卡洛（MCMC）方法估计模型参数的后验分布。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  mrbayes镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[3.2.10-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/mrbayes/3.2.10/24.03-lts-sp4/Dockerfile) | MrBayes 3.2.10 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/mrbayes:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 MrBayes 镜像:
+    ```
+    docker pull openeuler/mrbayes:{Tag}
+    ```
+  - 启动容器进入 MrBayes 环境:
+    ```
+    docker run -it openeuler/mrbayes:{Tag}
+    ```
+  - 在容器内验证安装:
+    ```
+    mb -v
+    ```
+  - 启动一个保持运行的容器以便查看日志和执行命令:
+    ```
+    docker run -dit --name my-mrbayes --entrypoint /bin/bash openeuler/mrbayes:{Tag} -c 'exec sleep infinity'
+    ```
+  - 查看运行中容器的日志:
+    ```
+    docker logs -f my-mrbayes
+    ```
+  - 在运行中的容器内执行命令:
+    ```
+    docker exec -it my-mrbayes mb -v
+    ```
+license: GPL-3.0
+similar_packages:
+  - N/A
+dependency:
+  - gcc
+  - make
+  - readline-devel
+homepage: http://mrbayes.net/
+upstream:
+  backend: GitHub
+  version_url: NBISweden/MrBayes
+  version_prefix: v
+  version_filter:
+  version_scheme: RPM
