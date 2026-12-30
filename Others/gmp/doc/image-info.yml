@@ -1,0 +1,61 @@
+name: gmp
+category: others
+description: GNU MP 是一个用于任意精度算术的库，支持有符号整数、有理数和浮点数。它具有丰富的函数集，且函数提供规范的接口。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  gmp镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[6.3.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/gmp/6.3.0/24.03-lts-sp4/Dockerfile) | gmp 6.3.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/gmp:{Tag}
+  ```
+
+usage: |
+  - 拉取镜像到本地
+    ```
+    docker pull openeuler/gmp:{Tag}
+    ```
+  - 检查已安装的 GMP 库版本
+    ```
+    docker run --rm openeuler/gmp:{Tag} pkg-config --modversion gmp
+    ```
+  - 查看 GMP 库的编译和链接参数
+    ```
+    docker run --rm openeuler/gmp:{Tag} pkg-config --cflags --libs gmp
+    ```
+  - 启动常驻容器用于探索
+    ```
+    docker run -d --name my-gmp openeuler/gmp:{Tag} sleep infinity
+    ```
+  - 查看容器日志
+    ```
+    docker logs -f my-gmp
+    ```
+  - 进入交互式 shell
+    ```
+    docker exec -it my-gmp bash
+    ```
+
+license: LGPL-3.0-or-later OR GPL-2.0-or-later
+similar_packages: []
+dependency:
+  - gmp
+  - gmp-devel
+  - gmp-c++
+  - pkgconf
+homepage: https://gmplib.org/
+upstream:
+  backend: GNU project
+  version_url: https://ftp.gnu.org/gnu/gmp/
+  version_prefix:
+  version_filter: alpha;rc;candidate
+  version_scheme: RPM
