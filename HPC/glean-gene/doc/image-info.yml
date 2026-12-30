@@ -1,0 +1,66 @@
+name: glean-gene
+category: hpc
+description: GLEAN是一个无监督学习系统，用于整合多种基因结构证据来源（基因模型预测、EST/蛋白质基因组序列比对、SAGE/肽段标签等），在无需预先训练的情况下生成一致性基因预测。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  glean-gene镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.0.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/glean-gene/1.0.1/24.03-lts-sp4/Dockerfile) | GLEAN 1.0.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/glean-gene:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境，或在 Windows 上使用适用于 Linux 容器的 Docker。
+  - 从 DockerHub 获取 GLEAN 镜像:
+    ```
+    docker pull openeuler/glean-gene:{Tag}
+    ```
+  - 启动容器进入 GLEAN 环境:
+    ```
+    docker run -it openeuler/glean-gene:{Tag}
+    ```
+  - 在容器内验证安装:
+    ```
+    which glean-lca glean-dp glean-overlap
+    ```
+  - 从 MySQL Bio::DB::GFF 数据库整合证据数据:
+    ```
+    glean-lca --param myparams.yaml --database fly --user me --password youbetchya > fly.dat
+    ```
+  - 基于整合后的数据生成基因模型:
+    ```
+    cat fly.dat | glean-dp --gff --minlen 45 > fly.gff
+    ```
+  - 查看运行中容器的日志:
+    ```
+    docker logs <container>
+    ```
+  - 进入运行中容器的交互式 shell:
+    ```
+    docker exec -it <container> bash
+    ```
+license: Artistic-1.0
+similar_packages:
+  - N/A
+dependency:
+  - Perl
+  - BioPerl
+  - Bio::Coordinate
+  - Bio::DB::GFF
+  - R
+  - DBI
+  - DBD::MySQL
+homepage: https://sourceforge.net/projects/glean-gene/
+upstream:
+  backend: custom
+  version_url: https://sourceforge.net/projects/glean-gene/files/GLEAN/
+  version_prefix: 
+  version_filter: 
+  version_scheme: RPM
