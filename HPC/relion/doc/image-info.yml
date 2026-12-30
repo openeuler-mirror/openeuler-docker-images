@@ -1,0 +1,72 @@
+name: relion
+category: hpc
+description: RELION（REgularised LIkelihood OptimisatioN 的缩写）是一个独立的计算机程序，用于在冷冻电子显微镜中对（多个）三维重构或二维分类平均进行最大后验细化。它由 MRC 分子生物学实验室 Sjors Scheres 研究组开发。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  relion镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[5.1.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/relion/5.1.1/24.03-lts-sp4/Dockerfile)| RELION 5.1.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/relion:{Tag}
+  ```
+
+usage: |
+  - 用户可根据自身需求选择对应版本的{Tag}和容器启动选项。
+
+  - 拉取镜像
+    ```
+    docker pull openeuler/relion:{Tag}
+    ```
+
+  - 启动交互式RELION容器并挂载工作目录
+    ```
+    docker run -it --name my-relion -v $PWD:/workspace -w /workspace openeuler/relion:{Tag}
+    ```
+
+  - 查看RELION版本
+    ```
+    docker run --rm openeuler/relion:{Tag} relion_refine --version
+    ```
+
+  - 使用MPI并行运行RELION
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/relion:{Tag} mpirun -np 4 relion_refine_mpi --version
+    ```
+    其中`4`为使用的MPI进程数。
+
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it <container> bash
+    ```
+
+license: GNU General Public License v2.0 (GPL-2.0)
+similar_packages:
+  - N/A
+dependency:
+  - openmpi
+  - fftw
+  - libtiff
+  - libpng
+  - fltk
+  - ghostscript
+homepage: https://relion.readthedocs.io/en/release-5.0/
+upstream:
+  backend: GitHub
+  version_url: 3dem/relion
+  version_prefix:
+  version_filter:
+  version_scheme: semver
