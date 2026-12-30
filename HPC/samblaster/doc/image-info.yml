@@ -1,0 +1,56 @@
+name: samblaster
+category: hpc
+description: samblaster 是一个用于在读段 ID 分组的双端 SAM 文件中快速、灵活地标记重复项的程序。它还可以选择将不一致读段对和/或分裂读段比对输出到单独的 SAM 文件，并将未比对/剪切读段输出到单独的 FASTQ 文件。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  samblaster镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[0.1.26-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/samblaster/0.1.26/24.03-lts-sp4/Dockerfile)| samblaster 0.1.26 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/samblaster:{Tag}
+  ```
+
+usage: |
+  - 拉取镜像到本地
+    ```bash
+    docker pull openeuler/samblaster:{Tag}
+    ```
+  - 启动容器验证samblaster版本
+    ```bash
+    docker run --rm openeuler/samblaster:{Tag} samblaster --version
+    ```
+  - 在挂载的工作目录中运行samblaster命令
+    ```bash
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/samblaster:{Tag} samblaster -i input.sam -o output.sam
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it <container> bash
+    ```
+
+license: MIT
+similar_packages: []
+dependency:
+  - gcc
+  - gcc-c++
+  - make
+homepage: https://github.com/GregoryFaust/samblaster
+upstream:
+  backend: GitHub
+  version_url: GregoryFaust/samblaster
+  version_prefix: v.
+  version_filter: alpha;beta;rc;candidate
+  version_scheme: semver
