@@ -1,0 +1,57 @@
+name: bamtools
+category: hpc
+description: BamTools 同时提供面向程序员的 API 和面向终端用户的工具集，用于处理 BAM 文件。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  bamtools镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[2.5.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/bamtools/2.5.3/24.03-lts-sp4/Dockerfile)| BamTools 2.5.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/bamtools:{Tag}
+  ```
+
+usage: |
+  - 拉取镜像到本地
+    ```bash
+    docker pull openeuler/bamtools:{Tag}
+    ```
+  - 启动容器验证BamTools版本
+    ```bash
+    docker run --rm openeuler/bamtools:{Tag} bamtools --version
+    ```
+  - 在挂载的工作目录中运行bamtools命令
+    ```bash
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/bamtools:{Tag} bamtools stats -in input.bam
+    ```
+  - 查看运行中容器的日志
+    ```bash
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```bash
+    docker exec -it <container> bash
+    ```
+
+license: MIT license
+similar_packages: []
+dependency:
+  - gcc
+  - gcc-c++
+  - cmake
+  - make
+  - zlib-devel
+homepage: https://github.com/pezmaster31/bamtools
+upstream:
+  backend: GitHub
+  version_url: pezmaster31/bamtools
+  version_filter: alpha;beta;rc;candidate
+  version_scheme: semver
