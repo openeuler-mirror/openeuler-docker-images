@@ -1,0 +1,60 @@
+name: gromacs
+category: hpc
+description: GROMACS是一个免费开源的软件套件，用于高性能分子动力学模拟和输出分析。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  gromacs镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[2026.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/gromacs/2026.4/24.03-lts-sp4/Dockerfile)| GROMACS 2026.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/gromacs:{Tag}
+  ```
+
+usage: |
+  - 运行GROMACS并检查版本
+    ```
+    docker run --rm openeuler/gromacs:{Tag} gmx --version
+    ```
+  - 运行分子动力学模拟
+    挂载包含模拟输入文件的工作目录后运行模拟：
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/gromacs:{Tag} gmx mdrun -deffnm md
+    ```
+  - 使用MPI并行运行
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/gromacs:{Tag} mpirun -np 4 gmx_mpi mdrun -deffnm md
+    ```
+    其中`4`为使用的MPI进程数。
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it <container> bash
+    ```
+
+license: GNU Lesser General Public License v2.1 (LGPL-2.1)
+similar_packages:
+  - N/A
+dependency:
+  - openmpi
+  - openblas
+  - fftw
+  - lapack
+homepage: https://www.gromacs.org/
+upstream:
+  backend: GitHub
+  version_url: gromacs/gromacs
+  version_prefix: v
+  version_filter: beta;rc;alpha;candidate
+  version_scheme: semver
