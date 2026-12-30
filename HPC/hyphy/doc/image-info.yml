@@ -1,0 +1,58 @@
+name: hyphy
+category: hpc
+description: HyPhy是一个用于利用系统发育学、分子进化和机器学习技术分析遗传序列的开源软件包。它提供完整的图形用户界面（GUI）和丰富的脚本语言，可对分析进行无限定制。此外，HyPhy支持并行计算环境（通过消息传递接口MPI），并可编译为共享库供Python和R等其他编程环境调用。HyPhy是驱动datamonkey.org的计算核心。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  hyphy镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[2.5.104-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/hyphy/2.5.104/24.03-lts-sp4/Dockerfile)| HyPhy 2.5.104 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/hyphy:{Tag}
+  ```
+
+usage: |
+  - 启动容器验证HyPhy版本
+    ```
+    docker run --rm openeuler/hyphy:{Tag} hyphy --version
+    ```
+  - 对序列比对文件运行分析
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/hyphy:{Tag} hyphy fel --alignment alignment.fa
+    ```
+  - 以交互模式启动HyPhy
+    ```
+    docker run -it openeuler/hyphy:{Tag} hyphy -i
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it <container> bash
+    ```
+
+license: MIT
+similar_packages:
+  - N/A
+dependency:
+  - libcurl
+  - zlib
+  - openblas
+  - openmp
+homepage: https://www.hyphy.org/
+upstream:
+  backend: GitHub
+  version_url: veg/hyphy
+  version_prefix:
+  version_filter:
+  version_scheme: semantic
