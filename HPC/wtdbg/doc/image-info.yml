@@ -1,0 +1,64 @@
+name: wtdbg
+category: hpc
+description: Wtdbg2是一个面向PacBio或Oxford Nanopore Technologies(ONT)长噪声读段的de novo序列组装软件。它在不进行纠错的情况下组装原始读段，并从中间组装结果构建一致性序列。Wtdbg2能够组装人类乃至32Gb的蝾螈基因组，速度比CANU和FALCON快数十倍，同时产生碱基准确度相当的contig。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  wtdbg镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/wtdbg/2.5/24.03-lts-sp4/Dockerfile) | wtdbg 2.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/wtdbg:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 wtdbg 镜像:
+    ```
+    docker pull openeuler/wtdbg:{Tag}
+    ```
+  - 启动容器进入 wtdbg 环境
+    ```
+    docker run -it --name my-wtdbg openeuler/wtdbg:{Tag}
+    ```
+  - 在容器内组装原始读段
+    ```
+    docker run --rm -v /path/to/data:/data openeuler/wtdbg:{Tag} wtdbg2 -x rs -g 4.6m -t 16 -i /data/reads.fa.gz -fo /data/dbg
+    ```
+  - 在容器内验证安装
+    ```
+    wtdbg2 -V
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-wtdbg
+    ```
+  - 在运行中的容器内执行 wtdbg2 命令
+    ```
+    docker exec -it my-wtdbg wtdbg2 -V
+    ```
+license: GPL-3.0
+similar_packages:
+  - CANU: 用于长读段序列组装的工具
+  - FALCON: 用于PacBio长读段序列组装的工具
+  - miniasm: 用于长读段序列组装的工具
+dependency:
+  - GCC
+  - GNU make
+  - zlib
+  - SIMDe
+  - perl
+  - minimap2
+  - samtools
+homepage: https://github.com/ruanjue/wtdbg2
+upstream:
+  backend: GitHub
+  version_url: ruanjue/wtdbg2
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
