@@ -1,0 +1,67 @@
+name: pigz
+category: others
+description: pigz，即 Parallel Implementation of GZip，是 gzip 的完全功能替代品，在压缩数据时充分利用多处理器和多核心。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  pigz镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.8-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/pigz/2.8/24.03-lts-sp4/Dockerfile) | pigz 2.8 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/pigz:{Tag}
+  ```
+
+usage: |
+  - 查看 pigz 版本
+    ```
+    docker run --rm openeuler/pigz:{Tag} pigz --version
+    ```
+
+  - 使用多处理器压缩文件
+
+    将 `data.txt` 放在当前目录并运行：
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/pigz:{Tag} pigz -k data.txt
+    ```
+
+  - 解压文件到标准输出
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/pigz:{Tag} pigz -dc data.txt.gz
+    ```
+
+  - 启动用于探索的长期运行容器
+    ```
+    docker run -d --name my-pigz openeuler/pigz:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-pigz
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-pigz bash
+    ```
+
+license: zlib license
+similar_packages:
+  - gzip: gzip 是 pigz 的完全功能替代目标，pigz 是其并行实现版本。
+dependency:
+  - zlib
+
+homepage: https://github.com/madler/pigz
+upstream:
+  backend: GitHub
+  version_url: madler/pigz
+  version_prefix: v
+  version_filter: alpha;beta;rc
+  version_scheme: RPM
