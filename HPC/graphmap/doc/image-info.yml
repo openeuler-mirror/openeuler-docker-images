@@ -1,0 +1,56 @@
+name: graphmap
+category: hpc
+description: GraphMap2是一个针对长读段、高错误率第三代测序数据的高灵敏度和高精度比对工具，由Ivan Sovic、Mile Sikic和Niranjan Nagarajan开发。GraphMap2专为Oxford Nanopore MinION 1d和2d读段设计，同时也适用于PacBio读段比对，支持默认参数下的Illumina、PacBio和Oxford Nanopore数据。GraphMap2提供circular genome处理、E-value和mapping quality计算、多种比对策略（semiglobal bit-vector、Gotoh和anchored）、用于de novo组装的读段重叠（owler模式），以及通过GTF文件构建转录组并进行转录组比对等功能。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  graphmap镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |  Architectures  |
+  |----------|-------------|------------------|
+  |[0.6.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/graphmap/0.6.4/24.03-lts-sp4/Dockerfile) | GraphMap2 0.6.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/graphmap:{Tag}
+  ```
+usage: |
+  - 从 DockerHub 获取 GraphMap2 镜像:
+    ```
+    docker pull openeuler/graphmap:{Tag}
+    ```
+  - 启动容器进入 GraphMap2 环境:
+    ```
+    docker run -it --name graphmap-container openeuler/graphmap:{Tag}
+    ```
+  - 查看运行中容器的日志:
+    ```
+    docker logs graphmap-container
+    ```
+  - 在运行中的容器内打开交互式 shell:
+    ```
+    docker exec -it graphmap-container /bin/bash
+    ```
+  - 在容器内验证安装:
+    ```
+    graphmap2
+    ```
+license: MIT
+similar_packages:
+  - BWA-MEM: 广泛使用的序列比对工具，适用于短读段和长读段比对
+  - BLASR: 面向PacBio长读段的序列比对工具
+dependency:
+  - C/C++ compiler (GCC/G++)
+  - make
+  - git
+  - zlib
+  - OpenMP (libgomp)
+homepage: https://github.com/lbcb-sci/graphmap2
+upstream:
+  backend: GitHub
+  version_url: lbcb-sci/graphmap2
+  version_prefix: v
+  version_filter:
+  version_scheme: RPM
