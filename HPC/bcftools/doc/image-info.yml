@@ -1,0 +1,60 @@
+name: bcftools
+category: hpc
+description: BCFtools 官方开发仓库，包含此前位于 htslib 仓库的所有 vcf* 命令（如 vcfcheck、vcfmerge、vcfisec 等），以及来自 samtools 的 bcftools 子目录的 BCF calling 功能。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  bcftools镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.25-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/bcftools/1.25/24.03-lts-sp4/Dockerfile)| BCFtools 1.25 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/bcftools:{Tag}
+  ```
+
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 拉取 bcftools 镜像
+    ```
+    docker pull openeuler/bcftools:{Tag}
+    ```
+  - 启动容器进入 bcftools 环境
+    ```
+    docker run -it --name my-bcftools openeuler/bcftools:{Tag}
+    ```
+  - 查看容器运行日志
+    ```
+    docker logs -f my-bcftools
+    ```
+  - 在运行容器内执行 BCFtools 命令
+    ```
+    docker exec -it my-bcftools bcftools --version
+    ```
+
+license: MIT/Expat or GPL-3.0
+similar_packages:
+  - samtools: 用于处理 SAM/BAM/CRAM 等比对结果的工具集，与 BCFtools 同属 SAMtools 项目。
+  - htslib: 提供高通量测序数据格式读写支持的 C 库。
+  - tabix: 用于对制表符分隔的基因组区间文件建立索引并查询的工具。
+dependency:
+  - gcc
+  - make
+  - zlib-devel
+  - bzip2-devel
+  - xz-devel
+  - libcurl-devel
+  - openssl-devel
+homepage: https://github.com/samtools/bcftools
+upstream:
+  backend: GitHub
+  version_url: samtools/bcftools
+  version_prefix:
+  version_filter:
+  version_scheme: RPM
