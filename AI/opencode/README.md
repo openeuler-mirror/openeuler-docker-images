@@ -21,6 +21,7 @@ The tag of each opencode docker image is consist of the version of opencode and 
 |[2.7.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/opencode/2.7.0/24.03-lts-sp1/Dockerfile) | opencode 2.7.0 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 |[2.7.0-oe2203sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/opencode/2.7.0/22.03-lts-sp4/Dockerfile) | opencode 2.7.0 on openEuler 22.03-LTS-SP4 | amd64, arm64 |
 |[2.7.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/opencode/2.7.0/24.03-lts-sp4/Dockerfile) | opencode 2.7.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2.7.0-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/opencode/2.7.0/24.03-lts-sp3/Dockerfile) | opencode 2.7.0 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[1.18.31-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/opencode/1.18.31/24.03-lts-sp4/Dockerfile) | opencode 1.18.31 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.5.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/opencode/2.5.1/24.03-lts-sp4/Dockerfile) | opencode 2.5.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.18.30-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/opencode/1.18.30/24.03-lts-sp4/Dockerfile) | opencode 1.18.30 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
