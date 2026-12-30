@@ -1,0 +1,59 @@
+name: ensembl-vep
+category: hpc
+description: Ensembl VEP（Variant Effect Predictor，变异效应预测器）用于预测基因组变异的功能效应。Haplosaurus 利用定相基因型数据预测全转录本单倍型序列。Variant Recoder 在不同变异编码之间进行转换。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  ensembl-vep镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[116.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/ensembl-vep/116.3/24.03-lts-sp4/Dockerfile) | ensembl-vep 116.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/ensembl-vep:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 ensembl-vep 镜像
+    ```
+    docker pull openeuler/ensembl-vep:{Tag}
+    ```
+  - 启动交互式 ensembl-vep 容器
+    ```
+    docker run -it --name my-vep openeuler/ensembl-vep:{Tag}
+    ```
+  - 在容器内验证安装
+    ```
+    docker run --rm openeuler/ensembl-vep:{Tag} vep --help
+    ```
+  - 挂载输入数据运行 VEP
+    ```
+    docker run --rm -v /path/to/data:/data openeuler/ensembl-vep:{Tag} vep -i /data/input.vcf -o /data/out.txt -offline
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-vep
+    ```
+  - 在运行中的容器内执行命令
+    ```
+    docker exec -it my-vep vep --help
+    ```
+license: Apache-2.0
+similar_packages:
+  - N/A
+dependency:
+  - Perl
+  - BioPerl
+  - Ensembl API
+  - HTSlib
+homepage: https://www.ensembl.org/info/docs/tools/vep/index.html
+upstream:
+  backend: GitHub
+  version_url: Ensembl/ensembl-vep
+  version_prefix: release/
+  version_filter: 
+  version_scheme: semver
