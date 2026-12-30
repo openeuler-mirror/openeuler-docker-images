@@ -1,0 +1,56 @@
+name: mrtrix3
+category: hpc
+description: MRtrix3 提供一系列用于各类弥散磁共振成像（diffusion MRI）分析的工具，涵盖从多种纤维束成像到新一代群体水平分析的功能。它以一致性、性能和稳定性为设计目标，基于开源许可证免费提供，由该领域的专家团队开发和维护。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  mrtrix3镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[3.0.8-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/mrtrix3/3.0.8/24.03-lts-sp4/Dockerfile)| MRtrix3 3.0.8 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/mrtrix3:{Tag}
+  ```
+
+usage: |
+  - 启动容器验证MRtrix3版本
+    ```
+    docker run --rm openeuler/mrtrix3:{Tag} mrconvert --version
+    ```
+  - 对当前目录中的数据进行MRtrix3处理
+    ```
+    docker run --rm -v $PWD:/data -w /data openeuler/mrtrix3:{Tag} mrconvert input.mif output.nii.gz
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it <container> bash
+    ```
+
+license: Mozilla Public License 2.0 (MPL-2.0)
+similar_packages:
+  - FSL: 用于FMRI、MRI和弥散脑成像数据分析的综合工具库
+  - ANTs: 用于医学图像配准与分割的工具集
+dependency:
+  - eigen3
+  - zlib
+  - fftw
+  - libpng
+  - libtiff
+  - Qt5
+homepage: https://www.mrtrix.org/
+upstream:
+  backend: GitHub
+  version_url: MRtrix3/mrtrix3
+  version_filter: alpha;beta;rc;candidate
+  version_scheme: semver
