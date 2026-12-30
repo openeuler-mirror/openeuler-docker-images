@@ -1,0 +1,60 @@
+name: genefilter
+category: hpc
+description: genefilter 是一个 R 包，提供用于过滤基因的基本函数，适用于对高通量实验（如微阵列基因表达数据）中的基因进行过滤和筛选。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  genefilter镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.96.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/genefilter/1.96.0/24.03-lts-sp4/Dockerfile) | genefilter 1.96.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/genefilter:{Tag}
+  ```
+
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 genefilter 镜像:
+    ```
+    docker pull openeuler/genefilter:{Tag}
+    ```
+  - 启动容器进入 genefilter R 环境
+    ```
+    docker run -it --name my-genefilter openeuler/genefilter:{Tag}
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs my-genefilter
+    ```
+  - 在运行中的容器内打开交互式 shell
+    ```
+    docker exec -it my-genefilter bash
+    ```
+  - 在容器内验证安装
+    ```
+    R -e "library(genefilter); packageVersion('genefilter')"
+    ```
+
+license: Artistic-2.0
+similar_packages:
+  - sva: 依赖 genefilter 的 Bioconductor 包，用于高通量实验中的替代变量分析
+  - GeneMeta: 依赖 genefilter 的 Bioconductor 包，用于基因表达数据的元分析
+  - CNTools: 依赖 genefilter 的 Bioconductor 包，用于拷贝数数据分析
+dependency:
+  - R (>= 4.6)
+  - Bioconductor 包: MatrixGenerics, AnnotationDbi, annotate, Biobase
+  - CRAN 包: survival
+homepage: https://bioconductor.org/packages/genefilter/
+upstream:
+  backend: custom
+  version_url: https://bioconductor.org/packages/genefilter/
+  version_prefix:
+  version_filter:
+  version_scheme: RPM
