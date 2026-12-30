@@ -1,0 +1,58 @@
+name: cutadapt
+category: hpc
+description: Cutadapt用于在高通量测序数据中查找并去除接头序列、引物、poly-A尾及其他不需要的序列。它能够以容错方式查找接头或引物序列，并支持对单端和双端测序reads进行多种修改与过滤，接头序列可包含IUPAC通配符，同时支持对reads进行拆分。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  cutadapt镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tags | Currently | Architectures |
+  |------|-----------|---------------|
+  |[5.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/cutadapt/5.2/24.03-lts-sp4/Dockerfile) | cutadapt 5.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/cutadapt:{Tag}
+  ```
+
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 cutadapt 镜像:
+    ```
+    docker pull openeuler/cutadapt:{Tag}
+    ```
+  - 启动容器进入 cutadapt 环境
+    ```
+    docker run -it --name my-cutadapt openeuler/cutadapt:{Tag}
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs my-cutadapt
+    ```
+  - 在运行中的容器内打开交互式 shell
+    ```
+    docker exec -it my-cutadapt bash
+    ```
+  - 在容器内验证安装
+    ```
+    cutadapt --version
+    ```
+
+license: MIT
+similar_packages:
+  - N/A
+dependency:
+  - Python >=3.9
+  - dnaio >=1.2.3
+  - xopen >=1.6.0
+homepage: https://cutadapt.readthedocs.io/
+upstream:
+  backend: GitHub
+  version_url: marcelm/cutadapt
+  version_prefix: v
+  version_filter:
+  version_scheme: RPM

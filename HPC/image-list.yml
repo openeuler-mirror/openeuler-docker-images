@@ -162,3 +162,4 @@ images:
   mrtrix3: mrtrix3
   mopac: mopac
   hisat2: hisat2
+  cutadapt: cutadapt
