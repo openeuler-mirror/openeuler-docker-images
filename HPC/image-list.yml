@@ -128,3 +128,4 @@ images:
   multiqc: multiqc
   mrbayes: mrbayes
   manta: manta
+  minimap2: minimap2
