@@ -1,0 +1,86 @@
+name: libevent
+category: others
+description: libevent 是一个事件通知库，提供在文件描述符事件、信号或超时发生时执行回调函数的机制，并包含 DNS、HTTP 等协议支持。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  libevent镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.1.13-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/libevent/2.1.13/24.03-lts-sp4/Dockerfile) | libevent 2.1.13 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/libevent:{Tag}
+  ```
+
+usage: |
+  - 使用交互式Shell运行:
+
+    ```
+    docker run -it --rm openeuler/libevent:{Tag} bash
+    ```
+
+  - 查看容器日志:
+
+    ```
+    docker logs -f <container_id>
+    ```
+
+  - 在运行中的容器内执行命令:
+
+    ```
+    docker exec -it <container_id> bash
+    ```
+
+  - 示例代码
+
+    version.c
+    ```
+    #include <stdio.h>
+    #include <event2/event.h>
+
+    int main(void)
+    {
+        printf("libevent %s\n", event_get_version());
+        return 0;
+    }
+    ```
+
+  - 编译命令
+
+    使用GCC和pkg-config编译代码:
+    ```
+    gcc version.c $(pkg-config --cflags --libs libevent) -o version
+    ```
+
+  - 运行程序
+
+    ```
+    ./version
+    ```
+
+    预期输出:
+    ```
+    libevent 2.1.13-stable
+    ```
+
+license: 3-clause BSD License
+similar_packages:
+  - N/A
+dependency:
+  - openssl
+  - gcc
+
+homepage: https://libevent.org/
+upstream:
+  backend: GitHub
+  version_url: libevent/libevent
+  version_prefix: release-
+  version_filter: alpha;beta;rc;candidate
+  version_scheme: RPM

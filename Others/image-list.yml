@@ -228,3 +228,4 @@ images:
   bioawk: bioawk
   softsv: softsv
   substrate: substrate
+  libevent: libevent
