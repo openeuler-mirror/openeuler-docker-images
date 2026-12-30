@@ -1,0 +1,111 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -30,21 +30,11 @@
+   if(CMAKE_CXX_COMPILER_VERSION VERSION_LESS "4.7.0")
+     message(FATAL_ERROR "Insufficient gcc version.  CMake will exit.")
+   endif()
+-  if(CMAKE_CXX_COMPILER_VERSION VERSION_GREATER "7.1")
+-    message(FATAL_ERROR "Unsupported gcc version. CMake will exit.")
+-  endif()
+ else ()
+   message(STATUS "Couldn't determine gcc version!")
+ endif ()
+ 
+ include( CheckCXXCompilerFlag )
+-check_cxx_compiler_flag("-static-libgcc" CXX_HAS_STATIC_LIBGCC)
+-check_cxx_compiler_flag("-static-libstdc++" CXX_HAS_STATIC_LIBSTDCXX)
+-if (CXX_HAS_STATIC_LIBSTDCXX)
+-    set( CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static-libgcc -static-libstdc++" )
+-else ()
+-    set( CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -static" )
+-endif ()
+ 
+ check_cxx_compiler_flag("-std=c++0x" CXX_SUPPORTS_0X)
+ check_cxx_compiler_flag("-std=c++11" CXX_SUPPORTS_11)
+diff --git a/src/c/CMakeLists.txt b/src/c/CMakeLists.txt
+--- a/src/c/CMakeLists.txt
++++ b/src/c/CMakeLists.txt
+@@ -52,9 +52,9 @@
+ 
+ # external library dependencies
+ set(Boost_DEBUG 1)
+-set(Boost_USE_STATIC_LIBS   ON)
++set(Boost_USE_STATIC_LIBS   OFF)
+ set(Boost_USE_MULTITHREADED OFF)
+-set(Boost_USE_STATIC_RUNTIME ON )
++set(Boost_USE_STATIC_RUNTIME OFF )
+ 
+ find_package( Boost 1.57.0 COMPONENTS thread system filesystem REQUIRED )
+ message(STATUS "Boost libs: ${Boost_LIBRARIES}")
+diff --git a/src/c/PackedDNASequence.cc b/src/c/PackedDNASequence.cc
+--- a/src/c/PackedDNASequence.cc
++++ b/src/c/PackedDNASequence.cc
+@@ -107,6 +107,7 @@
+   {
+     memcpy( m_data, that.m_data, that.m_packedLen );
+   }
++  return *this;
+ }
+ 
+ PackedDNASequence::PackedDNASequence()
+diff --git a/src/perl/findDMin2.pl b/src/perl/findDMin2.pl
+--- a/src/perl/findDMin2.pl
++++ b/src/perl/findDMin2.pl
+@@ -112,7 +112,7 @@
+ # Otherwise report dmin to the left of the through, at at most 1/4 of the main peak cnt
+ # look only from [ 0, peak ]
+ 
+-sysseek( F, 0, 0 );
++seek( F, 0, 0 );
+ while( <F> )
+ {
+ 	if ( $_ !~ /^\#/ )
+diff --git a/src/perl/loadBalanceMers.pl b/src/perl/loadBalanceMers.pl
+--- a/src/perl/loadBalanceMers.pl
++++ b/src/perl/loadBalanceMers.pl
+@@ -132,7 +132,7 @@
+   $totalMers += $cnt;
+ }
+ 
+-sysseek( F, 0, 0 );
++seek( F, 0, 0 );
+ 
+ my $idealMersPerChunk = int( $totalMers / $numChunks );
+ my $runningSurplus = 0;  # how far from the ideal the total number of mers is
+diff --git a/src/perl/meraculous.pl b/src/perl/meraculous.pl
+--- a/src/perl/meraculous.pl
++++ b/src/perl/meraculous.pl
+@@ -488,7 +488,10 @@
+       $label = create_label( $pUserParams, $startup_log ) if ( ! defined($label) );
+ 
+       ### Create a timestamp-based working directory, if not specfied on command line
+-      if ( defined( $assembly_dir ) && ( $assembly_dir !~ /^\// ) )  { $assembly_dir = "$pwd/$assembly_dir" }
++      if ( defined( $assembly_dir ) )
++      {
++          if ( $assembly_dir !~ /^\// ) { $assembly_dir = "$pwd/$assembly_dir" }
++      }
+       else { $assembly_dir = create_assembly_directory_name($label) }
+       system("mkdir -p $assembly_dir");
+       if ($?) {die $startup_log->error("could not create directory $assembly_dir: ($?)")}
+diff --git a/src/3rd_party/fasta_stats/open_compressed.cc b/src/3rd_party/fasta_stats/open_compressed.cc
+--- a/src/3rd_party/fasta_stats/open_compressed.cc
++++ b/src/3rd_party/fasta_stats/open_compressed.cc
+@@ -37,13 +37,16 @@
+ 		}
+ 	}
+     public:
+-	const long open_max;
++	long open_max;
+ 	/* internal file buffers - has to be a raw array, sadly */
+ 	refcount_array<char> *buffers;
+ 	ssize_t *buffer_start;
+ 	ssize_t *buffer_length;
+ 	LocalData(void) : open_max(sysconf(_SC_OPEN_MAX)) {
+ 		assert(open_max != 0);
++		if (open_max > 4096) {
++			open_max = 4096;
++		}
+ 		buffers = new refcount_array<char>[open_max];
+ 		assert(buffers != NULL);
+ 		buffer_start = new ssize_t[open_max];

@@ -1,0 +1,60 @@
+name: meraculous
+category: hpc
+description: Meraculous是一个面向下一代测序数据、适用于大基因组的全基因组组装软件。它采用基于k-mer与读段的混合方法，利用Illumina序列的高准确性，省去了显式的纠错步骤，并认为该步骤在组装过程中是冗余的。Meraculous通过使用轻量级数据结构和多线程并行化，在处理大型数据集时实现高性能，能够在一个高CPU集群上于一天内完成人类规模基因组的组装。该流程管线实现了一种高度透明且可移植的作业控制与监控模型，可在多种架构上分别或统一执行、重新执行不同的组装阶段。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  meraculous镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.2.6-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/meraculous/2.2.6/24.03-lts-sp4/Dockerfile) | Meraculous 2.2.6 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/meraculous:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境，或在 Windows 上使用 Docker Linux 容器。
+  - 从 DockerHub 获取 Meraculous 镜像:
+    ```
+    docker pull openeuler/meraculous:{Tag}
+    ```
+  - 启动 Meraculous 容器:
+    ```
+    docker run -dit --name my-meraculous openeuler/meraculous:{Tag} sleep infinity
+    ```
+  - 查看容器日志:
+    ```
+    docker logs -f my-meraculous
+    ```
+  - 进入容器交互式 shell:
+    ```
+    docker exec -it my-meraculous /bin/bash
+    ```
+  - 在容器内验证安装:
+    ```
+    run_meraculous.sh -h
+    ```
+license: BSD-3-Clause
+similar_packages:
+  - N/A
+dependency:
+  - gcc
+  - gcc-c++
+  - make
+  - cmake
+  - boost-devel
+  - perl
+  - perl-Log-Log4perl
+  - gd-devel
+  - gnuplot
+homepage: https://jgi.doe.gov/data-and-tools/meraculous
+upstream:
+  backend: custom
+  version_url: https://sourceforge.net/projects/meraculous20/files/
+  version_prefix: Meraculous-v
+  version_filter:
+  version_scheme: RPM
