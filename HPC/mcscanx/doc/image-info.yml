@@ -1,0 +1,52 @@
+name: mcscanx
+category: hpc
+description: MCScanX是一个用于同线性与共线性分析的工具包，包含改进版MCScan算法以及多种下游分析工具，能够检测同线性区块、进行多序列比对、对重复基因进行分类，并基于同线性数据开展多种生物学分析。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  mcscanx镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[1.0.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/mcscanx/1.0.0/24.03-lts-sp4/Dockerfile)| MCScanX 1.0.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/mcscanx:{Tag}
+  ```
+
+usage: |
+  - 启动容器进入MCScanX环境
+    ```
+    docker run -it openeuler/mcscanx:{Tag}
+    ```
+  - 使用带有`xyz.blast`和`xyz.gff`前缀的输入文件运行MCScanX
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/mcscanx:{Tag} MCScanX prefix
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it <container> bash
+    ```
+
+license: BSD-2-Clause
+similar_packages:
+  - MCscan: MCScanX所基于的同线性与共线性分析工具
+dependency:
+  - Java Runtime Environment
+  - Perl
+homepage: https://github.com/wyp1125/MCScanX
+upstream:
+  backend: GitHub
+  version_url: wyp1125/MCScanX
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
