@@ -1,0 +1,55 @@
+name: svseq2
+category: hpc
+description: SVseq2是SVseq1的新版本，不再使用BWT，而是使用焦点区域检测缺失，同时沿用SVseq1的配对末端信息。SVseq2以带有软剪切（soft-clip）特征的BAM文件作为输入，比SVseq1更快，可同时检测缺失和插入。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  svseq2镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/svseq2/2/24.03-lts-sp4/Dockerfile) | SVseq2 2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/svseq2:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 拉取 svseq2 镜像
+    ```
+    docker pull openeuler/svseq2:{Tag}
+    ```
+  - 启动容器进入 SVseq2 环境
+    ```
+    docker run -it openeuler/svseq2:{Tag}
+    ```
+  - 使用参考序列和 BAM 文件检测缺失
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/svseq2:{Tag} SVseq2 -r reference.fa -b bam_file_list -c chr --o result.txt
+    ```
+  - 检测插入
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/svseq2:{Tag} SVseq2 -insertion -b bam_file_list -c chr --o result.txt
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式 shell
+    ```
+    docker exec -it <container> bash
+    ```
+license: N/A
+similar_packages: []
+dependency:
+  - zlib
+homepage: https://sourceforge.net/projects/svseq2/
+upstream:
+  backend: custom
+  version_url: https://sourceforge.net/projects/svseq2/files/SVseq2_2/
+  version_prefix: SVseq2_
+  version_filter:
+  version_scheme: custom
