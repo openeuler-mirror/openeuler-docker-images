@@ -1,0 +1,58 @@
+name: prodigal
+category: hpc
+description: Prodigal是面向原核生物基因组的快速、可靠的蛋白质编码基因预测工具。Prodigal支持以GFF3、Genbank或Sequin表格式输出基因预测结果，可用于完整基因组、草图基因组和宏基因组分析；其采用无监督机器学习算法，能够从序列本身自动学习RBS基序使用、起始密码子使用和编码统计等特征，并支持处理间隙与部分基因、预测翻译起始位点。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  prodigal镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.6.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/prodigal/2.6.3/24.03-lts-sp4/Dockerfile) | Prodigal 2.6.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/prodigal:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 拉取 prodigal 镜像
+    ```
+    docker pull openeuler/prodigal:{Tag}
+    ```
+  - 启动容器查看 Prodigal 版本
+    ```
+    docker run --rm openeuler/prodigal:{Tag} prodigal -v
+    ```
+  - 挂载工作目录并对基因组序列运行 Prodigal
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/prodigal:{Tag} prodigal -i my.genome.fna -o my.genes -a my.proteins.faa
+    ```
+  - 以宏基因组模式运行 Prodigal
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/prodigal:{Tag} prodigal -i my.metagenome.fna -o my.genes -a my.proteins.faa -p meta
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式 shell
+    ```
+    docker exec -it <container> bash
+    ```
+license: GPL-3.0
+similar_packages:
+  - GeneMark: 原核生物基因预测工具
+  - Glimmer: 微生物基因组基因预测工具
+  - Prokka: 原核生物基因组快速注释工具
+dependency:
+  - glibc
+homepage: https://github.com/hyattpd/Prodigal
+upstream:
+  backend: GitHub
+  version_url: hyattpd/Prodigal
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
