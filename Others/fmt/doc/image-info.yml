@@ -1,0 +1,82 @@
+name: "fmt"
+category: "others"
+description: "{fmt} 是一个开源的格式化库，为 C stdio 和 C++ iostreams 提供快速且安全的替代方案。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  fmt镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[12.2.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/fmt/12.2.1/24.03-lts-sp4/Dockerfile) | fmt 12.2.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```bash
+  docker pull openeuler/fmt:{Tag}
+  ```
+usage: |
+  - 拉取镜像到本地
+    ```bash
+    docker pull openeuler/fmt:{Tag}
+    ```
+  - 使用交互式Shell运行
+    ```bash
+    docker run -it --rm openeuler/fmt:{Tag} bash
+    ```
+  - 示例：编译并运行一个最小的 {fmt} 程序
+
+    创建一个包含 `main.cc` 的目录：
+
+    ```cpp
+    #include <fmt/base.h>
+
+    int main() {
+      fmt::print("Hello, world!\n");
+    }
+    ```
+
+    创建 `CMakeLists.txt`：
+
+    ```cmake
+    cmake_minimum_required(VERSION 3.16)
+    project(fmt_example CXX)
+    find_package(fmt REQUIRED)
+    add_executable(fmt_example main.cc)
+    target_link_libraries(fmt_example PRIVATE fmt::fmt)
+    ```
+
+    在容器内构建并运行：
+
+    ```bash
+    docker run --rm -v "$(pwd)":/work -w /work openeuler/fmt:{Tag} \
+      bash -c "cmake -S . -B build && cmake --build build && ./build/fmt_example"
+    ```
+  - 启动一个长期运行的容器用于探索
+    ```bash
+    docker run -d --name my-fmt openeuler/fmt:{Tag} sleep infinity
+    ```
+  - 查看容器运行日志
+    ```bash
+    docker logs -f my-fmt
+    ```
+  - 进入运行中容器的交互式 shell
+    ```bash
+    docker exec -it my-fmt /bin/bash
+    ```
+license: "MIT license"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "gcc-c++"
+  - "make"
+  - "cmake"
+homepage: "https://fmt.dev/"
+upstream:
+  backend: GitHub
+  version_url: "fmtlib/fmt"
+  version_prefix: ""
+  version_filter: "alpha;beta;rc;candidate;dev"
+  version_scheme: RPM
