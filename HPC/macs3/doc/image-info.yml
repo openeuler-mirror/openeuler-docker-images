@@ -1,0 +1,64 @@
+name: macs3
+category: hpc
+description: MACS3（Model-based Analysis for ChIP-Seq）是用于识别转录因子结合位点的开源峰检测工具。MACS3能够结合测序标签的位置与方向信息，评估富集ChIP区域的显著性并提高结合位点的空间分辨率，可单独用于ChIP-Seq数据或结合对照样本提高特异性，也可作为通用峰检测工具应用于各类DNA富集实验。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  macs3镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[3.1.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/macs3/3.1.0/24.03-lts-sp4/Dockerfile) | MACS3 3.1.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/macs3:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 MACS3 镜像:
+    ```
+    docker pull openeuler/macs3:{Tag}
+    ```
+  - 启动容器进入 MACS3 环境
+    ```
+    docker run -it --name my-macs3 openeuler/macs3:{Tag}
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs my-macs3
+    ```
+  - 在运行中的容器内打开交互式 shell
+    ```
+    docker exec -it my-macs3 bash
+    ```
+  - 在容器内验证安装
+    ```
+    macs3 --version
+    ```
+  - 对转录因子 ChIP-seq 数据执行峰检测
+    ```
+    macs3 callpeak -t ChIP.bam -c Control.bam -f BAM -g hs -n test -B -q 0.01
+    ```
+license: BSD-3-Clause
+similar_packages:
+  - SPP: 基于链标签互相关分析的ChIP-Seq峰检测工具，MACS3的refinepeak功能受其启发
+dependency:
+  - python3
+  - gcc
+  - Cython
+  - numpy
+  - scipy
+  - pandas
+  - scikit-learn
+  - hmmlearn
+  - anndata
+homepage: https://macs3-project.github.io/MACS/
+upstream:
+  backend: GitHub
+  version_url: macs3-project/MACS
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
