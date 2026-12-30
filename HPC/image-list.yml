@@ -177,3 +177,4 @@ images:
   bcftools: bcftools
   py4vasp: py4vasp
   prodigal: prodigal
+  psmc: psmc

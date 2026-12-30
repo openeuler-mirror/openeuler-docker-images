@@ -1,0 +1,58 @@
+name: psmc
+category: hpc
+description: PSMC（成对序列马尔可夫共祖模型）是一个从二倍体序列推断种群大小历史的软件包。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  psmc镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[0.6.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/psmc/0.6.5/24.03-lts-sp4/Dockerfile) | psmc 0.6.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/psmc:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 psmc 镜像:
+    ```
+    docker pull openeuler/psmc:{Tag}
+    ```
+  - 启动容器进入 psmc 环境
+    ```
+    docker run -it --name my-psmc openeuler/psmc:{Tag}
+    ```
+  - 在容器内推断种群大小历史
+    ```
+    docker run --rm -v /path/to/data:/data openeuler/psmc:{Tag} psmc -N25 -t15 -r5 -p "4+25*2+4+6" -o /data/diploid.psmc /data/diploid.psmcfa
+    ```
+  - 在容器内验证安装
+    ```
+    psmc
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-psmc
+    ```
+  - 在运行中的容器内执行 psmc 命令
+    ```
+    docker exec -it my-psmc psmc
+    ```
+license: MIT
+similar_packages:
+  - N/A
+dependency:
+  - GCC
+  - GNU make
+  - zlib
+homepage: https://github.com/lh3/psmc
+upstream:
+  backend: GitHub
+  version_url: lh3/psmc
+  version_prefix:
+  version_filter:
+  version_scheme: RPM
