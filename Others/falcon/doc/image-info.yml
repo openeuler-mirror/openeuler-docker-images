@@ -1,0 +1,69 @@
+name: "falcon"
+category: "others"
+description: "Falcon 是一个极简的 ASGI/WSGI 框架，用于构建关键任务的 REST API 和微服务，注重可靠性、正确性以及大规模场景下的性能。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  falcon镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[4.4.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/falcon/4.4.0/24.03-lts-sp4/Dockerfile) | Falcon 4.4.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/falcon:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/falcon:{Tag}
+      ```
+    - 查看已安装的 Falcon 版本
+      ```bash
+      	docker run --rm openeuler/falcon:{Tag} python3 -c "import falcon; print(falcon.__version__)"
+      ```
+    - 在 8000 端口启动一个 Falcon WSGI 应用
+      ```bash
+      	docker run -d --name my-falcon -p 8000:8000 openeuler/falcon:{Tag} python3 -c "
+      	from wsgiref.simple_server import make_server
+      	import falcon
+
+      	class ThingsResource:
+      	    def on_get(self, req, resp):
+      	        resp.content_type = falcon.MEDIA_TEXT
+      	        resp.text = 'Hello, Falcon!'
+
+      	app = falcon.App()
+      	app.add_route('/things', ThingsResource())
+      	make_server('', 8000, app).serve_forever()
+      	"
+      ```
+    - 访问正在运行的应用
+      ```bash
+      	curl http://127.0.0.1:8000/things
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-falcon
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-falcon bash
+      ```
+license: "Apache-2.0"
+similar_packages:
+  - Django: Python 高级 Web 框架，鼓励快速开发和清晰实用的设计
+  - Flask: 轻量级 Python WSGI Web 应用框架
+dependency:
+  - N/A
+homepage: "https://falconframework.org/"
+upstream:
+  backend: GitHub
+  version_url: "falconry/falcon"
+  version_prefix: ""
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
