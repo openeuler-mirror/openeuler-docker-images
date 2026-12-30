@@ -1,0 +1,62 @@
+name: minimap2
+category: hpc
+description: Minimap2是一个多功能的序列比对程序，可将DNA或mRNA序列比对到大型参考数据库。典型用例包括：将PacBio或Oxford Nanopore基因组读段比对到人类基因组；寻找错误率高达约15%的长读段之间的重叠；将PacBio Iso-Seq或Nanopore cDNA或Direct RNA读段进行剪接感知比对；比对Illumina单端或双端读段；组装到组装的比对；以及分歧度低于约15%的近缘物种间的全基因组比对。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  minimap2镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.31-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/minimap2/2.31/24.03-lts-sp4/Dockerfile) | minimap2 2.31 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/minimap2:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 minimap2 镜像:
+    ```
+    docker pull openeuler/minimap2:{Tag}
+    ```
+  - 启动容器进入 minimap2 环境
+    ```
+    docker run -it --name my-minimap2 openeuler/minimap2:{Tag}
+    ```
+  - 在容器内将读段比对到参考基因组
+    ```
+    docker run --rm -v /path/to/data:/data openeuler/minimap2:{Tag} minimap2 -ax map-ont /data/ref.fa /data/reads.fq > /data/aln.sam
+    ```
+  - 在容器内验证安装
+    ```
+    minimap2 --version
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-minimap2
+    ```
+  - 在运行中的容器内执行 minimap2 命令
+    ```
+    docker exec -it my-minimap2 minimap2 --version
+    ```
+license: MIT
+similar_packages:
+  - BWA-MEM: 用于短读段和长读段基因组序列比对的工具
+  - Bowtie2: 高速且内存高效的短读段比对工具
+  - NGMLR: 用于长读段序列比对的工具
+  - GMAP: 用于cDNA与基因组剪接比对的工具
+  - BLASR: 用于PacBio长读段比对的工具
+dependency:
+  - GCC
+  - GNU make
+  - zlib
+homepage: https://github.com/lh3/minimap2
+upstream:
+  backend: GitHub
+  version_url: lh3/minimap2
+  version_prefix: v
+  version_filter:
+  version_scheme: RPM
