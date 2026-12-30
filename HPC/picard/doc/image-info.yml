@@ -1,0 +1,67 @@
+name: picard
+category: hpc
+description: Picard 是一组用于操作高通量测序（HTS）数据和格式的 Java 命令行工具。Picard 使用 HTSJDK Java 库实现，以支持访问高通量测序数据中常用的 SAM 和 VCF 等文件格式。自 3.0 版本起，Picard 需要 Java 1.17。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  picard镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tags | Currently | Architectures |
+  |------|-----------|---------------|
+  |[3.5.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/picard/3.5.0/24.03-lts-sp4/Dockerfile)| Picard 3.5.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/picard:{Tag}
+  ```
+
+usage: |
+  - 用户可根据自身需求选择对应版本的{Tag}。
+
+  - 拉取镜像
+    ```
+    docker pull openeuler/picard:{Tag}
+    ```
+
+  - 启动交互式 picard 容器
+    ```
+    docker run -it --name my-picard openeuler/picard:{Tag}
+    ```
+
+  - 列出所有可用工具以验证 Picard 安装
+    ```
+    docker run --rm openeuler/picard:{Tag} java -jar /opt/picard/picard.jar -h
+    ```
+
+  - 在容器中运行 Picard 工具，例如查看 `MarkDuplicates` 的帮助信息
+    ```
+    docker run --rm -v /path/to/data:/data openeuler/picard:{Tag} java -jar /opt/picard/picard.jar MarkDuplicates --help
+    ```
+
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-picard
+    ```
+
+  - 在运行中的容器内执行命令
+    ```
+    docker exec -it my-picard java -jar /opt/picard/picard.jar -h
+    ```
+
+license: MIT
+similar_packages:
+  - GATK: 由 Broad Institute 开发，整合了 GATK 和 Picard 代码库中的工具。
+dependency:
+  - java-17-openjdk-headless
+  - R
+homepage: https://broadinstitute.github.io/picard/
+upstream:
+  backend: GitHub
+  version_url: broadinstitute/picard
+  version_prefix:
+  version_filter:
+  version_scheme: semver
