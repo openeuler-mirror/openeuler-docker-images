@@ -1,0 +1,60 @@
+name: muscle
+category: hpc
+description: Muscle 是广泛使用的生物序列多序列比对软件。Muscle 在 Balibase、Bralibase 和 Balifam 基准测试中取得最高分，并可在普通台式计算机上扩展到数千条序列或结构。Muscle 支持生成一组替代比对，其平均准确率与使用默认参数获得的比对相同。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  muscle镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[5.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/muscle/5.3/24.03-lts-sp4/Dockerfile) | Muscle 5.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/muscle:{Tag}
+  ```
+
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 muscle 镜像
+    ```
+    docker pull openeuler/muscle:{Tag}
+    ```
+  - 启动容器并挂载数据目录
+    ```
+    docker run -dit --name my-muscle -v /path/to/data:/data openeuler/muscle:{Tag} sleep infinity
+    ```
+  - 查看容器日志
+    ```
+    docker logs -f my-muscle
+    ```
+  - 比对 FASTA 输入并输出比对后的 FASTA（AFA）结果
+    ```
+    docker exec -it my-muscle muscle -align /data/input.fa -output /data/aln.afa
+    ```
+  - 进入交互式 shell
+    ```
+    docker exec -it my-muscle /bin/bash
+    ```
+  - 验证已安装的 MUSCLE 版本
+    ```
+    docker exec -it my-muscle muscle -version
+    ```
+license: GPL-3.0
+similar_packages:
+  - MAFFT: 多序列比对工具
+  - Clustal Omega: 多序列比对工具
+dependency:
+  -
+homepage: https://drive5.com/muscle5/
+upstream:
+  backend: GitHub
+  version_url: rcedgar/muscle
+  version_prefix: v
+  version_filter:
+  version_scheme: RPM
