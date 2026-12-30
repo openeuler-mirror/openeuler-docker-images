@@ -1,0 +1,64 @@
+name: lapack
+category: others
+description: LAPACK 是一个 Fortran 子程序库，用于求解数值线性代数中最常见的问题，提供线性方程组求解、最小二乘问题、特征值问题和奇异值问题等例程。该发行版还包含参考 BLAS 实现、CBLAS（BLAS 的 C 接口）和 LAPACKE（LAPACK 的 C 接口）。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  lapack镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[3.12.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/lapack/3.12.1/24.03-lts-sp4/Dockerfile) | LAPACK 3.12.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/lapack:{Tag}
+  ```
+
+usage: |
+  - 拉取 openeuler/lapack 镜像
+
+    ```
+    docker pull openeuler/lapack:{Tag}
+    ```
+
+  - 使用交互式Shell运行
+
+    ```
+    docker run -it --rm --name my-lapack openeuler/lapack:{Tag} /bin/bash
+    ```
+
+  - 查看容器运行日志
+
+    ```
+    docker logs -f my-lapack
+    ```
+
+  - 获取运行中容器的交互式 Shell
+
+    ```
+    docker exec -it my-lapack /bin/bash
+    ```
+
+license: BSD-3-Clause
+similar_packages:
+  - BLAS: 基础线性代数子程序库，LAPACK 通过调用 BLAS 完成矩阵运算
+  - ScaLAPACK: 面向分布式内存计算机的并行线性代数库，是 LAPACK 的可扩展对应版本
+
+dependency:
+  - gcc
+  - gcc-gfortran
+  - make
+  - cmake
+
+homepage: https://www.netlib.org/lapack/
+upstream:
+  backend: GitHub
+  version_url: Reference-LAPACK/lapack
+  version_prefix: v
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
