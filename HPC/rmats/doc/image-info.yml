@@ -1,0 +1,74 @@
+name: rmats
+category: hpc
+description: rMATS turbo 是 rMATS 的 C/Cython 版本（参见 http://rnaseq-mats.sourceforge.net）。rMATS turbo 与 rMATS 的主要区别在于速度和空间占用：rMATS turbo 比 rMATS 快 100 倍，输出文件比 rMATS 小 1000 倍。这些优势使得大规模数据集的分析和存储变得简单便捷。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  rmats镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+  | Tags | Currently | Architectures |
+  |------|-----------|---------------|
+  |[4.4.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/rmats/4.4.0/24.03-lts-sp4/Dockerfile)| rmats 4.4.0 on openEuler 24.03-lts-sp4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/rmats:{Tag}
+  ```
+
+usage: |
+  本镜像提供 rMATS turbo，用于 RNA-Seq 数据的差异可变剪接分析。挂载数据目录后即可将 rMATS 作为普通命令行工具使用。
+
+  - 查看 rMATS 版本
+    ```
+    docker run --rm openeuler/rmats:{Tag} python /rmats/rmats.py --version
+    ```
+
+  - 从 BAM 文件开始
+
+    为每个样本组创建以逗号分隔 BAM 文件列表的 `.txt` 文件并运行 rMATS：
+    ```
+    docker run -it --rm -v $(pwd):/data -w /data openeuler/rmats:{Tag} python /rmats/rmats.py --b1 /data/b1.txt --b2 /data/b2.txt --gtf /data/the.gtf -t paired --readLength 50 --nthread 4 --od /data/output --tmp /data/tmp_output
+    ```
+
+  - 从 FASTQ 文件开始
+
+    为每个样本组创建 `.txt` 文件，使用 `:` 分隔成对读数、使用 `,` 分隔重复样本，并运行 rMATS：
+    ```
+    docker run -it --rm -v $(pwd):/data -w /data openeuler/rmats:{Tag} python /rmats/rmats.py --s1 /data/s1.txt --s2 /data/s2.txt --gtf /data/the.gtf --bi /data/STAR_binary_index -t paired --readLength 50 --nthread 4 --od /data/output --tmp /data/tmp_output
+    ```
+
+  - 后台启动容器
+    ```
+    docker run -dit --name my-rmats openeuler/rmats:{Tag} sleep infinity
+    ```
+
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-rmats
+    ```
+
+  - 在运行中的容器内打开交互式shell
+    ```
+    docker exec -it my-rmats /bin/bash
+    ```
+
+license: BSD-2-Clause
+similar_packages:
+  - rMATS: rMATS 的原始 Python 版本，rMATS turbo 是其更快的 C/Cython 实现
+dependency:
+  - gsl
+  - lapack
+  - openblas
+  - libgfortran
+  - libgomp
+  - zlib
+homepage: https://github.com/Xinglab/rmats-turbo
+upstream:
+  backend: GitHub
+  version_url: Xinglab/rmats-turbo
+  version_prefix: v
+  version_filter:
+  version_scheme: RPM
