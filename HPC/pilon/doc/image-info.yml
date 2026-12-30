@@ -1,0 +1,57 @@
+name: pilon
+category: hpc
+description: Pilon是一个自动化的基因组组装改进与变异检测工具。Pilon可以自动改进草图组装，并发现菌株间的变异，包括大范围事件检测。Pilon需要输入FASTA格式的基因组文件以及一个或多个比对到该FASTA基因组的BAM格式测序读段文件，通过读段比对分析识别输入基因组与读段证据之间的不一致，输出改进后的基因组FASTA文件以及可选的、记录读段数据与输入基因组之间变异的VCF文件。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  pilon镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.24-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/pilon/1.24/24.03-lts-sp4/Dockerfile) | Pilon 1.24 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/pilon:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 Pilon 镜像:
+    ```
+    docker pull openeuler/pilon:{Tag}
+    ```
+  - 启动容器进入 Pilon 交互环境
+    ```
+    docker run -it --name my-pilon openeuler/pilon:{Tag}
+    ```
+  - 在容器内验证安装
+    ```
+    docker run --rm openeuler/pilon:{Tag} java -jar /opt/pilon/pilon.jar --version
+    ```
+  - 使用基因组FASTA文件和比对后的BAM文件运行 Pilon
+    ```
+    docker run --rm -v /path/to/data:/data openeuler/pilon:{Tag} java -Xmx16G -jar /opt/pilon/pilon.jar --genome /data/genome.fasta --frags /data/frags.bam --output /data/pilon
+    ```
+  - 查看运行中容器的日志
+    ```
+    docker logs -f my-pilon
+    ```
+  - 在运行中的容器内执行 Pilon 命令
+    ```
+    docker exec -it my-pilon pilon --version
+    ```
+license: GPL-2.0
+similar_packages:
+  - FreeBayes: 基于贝叶斯模型的变异检测工具
+  - GATK: 基因组分析工具包
+dependency:
+  - Java runtime 11 or later
+homepage: https://github.com/broadinstitute/pilon
+upstream:
+  backend: GitHub
+  version_url: broadinstitute/pilon
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
