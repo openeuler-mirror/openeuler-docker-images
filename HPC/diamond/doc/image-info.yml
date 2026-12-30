@@ -1,0 +1,60 @@
+name: diamond
+category: hpc
+description: DIAMOND是一个针对蛋白质和翻译后DNA搜索的序列比对工具，专为大规模序列数据的高性能分析而设计。主要特性包括：以BLAST 100至10000倍的速度进行蛋白质和翻译后DNA的两两比对；高灵敏度和可扩展性的蛋白质序列聚类，支持线性时间扩展并在多计算节点上并行；用于长读长分析的移码比对；低资源需求，适合在标准台式机或笔记本电脑上运行；支持包括BLAST两两比对、表格和XML在内的多种输出格式以及分类学分类。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  DIAMOND镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[2.2.9-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/diamond/2.2.9/24.03-lts-sp4/Dockerfile)| DIAMOND 2.2.9 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/diamond:{Tag}
+  ```
+
+usage: |
+  - 从DockerHub拉取DIAMOND镜像
+    ```
+    docker pull openeuler/diamond:{Tag}
+    ```
+  - 启动容器验证DIAMOND版本
+    ```
+    docker run --rm openeuler/diamond:{Tag} diamond version
+    ```
+  - 从蛋白质序列构建DIAMOND数据库
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/diamond:{Tag} diamond makedb --in proteins.fasta -d mydb
+    ```
+  - 使用DIAMOND数据库搜索蛋白质序列
+    ```
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/diamond:{Tag} diamond blastp -d mydb -q queries.fasta -o matches.tsv
+    ```
+  - 查看运行日志
+    ```
+    docker logs <container>
+    ```
+  - 使用shell交互
+    ```
+    docker exec -it <container> bash
+    ```
+
+license: GPL-3.0 license
+similar_packages:
+  - BLAST: NCBI开发的基本局部比对搜索工具，广泛用于序列相似性搜索
+  - MMseqs2: 超快速蛋白质序列搜索与聚类工具
+dependency:
+  - 
+homepage: https://github.com/bbuchfink/diamond
+upstream:
+  backend: GitHub
+  version_url: bbuchfink/diamond
+  version_prefix: v
+  version_filter: alpha;beta;rc;candidate;pre
+  version_scheme: semver
