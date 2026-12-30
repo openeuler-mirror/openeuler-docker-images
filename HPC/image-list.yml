@@ -163,3 +163,4 @@ images:
   mopac: mopac
   hisat2: hisat2
   cutadapt: cutadapt
+  cd-hit: cd-hit
