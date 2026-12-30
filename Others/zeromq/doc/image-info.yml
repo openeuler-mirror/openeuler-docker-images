@@ -1,0 +1,73 @@
+name: "zeromq"
+category: "others"
+description: "ZeroMQ 是一个轻量级消息内核库，扩展了标准套接字接口，提供异步消息队列、多种消息模式和多种传输协议。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  zeromq镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[4.3.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/zeromq/4.3.5/24.03-lts-sp4/Dockerfile) | zeromq 4.3.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/zeromq:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/zeromq:{Tag}
+      ```
+    - 使用交互式Shell运行
+      ```bash
+      	docker run -it --rm openeuler/zeromq:{Tag} bash
+      ```
+    - 编译并运行一个简单的ZeroMQ程序
+
+      创建`zmq_version.c`文件：
+      ```c
+      	#include <zmq.h>
+      	#include <stdio.h>
+
+      	int main(void) {
+      	    int major, minor, patch;
+      	    zmq_version(&major, &minor, &patch);
+      	    printf("ZeroMQ version: %d.%d.%d\n", major, minor, patch);
+      	    return 0;
+      	}
+      ```
+      在容器内编译并运行：
+      ```bash
+      	docker run --rm -v "$(pwd)":/work -w /work openeuler/zeromq:{Tag} \
+      	  bash -c "gcc zmq_version.c -lzmq -o zmq_version && ./zmq_version"
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-zeromq openeuler/zeromq:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-zeromq
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-zeromq /bin/bash
+      ```
+license: "MPL-2.0"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "gcc-c++"
+  - "make"
+  - "cmake"
+homepage: "https://zeromq.org/"
+upstream:
+  backend: GitHub
+  version_url: "zeromq/libzmq"
+  version_prefix: v
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
