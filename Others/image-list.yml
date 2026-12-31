@@ -252,3 +252,4 @@ images:
   libdrm: libdrm
   libavif: libavif
   lapack: lapack
+  isa-l: isa-l
