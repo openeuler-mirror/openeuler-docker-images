@@ -256,3 +256,4 @@ images:
   gzip: gzip
   gtest: gtest
   gperftools: gperftools
+  gdb: gdb
