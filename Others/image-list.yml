@@ -260,3 +260,4 @@ images:
   geos: geos
   fmt: fmt
   flatbuffers: flatbuffers
+  fftw: fftw

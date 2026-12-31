@@ -1,0 +1,91 @@
+name: "fftw"
+category: "others"
+description: "FFTW 是一个免费的 C 例程集合，用于计算一维或多维的离散傅里叶变换，包含复数、实数、对称和并行变换。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  fftw镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[3.3.11-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/fftw/3.3.11/24.03-lts-sp4/Dockerfile) | FFTW 3.3.11 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/fftw:{Tag}
+  ```
+usage: |
+  - 拉取镜像到本地
+    ```bash
+    docker pull openeuler/fftw:{Tag}
+    ```
+  - 使用交互式Shell运行
+    ```bash
+    docker run -it --rm --name my-fftw openeuler/fftw:{Tag} bash
+    ```
+  - 示例代码
+    test.c
+    ```c
+    #include <stdio.h>
+    #include <fftw3.h>
+
+    int main(void) {
+        const int n = 4;
+        fftw_complex *in = fftw_alloc_complex(n);
+        fftw_complex *out = fftw_alloc_complex(n);
+        fftw_plan p = fftw_plan_dft_1d(n, in, out, FFTW_FORWARD, FFTW_ESTIMATE);
+        for (int i = 0; i < n; i++) {
+            in[i][0] = 1.0;
+            in[i][1] = 0.0;
+        }
+        fftw_execute(p);
+        for (int i = 0; i < n; i++)
+            printf("%.1f%+.1fi\n", out[i][0], out[i][1]);
+        fftw_destroy_plan(p);
+        fftw_free(in);
+        fftw_free(out);
+        return 0;
+    }
+    ```
+  - 编译指令
+    ```bash
+    gcc test.c -lfftw3 -lm -o test_fftw
+    ```
+  - 运行程序
+    ```bash
+    ./test_fftw
+    ```
+    预期输出:
+    ```
+    4.0+0.0i
+    0.0+0.0i
+    0.0+0.0i
+    0.0+0.0i
+    ```
+  - 启动长时运行的容器
+    ```bash
+    docker run -d --name my-fftw openeuler/fftw:{Tag} sleep infinity
+    ```
+  - 查看容器运行日志
+    ```bash
+    docker logs -f my-fftw
+    ```
+  - 进入容器交互式 shell
+    ```bash
+    docker exec -it my-fftw /bin/bash
+    ```
+license: "GPL-2.0-or-later"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "gcc-c++"
+  - "make"
+homepage: "https://fftw.org/"
+upstream:
+  backend: GitHub
+  version_url: "FFTW/fftw3"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
