@@ -265,3 +265,4 @@ images:
   gmp: gmp
   pigz: pigz
   openblas: openblas
+  openssl: openssl
