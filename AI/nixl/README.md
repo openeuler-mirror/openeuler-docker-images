@@ -23,6 +23,7 @@ The tag of each `nixl` docker image is consist of the version of `nixl` and the 
 | Tags | Currently | Architectures |
 |--|--|--|
 | [1.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/nixl/1.6.0/24.03-lts-sp4/Dockerfile) | NIXL 1.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+| [1.6.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/nixl/1.6.0/24.03-lts-sp5/Dockerfile) | NIXL 1.6.0 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 
