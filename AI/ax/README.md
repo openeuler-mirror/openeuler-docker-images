@@ -23,6 +23,7 @@ The tag of each AX docker image consists of the version of AX and the version of
 | Tags | Currently | Architectures |
 |--|--|--|
 | [0.4.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/ax/0.4.0/24.03-lts-sp4/Dockerfile) | AX 0.4.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+| [0.4.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/ax/0.4.0/24.03-lts-sp5/Dockerfile) | AX 0.4.0 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 
