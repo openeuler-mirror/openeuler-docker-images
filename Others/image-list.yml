@@ -259,3 +259,4 @@ images:
   gdb: gdb
   geos: geos
   fmt: fmt
+  flatbuffers: flatbuffers
