@@ -141,7 +141,6 @@ images:
   zlib: zlib
   kebabs: kebabs
   biovizbase: biovizbase
-  batchelor: batchelor
   gnuplot: gnuplot
   methylkit: methylkit
   re2: re2
@@ -181,13 +180,10 @@ images:
   bcrypt: bcrypt
   trimmomatic: trimmomatic
   uadk_engine: uadk_engine
-  deepagents: deepagents
-  openhands: openhands
   pymupdf: pymupdf
   cmake: cmake
   featurecounts: featurecounts
   libjpeg-turbo: libjpeg-turbo
-  playwright: playwright
   tf-rmm: tf-rmm
   pdfplumber: pdfplumber
   yalantinglibs: yalantinglibs
