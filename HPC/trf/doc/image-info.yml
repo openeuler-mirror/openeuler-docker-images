@@ -1,0 +1,49 @@
+name: trf
+category: hpc
+description: Tandem Repeats Finder（TRF）是一个用于分析DNA序列并识别串联重复序列的程序。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  trf镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[4.09.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/trf/4.09.1/24.03-lts-sp4/Dockerfile) | TRF 4.09.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/trf:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 TRF 镜像:
+    ```
+    docker pull openeuler/trf:{Tag}
+    ```
+  - 启动一个长期运行的 TRF 容器:
+    ```
+    docker run -dit --name my-trf openeuler/trf:{Tag} sleep infinity
+    ```
+  - 查看运行中容器的日志:
+    ```
+    docker logs -f my-trf
+    ```
+  - 在容器内打开交互式 shell 并验证安装:
+    ```
+    docker exec -it my-trf /bin/bash
+    trf -v
+    ```
+license: AGPL-3.0
+similar_packages:
+  - N/A
+dependency:
+  - glibc
+homepage: https://tandem.bu.edu/trf/trf.html
+upstream:
+  backend: GitHub
+  version_url: Benson-Genomics-Lab/TRF
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
