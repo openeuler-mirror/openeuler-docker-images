@@ -23,6 +23,7 @@ The tag of each `joysafety` docker image is consist of the version of `joysafety
 | Tags | Currently | Architectures |
 |--|--|--|
 | [0.0.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/joysafety/0.0.1/24.03-lts-sp4/Dockerfile) | JoySafety 0.0.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+| [0.0.1-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/joysafety/0.0.1/24.03-lts-sp5/Dockerfile) | JoySafety 0.0.1 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 
