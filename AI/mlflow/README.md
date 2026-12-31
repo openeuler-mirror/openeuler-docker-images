@@ -53,6 +53,7 @@ The tag of each mlflow docker image is consist of the version of mlflow and the 
 |[2.17.2-oe2203sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/mlflow/2.17.2/22.03-lts-sp3/Dockerfile)| MLflow 2.17.2 on openEuler 22.03-LTS-SP3 | amd64, arm64 |
 |[2.17.2-oe2203sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/mlflow/2.17.2/22.03-lts-sp4/Dockerfile)| MLflow 2.17.2 on openEuler 22.03-LTS-SP4 | amd64, arm64 |
 |[2.17.2-oe2403lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/mlflow/2.17.2/24.03-lts/Dockerfile)| MLflow 2.17.2 on openEuler 24.03-LTS | amd64, arm64 |
+|[3.12.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/mlflow/3.12.0/24.03-lts-sp5/Dockerfile) | mlflow 3.12.0 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}`  based on their requirements.
