@@ -1,0 +1,61 @@
+name: wgrib2
+category: hpc
+description: wgrib2 提供与 GRIB2 文件交互、读取、写入和操作的功能，并采用 CMake 构建。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  wgrib2镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[3.8.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/wgrib2/3.8.0/24.03-lts-sp4/Dockerfile) | wgrib2 3.8.0 on openEuler 24.03-lts-sp4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/wgrib2:{Tag}
+  ```
+
+usage: |
+  - 运行 wgrib2 命令行工具：
+    ```
+    docker run --rm openeuler/wgrib2:{Tag} -version
+    ```
+
+  - 查看挂载到容器中的 GRIB2 文件：
+    ```
+    docker run --rm -v $(pwd):/data openeuler/wgrib2:{Tag} /data/sample.grib2
+    ```
+
+  - 启动容器以便查看日志和执行命令：
+    ```
+    docker run -d --name my-wgrib2 openeuler/wgrib2:{Tag} sleep infinity
+    ```
+
+  - 查看运行中容器的日志：
+    ```
+    docker logs my-wgrib2
+    ```
+
+  - 在运行中的容器内执行命令：
+    ```
+    docker exec -it my-wgrib2 wgrib2 -version
+    ```
+
+license: Public Domain / GPL / Apache-2.0
+similar_packages: []
+dependency:
+  - netcdf
+  - libpng
+  - openjpeg2
+  - libaec
+homepage: https://github.com/NOAA-EMC/wgrib2
+upstream:
+  backend: GitHub
+  version_url: NOAA-EMC/wgrib2
+  version_prefix: v
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
