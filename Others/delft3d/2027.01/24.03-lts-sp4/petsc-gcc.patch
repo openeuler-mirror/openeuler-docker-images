@@ -1,0 +1,876 @@
+--- a/conan/recipes/petsc/all/conanfile.py
++++ b/conan/recipes/petsc/all/conanfile.py
+@@ -48,8 +48,11 @@
+             }
+             f_map = {"ifx": "win32fe_ifx", "ifort": "win32fe_ifort"}
+         else:
+-            c_map = {"intel-cc": ("mpiicx", "mpiicpx")}
+-            f_map = {"ifx": "mpiifx", "ifort": "mpiifort"}
++            c_map = {
++                "intel-cc": ("mpiicx", "mpiicpx"),
++                "gcc": ("mpicc", "mpicxx"),
++            }
++            f_map = {"ifx": "mpiifx", "ifort": "mpiifort", "gfortran": "mpif90"}
+ 
+         if compiler not in c_map:
+             raise ConanInvalidConfiguration(
+@@ -103,7 +106,7 @@
+         # environment is provided by the "Intel oneAPI command prompt" that
+         # `conan create` is launched from and is inherited by the Cygwin shell,
+         # so no generator is required.
+-        if self.settings.os == "Linux":
++        if self.settings.os == "Linux" and self.settings.compiler == "intel-cc":
+             IntelCC(self).generate()
+ 
+     def build(self):
+@@ -132,9 +135,11 @@
+             f"--with-precision={self.options.precision}",
+             f"--with-64-bit-indices={1 if self.options.with_64_bit_indices else 0}",
+         ]
++        if str(self.settings.compiler) == "gcc":
++            args.append('--with-blaslapack-lib="-llapack -lblas"')
+ 
+         self.run(f"./configure {' '.join(args)}", cwd=self.source_folder)
+-        self.run("make", cwd=self.source_folder)
++        self.run(f"make -j{os.cpu_count() or 1}", cwd=self.source_folder)
+ 
+     _petsc_arch = "arch-mswin-c-opt"
+ 
+diff --git a/src/cmake/CMakeLists.txt b/src/cmake/CMakeLists.txt
+index 405db627..94a863a9 100644
+--- a/src/cmake/CMakeLists.txt
++++ b/src/cmake/CMakeLists.txt
+@@ -160 +160,3 @@ if (UNIX)
+-    set(mpi_module_path ${mpi_include_path})
++    set(mpi_module_path ${MPI_Fortran_INCLUDE_DIRS})
++    include_directories(${MPI_Fortran_INCLUDE_DIRS})
++    link_libraries(MPI::MPI_Fortran MPI::MPI_CXX)
+diff --git a/src/cmake/compiler_options/gnu.cmake b/src/cmake/compiler_options/gnu.cmake
+index 0cb36699..787e8a7e 100644
+--- a/src/cmake/compiler_options/gnu.cmake
++++ b/src/cmake/compiler_options/gnu.cmake
+@@ -12,0 +13 @@ if (UNIX)
++    set(openmp_flag                  "-fopenmp")
+@@ -15 +16 @@ if (UNIX)
+-    set(CMAKE_Fortran_FLAGS          "-O2 -fPIC -fopenmp -ffixed-line-length-132 -ffree-line-length-512 -fallow-argument-mismatch")
++    set(CMAKE_Fortran_FLAGS          "-O2 -fPIC -fopenmp -ffixed-line-length-132 -ffree-line-length-none -fallow-argument-mismatch")
+diff --git a/src/cmake/configurations/components/dflowfm_configuration_basic.cmake b/src/cmake/configurations/components/dflowfm_configuration_basic.cmake
+index c0dc11c7..701de932 100644
+--- a/src/cmake/configurations/components/dflowfm_configuration_basic.cmake
++++ b/src/cmake/configurations/components/dflowfm_configuration_basic.cmake
+@@ -205,3 +205,4 @@ if(NOT WITH_INTERACTER)
+-    if(NOT TARGET test_dflowfm_kernel)
+-        add_subdirectory(${checkout_src_root}/${test_dflowfm_kernel} test_dflowfm_kernel)
+-    endif()
++    if(NOT DELFT3D_SKIP_TESTS)
++        if(NOT TARGET test_dflowfm_kernel)
++            add_subdirectory(${checkout_src_root}/${test_dflowfm_kernel} test_dflowfm_kernel)
++        endif()
+@@ -209,3 +210,3 @@ if(NOT WITH_INTERACTER)
+-    if(NOT TARGET test_deltares_common)
+-        add_subdirectory(${checkout_src_root}/${test_deltares_common_module} test_deltares_common)
+-    endif()
++        if(NOT TARGET test_deltares_common)
++            add_subdirectory(${checkout_src_root}/${test_deltares_common_module} test_deltares_common)
++        endif()
+@@ -213,3 +214,3 @@ if(NOT WITH_INTERACTER)
+-    if(NOT TARGET test_ec_module)
+-        add_subdirectory(${checkout_src_root}/${test_ec_module} test_ec_module)
+-    endif()
++        if(NOT TARGET test_ec_module)
++            add_subdirectory(${checkout_src_root}/${test_ec_module} test_ec_module)
++        endif()
+@@ -217,2 +218,3 @@ if(NOT WITH_INTERACTER)
+-    if (NOT TARGET test_io_netcdf)
+-        add_subdirectory(${checkout_src_root}/${test_io_netcdf} test_io_netcdf)
++        if (NOT TARGET test_io_netcdf)
++            add_subdirectory(${checkout_src_root}/${test_io_netcdf} test_io_netcdf)
++        endif()
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/CMakeLists.txt b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/CMakeLists.txt
+index 4a0a0047..54bcf8d8 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/CMakeLists.txt
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/CMakeLists.txt
+@@ -286 +286,3 @@ set_target_properties (${library_name} PROPERTIES FOLDER engines_gpl/dflowfm)
+-add_subdirectory(test)
++if(NOT DELFT3D_SKIP_TESTS)
++    add_subdirectory(test)
++endif()
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/fm_statistical_output.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/fm_statistical_output.f90
+index c3611f25..db3c920e 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/fm_statistical_output.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/fm_statistical_output.f90
+@@ -3091 +3091,2 @@ subroutine flow_init_statistical_output_his(output_config_set, output_set)
+-         call add_stat_output_items(output_set, output_config_set%configs(IDX_HIS_OBSCRS_DISCHARGE), obscrs_data(:, 1), aggregate_obscrs_data)
++         function_pointer => aggregate_obscrs_data
++         call add_stat_output_items(output_set, output_config_set%configs(IDX_HIS_OBSCRS_DISCHARGE), obscrs_data(:, 1), function_pointer)
+@@ -3110 +3111,2 @@ subroutine flow_init_statistical_output_his(output_config_set, output_set)
+-         call add_stat_output_items(output_set, output_config_set%configs(IDX_HIS_LATERAL_PRESCRIBED_DISCHARGE_INSTANTANEOUS), qplat_data, transform_qplat)
++         function_pointer => transform_qplat
++         call add_stat_output_items(output_set, output_config_set%configs(IDX_HIS_LATERAL_PRESCRIBED_DISCHARGE_INSTANTANEOUS), qplat_data, function_pointer)
+@@ -3120 +3122,2 @@ subroutine flow_init_statistical_output_his(output_config_set, output_set)
+-         call add_stat_output_items(output_set, output_config_set%configs(IDX_HIS_DRED_TIME_FRAC), null(), calculate_dredge_time_fraction)
++         function_pointer => calculate_dredge_time_fraction
++         call add_stat_output_items(output_set, output_config_set%configs(IDX_HIS_DRED_TIME_FRAC), null(), function_pointer)
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/inifcori.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/inifcori.f90
+index e53a80b1..1f1f90ee 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/inifcori.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/inifcori.f90
+@@ -163 +163,5 @@ subroutine inifcori()
+-      k = size(fcori)
++      if (allocated(fcori)) then
++         k = size(fcori)
++      else
++         k = 0
++      end if
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/m_map_his_precision.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/m_map_his_precision.f90
+index 68cb57c0..b688b838 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/m_map_his_precision.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/m_map_his_precision.f90
+@@ -48 +48 @@ function netcdf_data_type(nc_precision_string) result(nc_data_type)
+-      character(len=*), value, intent(in) :: nc_precision_string !< Description of the data type
++      character(len=*), intent(in) :: nc_precision_string !< Description of the data type
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/partition.F90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/partition.F90
+index 9c05deaf..6fdde280 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/partition.F90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/partition.F90
+@@ -6451 +6451 @@ subroutine logical_and_across_partitions(val, allval)
+-      if (jampi) then
++      if (jampi /= 0) then
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/unstruc_model.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/unstruc_model.f90
+index c6a64001..d1d33b11 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/unstruc_model.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_data/unstruc_model.f90
+@@ -539 +539 @@ subroutine readMDUFile(filename, istat)
+-      use m_array_or_scalar, only: realloc
++      use m_alloc, only: realloc
+@@ -3595 +3595 @@ subroutine writeMDUFilepointer(mout, writeall, istat)
+-      if (jaspacevarcharn .and. (wind_drag_type /= CD_TYPE_CHARNOCK1955 .and. wind_drag_type /= CD_TYPE_CHARNOCK_PLUS_VISCOUS)) then
++      if (jaspacevarcharn /= 0 .and. (wind_drag_type /= CD_TYPE_CHARNOCK1955 .and. wind_drag_type /= CD_TYPE_CHARNOCK_PLUS_VISCOUS)) then
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_gui/intini.F90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_gui/intini.F90
+index 99ad87ad..56f0fba7 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_gui/intini.F90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_gui/intini.F90
+@@ -41 +41 @@ module m_intini
+-   #if HAVE_DISPLAY==1
++#if HAVE_DISPLAY==1
+@@ -43 +43 @@ module m_intini
+-   #endif
++#endif
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/caching.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/caching.f90
+index 3ffa178d..5479ac4e 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/caching.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/caching.f90
+@@ -61 +61 @@ module unstruc_caching
+-   character(len=20), dimension(5), private :: section = ['OBSERVATIONS        ', &
++   character(len=20), dimension(5), private :: section = [character(len=20) :: 'OBSERVATIONS        ', &
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/read_statistical_output.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/read_statistical_output.f90
+index 232c539d..62c1efb5 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/read_statistical_output.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/read_statistical_output.f90
+@@ -124 +124 @@ function is_output_requested_in_value_string(value_string) result(res)
+-      character(*), value :: value_string !< The string provided as a value in the MDU file
++      character(len=255), value :: value_string !< The string provided as a value in the MDU file
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/unc_write_his.F90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/unc_write_his.F90
+index 14a43386..af96a8d6 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/unc_write_his.F90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/unc_write_his.F90
+@@ -1107 +1107 @@ function unc_def_his_station_coord_vars_z(ihisfile, id_laydim, id_laydimw, id_st
+-         type(ug_nc_attribute) :: extra_attributes(1)
++         type(ug_nc_attribute), target :: extra_attributes(1)
+@@ -1453,0 +1454 @@ function build_nc_dimension_id_count_array(nc_dim_ids, ihisfile) result(counts)
++      integer :: i
+@@ -1456 +1457 @@ function build_nc_dimension_id_count_array(nc_dim_ids, ihisfile) result(counts)
+-      counts = [(get_dimid_len(ihisfile, dim_ids(i)), integer :: i=1, size(dim_ids))]
++      counts = [(get_dimid_len(ihisfile, dim_ids(i)), i=1, size(dim_ids))]
+@@ -1499 +1500 @@ subroutine write_station_netcdf_variable(output_variable_item, ihisfile, it_his)
+-      integer :: local_id_var, station_id_index
++      integer :: local_id_var, station_id_index, i
+@@ -1513 +1514 @@ subroutine write_station_netcdf_variable(output_variable_item, ihisfile, it_his)
+-         positions = [(i, integer :: i=1, size(counts))]
++         positions = [(i, i=1, size(counts))]
+@@ -1545,0 +1547 @@ subroutine unc_put_his_structure_static_vars(ncid)
++      integer :: i
+@@ -1548,2 +1550,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-         indices = [(weir2cgen(i), integer :: i=1, nweirgen)]
+-         structure_names = [(trimexact(cgen_ids(indices(i)), strlen_netcdf), integer :: i=1, nweirgen)]
++         if (allocated(structure_names)) deallocate(structure_names)
++         allocate (structure_names(nweirgen))
++         do i = 1, nweirgen
++            structure_names(i) = trimexact(cgen_ids(weir2cgen(i)), strlen_netcdf)
++         end do
+@@ -1551,2 +1556,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-         indices = [(network%sts%weirIndices(i), integer :: i=1, nweirgen)]
+-         structure_names = [(trimexact(network%sts%struct(indices(i))%id, strlen_netcdf), integer :: i=1, nweirgen)]
++         if (allocated(structure_names)) deallocate(structure_names)
++         allocate (structure_names(nweirgen))
++         do i = 1, nweirgen
++            structure_names(i) = trimexact(network%sts%struct(network%sts%weirIndices(i))%id, strlen_netcdf)
++         end do
+@@ -1553,0 +1562 @@ subroutine unc_put_his_structure_static_vars(ncid)
++         if (allocated(structure_names)) deallocate(structure_names)
+@@ -1558,2 +1567,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      indices = [(network%sts%orificeIndices(i), integer :: i=1, network%sts%numOrifices)]
+-      structure_names = [(trimexact(network%sts%struct(indices(i))%id, strlen_netcdf), integer :: i=1, network%sts%numOrifices)]
++      if (allocated(structure_names)) deallocate(structure_names)
++      allocate (structure_names(network%sts%numOrifices))
++      do i = 1, network%sts%numOrifices
++         structure_names(i) = trimexact(network%sts%struct(network%sts%orificeIndices(i))%id, strlen_netcdf)
++      end do
+@@ -1562 +1574,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      structure_names = [(pump_ids(i), integer :: i=1, npumpsg)]
++      if (allocated(structure_names)) deallocate(structure_names)
++      allocate (structure_names(npumpsg))
++      do i = 1, npumpsg
++         structure_names(i) = pump_ids(i)
++      end do
+@@ -1566 +1582,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      structure_names = [(gate_ids(i), integer :: i=1, ngatesg)]
++      if (allocated(structure_names)) deallocate(structure_names)
++      allocate (structure_names(ngatesg))
++      do i = 1, ngatesg
++         structure_names(i) = gate_ids(i)
++      end do
+@@ -1570 +1590,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-         structure_names = [(cgen_ids(i), integer :: i=1, ncgensg)]
++         if (allocated(structure_names)) deallocate(structure_names)
++         allocate (structure_names(ncgensg))
++         do i = 1, ncgensg
++            structure_names(i) = cgen_ids(i)
++         end do
+@@ -1572,2 +1596,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-         indices = [(network%sts%generalStructureIndices(i), integer :: i=1, ngenstru)]
+-         structure_names = [(trimexact(network%sts%struct(indices(i))%id, strlen_netcdf), integer :: i=1, ngenstru)]
++         if (allocated(structure_names)) deallocate(structure_names)
++         allocate (structure_names(ngenstru))
++         do i = 1, ngenstru
++            structure_names(i) = trimexact(network%sts%struct(network%sts%generalStructureIndices(i))%id, strlen_netcdf)
++         end do
+@@ -1575,2 +1602,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-         indices = [(genstru2cgen(i), integer :: i=1, ngenstru)]
+-         structure_names = [(cgen_ids(indices(i)), integer :: i=1, ngenstru)]
++         if (allocated(structure_names)) deallocate(structure_names)
++         allocate (structure_names(ngenstru))
++         do i = 1, ngenstru
++            structure_names(i) = cgen_ids(genstru2cgen(i))
++         end do
+@@ -1580,2 +1610,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      indices = [(network%sts%uniweirIndices(i), integer :: i=1, network%sts%numuniweirs)]
+-      structure_names = [(trimexact(network%sts%struct(indices(i))%id, strlen_netcdf), integer :: i=1, network%sts%numuniweirs)]
++      if (allocated(structure_names)) deallocate(structure_names)
++      allocate (structure_names(network%sts%numuniweirs))
++      do i = 1, network%sts%numuniweirs
++         structure_names(i) = trimexact(network%sts%struct(network%sts%uniweirIndices(i))%id, strlen_netcdf)
++      end do
+@@ -1587,2 +1620,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      indices = [(network%sts%culvertIndices(i), integer :: i=1, network%sts%numCulverts)]
+-      structure_names = [(trimexact(network%sts%struct(indices(i))%id, strlen_netcdf), integer :: i=1, network%sts%numCulverts)]
++      if (allocated(structure_names)) deallocate(structure_names)
++      allocate (structure_names(network%sts%numCulverts))
++      do i = 1, network%sts%numCulverts
++         structure_names(i) = trimexact(network%sts%struct(network%sts%culvertIndices(i))%id, strlen_netcdf)
++      end do
+@@ -1591,2 +1627,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      indices = [(network%sts%bridgeIndices(i), integer :: i=1, network%sts%numBridges)]
+-      structure_names = [(trimexact(network%sts%struct(indices(i))%id, strlen_netcdf), integer :: i=1, network%sts%numBridges)]
++      if (allocated(structure_names)) deallocate(structure_names)
++      allocate (structure_names(network%sts%numBridges))
++      do i = 1, network%sts%numBridges
++         structure_names(i) = trimexact(network%sts%struct(network%sts%bridgeIndices(i))%id, strlen_netcdf)
++      end do
+@@ -1595 +1634,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      structure_names = [(network%cmps%compound(i)%id, integer :: i=1, network%cmps%count)]
++      if (allocated(structure_names)) deallocate(structure_names)
++      allocate (structure_names(network%cmps%count))
++      do i = 1, network%cmps%count
++         structure_names(i) = network%cmps%compound(i)%id
++      end do
+@@ -1598 +1641,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      structure_names = [(longculverts(i)%id, integer :: i=1, nlongculverts)]
++      if (allocated(structure_names)) deallocate(structure_names)
++      allocate (structure_names(nlongculverts))
++      do i = 1, nlongculverts
++         structure_names(i) = longculverts(i)%id
++      end do
+@@ -1601 +1648,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      structure_names = [(cdam_ids(i), integer :: i=1, ncdamsg)]
++      if (allocated(structure_names)) deallocate(structure_names)
++      allocate (structure_names(ncdamsg))
++      do i = 1, ncdamsg
++         structure_names(i) = cdam_ids(i)
++      end do
+@@ -1604 +1655,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      structure_names = [(namobs(i), integer :: i=1, numobs + nummovobs)]
++      if (allocated(structure_names)) deallocate(structure_names)
++      allocate (structure_names(numobs + nummovobs))
++      do i = 1, numobs + nummovobs
++         structure_names(i) = namobs(i)
++      end do
+@@ -1607 +1662,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      structure_names = [(crs(i)%name, integer :: i=1, ncrs)]
++      if (allocated(structure_names)) deallocate(structure_names)
++      allocate (structure_names(ncrs))
++      do i = 1, ncrs
++         structure_names(i) = crs(i)%name
++      end do
+@@ -1610 +1669,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      structure_names = [(rug(i)%name, integer :: i=1, num_rugs)]
++      if (allocated(structure_names)) deallocate(structure_names)
++      allocate (structure_names(num_rugs))
++      do i = 1, num_rugs
++         structure_names(i) = rug(i)%name
++      end do
+@@ -1616 +1679,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-         structure_names = [(source_sinks%name(i), integer :: i=1, source_sinks%num_total)]
++         if (allocated(structure_names)) deallocate(structure_names)
++         allocate (structure_names(source_sinks%num_total))
++         do i = 1, source_sinks%num_total
++            structure_names(i) = source_sinks%name(i)
++         end do
+@@ -1618 +1684,0 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      ! structure_names = pack(source_sink_name, is_source_sink_real)
+@@ -1621 +1687,10 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      structure_names = [(bubblescreens(i)%id, integer :: i=1, size(bubblescreens))]
++      if (allocated(bubblescreens)) then
++         if (allocated(structure_names)) deallocate(structure_names)
++         allocate (structure_names(size(bubblescreens)))
++         do i = 1, size(bubblescreens)
++            structure_names(i) = bubblescreens(i)%id
++         end do
++      else
++         if (allocated(structure_names)) deallocate(structure_names)
++         allocate (structure_names(0))
++      end if
+@@ -1625,2 +1700,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-         indices = [(network%sts%gateIndices(i), integer :: i=1, ngategen)]
+-         structure_names = [(trimexact(network%sts%struct(network%sts%gateIndices(i))%id, strlen_netcdf), integer :: i=1, ngategen)]
++         if (allocated(structure_names)) deallocate(structure_names)
++         allocate (structure_names(ngategen))
++         do i = 1, ngategen
++            structure_names(i) = trimexact(network%sts%struct(network%sts%gateIndices(i))%id, strlen_netcdf)
++         end do
+@@ -1628,2 +1706,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-         indices = [(gate2cgen(i), integer :: i=1, ngategen)]
+-         structure_names = [(cgen_ids(indices(i)), integer :: i=1, ngategen)]
++         if (allocated(structure_names)) deallocate(structure_names)
++         allocate (structure_names(ngategen))
++         do i = 1, ngategen
++            structure_names(i) = cgen_ids(gate2cgen(i))
++         end do
+@@ -1631 +1711,0 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-
+@@ -1634 +1714,5 @@ subroutine unc_put_his_structure_static_vars(ncid)
+-      structure_names = [(lat_ids(i), integer :: i=1, numlatsg)]
++      if (allocated(structure_names)) deallocate(structure_names)
++      allocate (structure_names(numlatsg))
++      do i = 1, numlatsg
++         structure_names(i) = lat_ids(i)
++      end do
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/unstruc_netcdf.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/unstruc_netcdf.f90
+index 1e31d44e..10f65903 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/unstruc_netcdf.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/unstruc_netcdf.f90
+@@ -6688 +6688 @@ subroutine unc_write_map_filepointer(imapfile, tim, jaseparate) ! wrimap
+-                               ICECOVER_SEMTNER
++                               ICECOVER_NONE, ICECOVER_SEMTNER
+@@ -7986 +7986 @@ subroutine unc_write_map_filepointer(imapfile, tim, jaseparate) ! wrimap
+-         if (ja_icecover) then
++         if (ja_icecover /= ICECOVER_NONE) then
+@@ -9447 +9447 @@ subroutine unc_write_map_filepointer(imapfile, tim, jaseparate) ! wrimap
+-      if (ja_icecover) then
++      if (ja_icecover /= ICECOVER_NONE) then
+@@ -16522 +16522 @@ subroutine definencvar(ncid, idq, itype, idims, name, long_name, unit, namecoord
+-      type(ug_nc_attribute), optional, intent(in) :: extra_attributes(:) !< (optional) Set containing additional custom NetCDF attributes for this variable.
++      type(ug_nc_attribute), optional, intent(in), pointer :: extra_attributes(:) !< (optional) Set containing additional custom NetCDF attributes for this variable.
+@@ -16577,2 +16577,4 @@ subroutine definencvar(ncid, idq, itype, idims, name, long_name, unit, namecoord
+-         if (size(extra_attributes) > 0) then
+-            call check_netcdf_error(ncu_put_var_attset(ncid, idq, extra_attributes))
++         if (associated(extra_attributes)) then
++            if (size(extra_attributes) > 0) then
++               call check_netcdf_error(ncu_put_var_attset(ncid, idq, extra_attributes))
++            end if
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/wrwaq.F90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/wrwaq.F90
+index 776eb6b5..cab19587 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/wrwaq.F90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_io/wrwaq.F90
+@@ -58 +58 @@ function openwaqbinfile(filename) result(lun)
+-      open (newunit=lun, file=filename, form='binary', status='replace')
++      open (newunit=lun, file=filename, form='unformatted', access='stream', status='replace')
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/laterals.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/laterals.f90
+index e76accd3..cca41317 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/laterals.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/laterals.f90
+@@ -44,0 +45,2 @@ module m_laterals
++   public t_flow_parameter
++   public update_flow_parameter
+@@ -101 +103 @@ module m_laterals
+-   interface initialize_flow_parameter
++   interface
+@@ -111 +113 @@ end subroutine initialize_flow_parameter
+-   end interface initialize_flow_parameter
++   end interface
+@@ -113 +115 @@ end subroutine initialize_flow_parameter
+-   interface update_flow_parameter
++   interface
+@@ -117 +119 @@ end subroutine update_flow_parameter
+-   end interface update_flow_parameter
++   end interface
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/links_to_centers.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/links_to_centers.f90
+index 764716a6..e640f7d4 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/links_to_centers.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/links_to_centers.f90
+@@ -72 +72 @@ subroutine links_to_centers(vnod, vlin)
+-            !$OMP SIMD ASSERT
++            !$OMP SIMD
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/m_dambreak_breach_submodule.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/m_dambreak_breach_submodule.f90
+index c2431c2b..55baa532 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/m_dambreak_breach_submodule.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/m_dambreak_breach_submodule.f90
+@@ -31 +30,0 @@
+-   use precision, only: dp
+@@ -229 +227,0 @@ subroutine calculate_breach_growth_using_vdKnaap_model(dambreak, time, time_step
+-      import t_dambreak
+@@ -274 +271,0 @@ subroutine calculate_breach_growth_using_Verheij_vdKnaap_model(dambreak, time, t
+-      import t_dambreak
+@@ -341 +337,0 @@ subroutine calculate_breach_growth_using_tables(dambreak, time, time_step)
+-      import t_dambreak
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/setumod.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/setumod.f90
+index 948227db..98a0a3fa 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/setumod.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute/setumod.f90
+@@ -894 +894 @@ subroutine set_V_2D_default(jasfer3D)
+-         if (jasfer3D) then
++         if (jasfer3D /= 0) then
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute_transport/ini_transport.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute_transport/ini_transport.f90
+index d2511b4b..9a9d6783 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute_transport/ini_transport.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/compute_transport/ini_transport.f90
+@@ -259,2 +259,2 @@ subroutine ini_transport()
+-      ndeltasteps = 1
+-      jaupdatehorflux = 1
++      if (allocated(ndeltasteps)) ndeltasteps = 1
++      if (allocated(jaupdatehorflux)) jaupdatehorflux = 1
+@@ -264 +264 @@ subroutine ini_transport()
+-      jaupdateconst = 1
++      if (allocated(jaupdateconst)) jaupdateconst = 1
+@@ -268 +268 @@ subroutine ini_transport()
+-            noupdateconst = 0
++            if (allocated(noupdateconst)) noupdateconst = 0
+@@ -270,2 +270,2 @@ subroutine ini_transport()
+-               jaupdateconst(i) = 0
+-               noupdateconst(i) = 1
++               if (allocated(jaupdateconst)) jaupdateconst(i) = 0
++               if (allocated(noupdateconst)) noupdateconst(i) = 1
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/prepost/flow_init_structurecontrol_implementation.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/prepost/flow_init_structurecontrol_implementation.f90
+index 4f3cb841..ac2c3c62 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/prepost/flow_init_structurecontrol_implementation.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/prepost/flow_init_structurecontrol_implementation.f90
+@@ -32,0 +33 @@
++   use iso_c_binding, only: c_ptr, c_loc, c_f_pointer
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/prepost/set_model_boundingbox.F90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/prepost/set_model_boundingbox.F90
+index 9579b56d..b5db415c 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/prepost/set_model_boundingbox.F90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/prepost/set_model_boundingbox.F90
+@@ -67 +67 @@ function set_model_boundingbox() result(ierr)
+-      real(kind=dp), pointer :: lonn(:), latn(:)
++      real(kind=dp), pointer :: lonn(:) => null(), latn(:) => null()
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/fm_external_forcings.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/fm_external_forcings.f90
+index 5541cc7b..4308cd0b 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/fm_external_forcings.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/fm_external_forcings.f90
+@@ -139,0 +140,4 @@ end function sourcesink_parse_coordinates
++   public :: print_error_message, select_wave_variables_subgroup, &
++             addtimespacerelation_boundaries, ini_alloc_laterals, &
++             init_registered_items, quantity_pli_combination_is_registered, &
++             register_quantity_pli_combination
+@@ -2772 +2776 @@ subroutine finalize(iresult)
+-      use m_array_or_scalar, only: realloc
++      use m_alloc, only: realloc
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/fm_external_forcings_init.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/fm_external_forcings_init.f90
+index 82f77c31..4fe12fc0 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/fm_external_forcings_init.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/fm_external_forcings_init.f90
+@@ -31 +30,0 @@
+-   use precision_basics, only: dp
+@@ -647 +646 @@ subroutine read_lateral_discharge_definition(block_ptr, loc_id, base_dir, ilatty
+-      integer :: number_of_discharge_specifications, ierr
++      integer :: number_of_discharge_specifications, ierr, i
+@@ -667 +666 @@ subroutine read_lateral_discharge_definition(block_ptr, loc_id, base_dir, ilatty
+-      number_of_discharge_specifications = sum([(1, integer :: i=1, maximum_number_of_discharge_specifications)], [has_node_id, has_branch_id .or. has_chainage, has_num_coordinates .or. has_x_coordinates .or. has_y_coordinates, has_location_file])
++      number_of_discharge_specifications = sum([(1, i=1, maximum_number_of_discharge_specifications)], [has_node_id, has_branch_id .or. has_chainage, has_num_coordinates .or. has_x_coordinates .or. has_y_coordinates, has_location_file])
+@@ -1448 +1447 @@ function enable_quantity(quantity) result(success)
+-      if (success == .false.) then
++      if (.not. success) then
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/fm_external_forcings_update.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/fm_external_forcings_update.f90
+index 2408fc53..ef0a5b02 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/fm_external_forcings_update.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/fm_external_forcings_update.f90
+@@ -62 +62 @@
+-   use time_class, only: c_time, ecgetvalues
++   use time_class, only: c_time
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/nearfield.f90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/nearfield.f90
+index 84fc638d..00fd88e6 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/nearfield.f90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_kernel/timespace/nearfield.f90
+@@ -162,2 +162,2 @@ subroutine reset_nearfieldData()
+-      nf_entr_start = 0
+-      nf_entr_end = 0
++      if (allocated(nf_entr_start)) nf_entr_start = 0
++      if (allocated(nf_entr_end)) nf_entr_end = 0
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_utils/saadf.F90 b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_utils/saadf.F90
+index 4c193abe..cd9d7561 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_utils/saadf.F90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_kernel/src/dflowfm_utils/saadf.F90
+@@ -10860 +10860 @@ subroutine rndperm(n, iord, iseed)
+-      integer, external :: irand
++      real(dp) :: randval
+@@ -10869 +10869,2 @@ subroutine rndperm(n, iord, iseed)
+-         j = mod(irand(0), n) + 1
++         call random_number(randval)
++         j = int(randval * n) + 1
+diff --git a/src/engines_gpl/dflowfm/packages/dflowfm_lib/src/unstruc_bmi.F90 b/src/engines_gpl/dflowfm/packages/dflowfm_lib/src/unstruc_bmi.F90
+index d7cef56d..9a9e48cc 100644
+--- a/src/engines_gpl/dflowfm/packages/dflowfm_lib/src/unstruc_bmi.F90
++++ b/src/engines_gpl/dflowfm/packages/dflowfm_lib/src/unstruc_bmi.F90
+@@ -1492 +1492 @@ subroutine set_var(c_var_name, xptr) bind(C, name="set_var")
+-            read (threadsString, '(I)', iostat=ierr) md_numthreads
++            read (threadsString, '(I10)', iostat=ierr) md_numthreads
+diff --git a/src/third_party_open/f90tw/f90tw-main/CMakeLists.txt b/src/third_party_open/f90tw/f90tw-main/CMakeLists.txt
+index c7898aac..b15c75db 100644
+--- a/src/third_party_open/f90tw/f90tw-main/CMakeLists.txt
++++ b/src/third_party_open/f90tw/f90tw-main/CMakeLists.txt
+@@ -9 +9 @@ if(CMAKE_Fortran_COMPILER_ID STREQUAL "GNU")
+-    set(CMAKE_Fortran_FLAGS ${CMAKE_Fortran_FLAGS} "-ffree-line-length-none")
++    set(CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -ffree-line-length-none")
+diff --git a/src/tools_gpl/dfm_volume_tool/packages/dfm_volume_tool/src/dfm_volume_tool_main.F90 b/src/tools_gpl/dfm_volume_tool/packages/dfm_volume_tool/src/dfm_volume_tool_main.F90
+index 96b9719a..ff78520a 100644
+--- a/src/tools_gpl/dfm_volume_tool/packages/dfm_volume_tool/src/dfm_volume_tool_main.F90
++++ b/src/tools_gpl/dfm_volume_tool/packages/dfm_volume_tool/src/dfm_volume_tool_main.F90
+@@ -200 +200 @@ program dfm_volume_tool
+-   call c_f_pointer(xptr, shapearray)
++   call c_f_pointer(xptr, shapearray, [MAXDIMS])
+diff --git a/src/utils_gpl/flow1d/packages/flow1d_core/CMakeLists.txt b/src/utils_gpl/flow1d/packages/flow1d_core/CMakeLists.txt
+index f59b94fa..f2f16faf 100644
+--- a/src/utils_gpl/flow1d/packages/flow1d_core/CMakeLists.txt
++++ b/src/utils_gpl/flow1d/packages/flow1d_core/CMakeLists.txt
+@@ -13 +13,3 @@ add_library(${library_name} ${source_files}
+-add_subdirectory(test)
++if(NOT DELFT3D_SKIP_TESTS)
++    add_subdirectory(test)
++endif()
+diff --git a/src/utils_gpl/flow1d/packages/flow1d_core/src/structures.f90 b/src/utils_gpl/flow1d/packages/flow1d_core/src/structures.f90
+index 64437641..3ecf3817 100644
+--- a/src/utils_gpl/flow1d/packages/flow1d_core/src/structures.f90
++++ b/src/utils_gpl/flow1d/packages/flow1d_core/src/structures.f90
+@@ -472 +472 @@ pure function GetStrucType_from_string(string) result(istrtype)
+-      character(len=*), value :: string
++      character(len=999), value :: string
+diff --git a/src/utils_gpl/flow1d/packages/flow1d_io/CMakeLists.txt b/src/utils_gpl/flow1d/packages/flow1d_io/CMakeLists.txt
+index ee36d70b..cd0c2541 100644
+--- a/src/utils_gpl/flow1d/packages/flow1d_io/CMakeLists.txt
++++ b/src/utils_gpl/flow1d/packages/flow1d_io/CMakeLists.txt
+@@ -26 +26,3 @@ set_target_properties (${library_name} PROPERTIES FOLDER utils_gpl/flow1d_librar
+-add_subdirectory(test)
++if(NOT DELFT3D_SKIP_TESTS)
++    add_subdirectory(test)
++endif()
+diff --git a/src/utils_gpl/flow1d_implicit/flow1d_implicit/CMakeLists.txt b/src/utils_gpl/flow1d_implicit/flow1d_implicit/CMakeLists.txt
+index aa70cc47..23e64fc1 100644
+--- a/src/utils_gpl/flow1d_implicit/flow1d_implicit/CMakeLists.txt
++++ b/src/utils_gpl/flow1d_implicit/flow1d_implicit/CMakeLists.txt
+@@ -18,0 +19,2 @@ target_link_libraries(${library_name} ${oss_dependencies})
++target_compile_options(${library_name} PRIVATE -cpp)
++
+diff --git a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLHYPA.f90 b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLHYPA.f90
+index 250d04ea..c886eea9 100644
+--- a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLHYPA.f90
++++ b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLHYPA.f90
+@@ -275 +275 @@ subroutine FLHYPA(time   ,iter   ,nbran  ,ngrid  ,branch ,typcr  ,&
+-   &fm1dimp                                        ,&
++   &fm1dimp                                        &
+diff --git a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLMINMAX.f90 b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLMINMAX.f90
+index aa03cf02..36de366d 100644
+--- a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLMINMAX.f90
++++ b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLMINMAX.f90
+@@ -136 +136 @@ subroutine FLMINMAX (kode  ,ngrid ,istep ,nstep ,dt    ,itim  ,&
+-         open(lun , file = minmax , form = 'binary')
++         open(lun , file = minmax , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLOW.f90 b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLOW.f90
+index ffa6196f..6887bea0 100644
+--- a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLOW.f90
++++ b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLOW.f90
+@@ -510 +510 @@ subroutine sre_FLOW (time   ,dt1    ,steady ,iter   ,istep  ,itim,&
+-   &fm1dimp                                                ,&
++   &fm1dimp                                                &
+diff --git a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLOWIT.f90 b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLOWIT.f90
+index 888e2f0b..e33594d9 100644
+--- a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLOWIT.f90
++++ b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLOWIT.f90
+@@ -398 +398 @@ subroutine FLOWIT(g      ,istep  ,time   ,dt1    ,steady ,iter   ,&
+-   &fm1dimp                                            ,&
++   &fm1dimp                                            &
+diff --git a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLWRHI.f90 b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLWRHI.f90
+index 843213e4..1e24929f 100644
+--- a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLWRHI.f90
++++ b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/FLWRHI.f90
+@@ -204 +204 @@ subroutine flwrhi ( h2     , q2     , ngrid  , itim   , flwini ,&
+-            open(lun , file = flwmap , form = 'binary')
++            open(lun , file = flwmap , form='unformatted', access='stream')
+@@ -352 +352 @@ subroutine flwrhi ( h2     , q2     , ngrid  , itim   , flwini ,&
+-            open(lun , file = flwhis , form = 'binary')
++            open(lun , file = flwhis , form='unformatted', access='stream')
+@@ -512 +512 @@ subroutine flwrhi ( h2     , q2     , ngrid  , itim   , flwini ,&
+-            open(lun , file = fstrhs , form = 'binary')
++            open(lun , file = fstrhs , form='unformatted', access='stream')
+@@ -567 +567 @@ subroutine flwrhi ( h2     , q2     , ngrid  , itim   , flwini ,&
+-            open(lun , file = fqlths , form = 'binary')
++            open(lun , file = fqlths , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/GAREADHEAD.f90 b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/GAREADHEAD.f90
+index 56302c98..56e5f5ee 100644
+--- a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/GAREADHEAD.f90
++++ b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/GAREADHEAD.f90
+@@ -90 +90 @@ subroutine GAreadheader (lunhis  ,filnamhis ,nstepsim ,dtsim   ,&
+-   open(lunhis , file = filnamhis , form = 'binary')
++   open(lunhis , file = filnamhis , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/MOZOPENHS.f90 b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/MOZOPENHS.f90
+index b9912580..68e8a73e 100644
+--- a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/MOZOPENHS.f90
++++ b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/MOZOPENHS.f90
+@@ -16 +16 @@ SUBROUTINE MOZOPENHS (IN, NAME, IOPT)
+-      OPEN(IN, FILE=NAME, FORM='BINARY', STATUS='unknown')
++      OPEN(IN, FILE=NAME, form='unformatted', access='stream', STATUS='unknown')
+diff --git a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/SOFLOW_wrap.f90 b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/SOFLOW_wrap.f90
+index d3cff6e5..df4b687c 100644
+--- a/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/SOFLOW_wrap.f90
++++ b/src/utils_gpl/flow1d_implicit/flow1d_implicit/src/SOFLOW_wrap.f90
+@@ -303 +303 @@ subroutine SOFLOW_wrap(time1)
+-        &   f1dimppar                                 , &
++        &   f1dimppar                                  &
+diff --git a/src/utils_gpl/flow1d_implicit/grased/src/GSFRRHI.f90 b/src/utils_gpl/flow1d_implicit/grased/src/GSFRRHI.f90
+index a8c06984..2b2901a5 100644
+--- a/src/utils_gpl/flow1d_implicit/grased/src/GSFRRHI.f90
++++ b/src/utils_gpl/flow1d_implicit/grased/src/GSFRRHI.f90
+@@ -132 +132 @@ subroutine gsfrrhi (nfrcmap ,nfrctim ,ngrid  ,nunlay ,nfrac   ,&
+-            open(lun , file = gfrcmap , form = 'binary')
++            open(lun , file = gfrcmap , form='unformatted', access='stream')
+@@ -233 +233 @@ subroutine gsfrrhi (nfrcmap ,nfrctim ,ngrid  ,nunlay ,nfrac   ,&
+-            open(lun , file = gfrchis , form = 'binary')
++            open(lun , file = gfrchis , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/grased/src/GSWRHI.f90 b/src/utils_gpl/flow1d_implicit/grased/src/GSWRHI.f90
+index 0d476352..2590edaa 100644
+--- a/src/utils_gpl/flow1d_implicit/grased/src/GSWRHI.f90
++++ b/src/utils_gpl/flow1d_implicit/grased/src/GSWRHI.f90
+@@ -177 +177 @@ subroutine gswrhi (nseman ,nsemap ,nsetim ,ngrid ,nlayer ,ngrain ,&
+-            open(lun , file = gsedmap , form = 'binary')
++            open(lun , file = gsedmap , form='unformatted', access='stream')
+@@ -305 +305 @@ subroutine gswrhi (nseman ,nsemap ,nsetim ,ngrid ,nlayer ,ngrain ,&
+-            open(lun , file = gsedhis , form = 'binary')
++            open(lun , file = gsedhis , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/kalman/src/KAFHYH.f90 b/src/utils_gpl/flow1d_implicit/kalman/src/KAFHYH.f90
+index 402f69a7..4b2ab8ce 100644
+--- a/src/utils_gpl/flow1d_implicit/kalman/src/KAFHYH.f90
++++ b/src/utils_gpl/flow1d_implicit/kalman/src/KAFHYH.f90
+@@ -182 +182 @@ subroutine KAFHYH(nfhymn ,nkfhmp ,nkfhtm ,ngrid  ,&
+-               open(lun , file = fihmap , form = 'binary')
++               open(lun , file = fihmap , form='unformatted', access='stream')
+@@ -258 +258 @@ subroutine KAFHYH(nfhymn ,nkfhmp ,nkfhtm ,ngrid  ,&
+-               open(lun , file = fihhis , form = 'binary')
++               open(lun , file = fihhis , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/kalman/src/KAFPAH.f90 b/src/utils_gpl/flow1d_implicit/kalman/src/KAFPAH.f90
+index 6bed0539..b2d40d2b 100644
+--- a/src/utils_gpl/flow1d_implicit/kalman/src/KAFPAH.f90
++++ b/src/utils_gpl/flow1d_implicit/kalman/src/KAFPAH.f90
+@@ -172 +172 @@ subroutine KAFPAH(nfpamn ,nkfpmp ,nkfptm ,ngrid  ,&
+-               open(lun , file = fipmap , form = 'binary')
++               open(lun , file = fipmap , form='unformatted', access='stream')
+@@ -249 +249 @@ subroutine KAFPAH(nfpamn ,nkfpmp ,nkfptm ,ngrid  ,&
+-               open(lun , file = fiphis , form = 'binary')
++               open(lun , file = fiphis , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/kalman/src/KAFREH.f90 b/src/utils_gpl/flow1d_implicit/kalman/src/KAFREH.f90
+index f94794f5..84d8e573 100644
+--- a/src/utils_gpl/flow1d_implicit/kalman/src/KAFREH.f90
++++ b/src/utils_gpl/flow1d_implicit/kalman/src/KAFREH.f90
+@@ -169 +169 @@ subroutine KAFREH(nfremn ,nkfrmp ,nkfrtm ,nsamp  ,&
+-               open(lun , file = firmap , form = 'binary')
++               open(lun , file = firmap , form='unformatted', access='stream')
+@@ -243 +243 @@ subroutine KAFREH(nfremn ,nkfrmp ,nkfrtm ,nsamp  ,&
+-               open(lun , file = firhis , form = 'binary')
++               open(lun , file = firhis , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/kalman/src/KAPHYH.f90 b/src/utils_gpl/flow1d_implicit/kalman/src/KAPHYH.f90
+index 9e007558..3036f42a 100644
+--- a/src/utils_gpl/flow1d_implicit/kalman/src/KAPHYH.f90
++++ b/src/utils_gpl/flow1d_implicit/kalman/src/KAPHYH.f90
+@@ -162 +162 @@ subroutine KAPHYH(nphymn ,nkphmp ,nkphtm ,ngrid  ,&
+-            open(lun , file = prhmap , form = 'binary')
++            open(lun , file = prhmap , form='unformatted', access='stream')
+@@ -234 +234 @@ subroutine KAPHYH(nphymn ,nkphmp ,nkphtm ,ngrid  ,&
+-            open(lun , file = prhhis , form = 'binary')
++            open(lun , file = prhhis , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/kalman/src/KAPPAH.f90 b/src/utils_gpl/flow1d_implicit/kalman/src/KAPPAH.f90
+index d31e50f0..b371bccf 100644
+--- a/src/utils_gpl/flow1d_implicit/kalman/src/KAPPAH.f90
++++ b/src/utils_gpl/flow1d_implicit/kalman/src/KAPPAH.f90
+@@ -165 +165 @@ subroutine KAPPAH(nppamn ,nkppmp ,nkpptm ,ngrid  ,&
+-            open(lun , file = prpmap , form = 'binary')
++            open(lun , file = prpmap , form='unformatted', access='stream')
+@@ -236 +236 @@ subroutine KAPPAH(nppamn ,nkppmp ,nkpptm ,ngrid  ,&
+-            open(lun , file = prphis , form = 'binary')
++            open(lun , file = prphis , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/morpho/src/MOTRIN.f90 b/src/utils_gpl/flow1d_implicit/morpho/src/MOTRIN.f90
+index b97a7da4..7f3f1fab 100644
+--- a/src/utils_gpl/flow1d_implicit/morpho/src/MOTRIN.f90
++++ b/src/utils_gpl/flow1d_implicit/morpho/src/MOTRIN.f90
+@@ -156 +156 @@ subroutine MOTRIN (filnam)
+-      open ( lutr, file=traout, form='binary')
++      open ( lutr, file=traout, form='unformatted', access='stream')
+@@ -178 +178 @@ subroutine MOTRIN (filnam)
+-      open ( lutr, file=griout, form='binary')
++      open ( lutr, file=griout, form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/morpho/src/MOWRHH.f90 b/src/utils_gpl/flow1d_implicit/morpho/src/MOWRHH.f90
+index 32e42af1..f63fbefb 100644
+--- a/src/utils_gpl/flow1d_implicit/morpho/src/MOWRHH.f90
++++ b/src/utils_gpl/flow1d_implicit/morpho/src/MOWRHH.f90
+@@ -237 +237 @@ subroutine mowrhh( nmoman, nmomap, nmotim, ngrid , nbran , itim  ,&
+-            open ( unit = lun, file = mrpmap, form = 'binary',&
++            open ( unit = lun, file = mrpmap, form='unformatted', access='stream',&
+@@ -244 +244 @@ subroutine mowrhh( nmoman, nmomap, nmotim, ngrid , nbran , itim  ,&
+-            open(lun , file = mrpmap , form = 'binary')
++            open(lun , file = mrpmap , form='unformatted', access='stream')
+@@ -404 +404 @@ subroutine mowrhh( nmoman, nmomap, nmotim, ngrid , nbran , itim  ,&
+-            open ( unit = lun, file = mrphis, form = 'binary',&
++            open ( unit = lun, file = mrphis, form='unformatted', access='stream',&
+@@ -410 +410 @@ subroutine mowrhh( nmoman, nmomap, nmotim, ngrid , nbran , itim  ,&
+-            open(lun , file = mrphis , form = 'binary')
++            open(lun , file = mrphis , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/morpho/src/MOWRHM.f90 b/src/utils_gpl/flow1d_implicit/morpho/src/MOWRHM.f90
+index 9a97ee08..9a86523c 100644
+--- a/src/utils_gpl/flow1d_implicit/morpho/src/MOWRHM.f90
++++ b/src/utils_gpl/flow1d_implicit/morpho/src/MOWRHM.f90
+@@ -238 +238 @@ subroutine mowrhm( nmoman, nmomap, nmotim, ngrid , nbran , itim  ,&
+-            open ( unit = lun, file = mrpmap, form = 'binary',&
++            open ( unit = lun, file = mrpmap, form='unformatted', access='stream',&
+@@ -245 +245 @@ subroutine mowrhm( nmoman, nmomap, nmotim, ngrid , nbran , itim  ,&
+-            open(lun , file = mrpmap , form = 'binary')
++            open(lun , file = mrpmap , form='unformatted', access='stream')
+@@ -405 +405 @@ subroutine mowrhm( nmoman, nmomap, nmotim, ngrid , nbran , itim  ,&
+-            open ( unit = lun, file = mrphis, form = 'binary',&
++            open ( unit = lun, file = mrphis, form='unformatted', access='stream',&
+@@ -411 +411 @@ subroutine mowrhm( nmoman, nmomap, nmotim, ngrid , nbran , itim  ,&
+-            open(lun , file = mrphis , form = 'binary')
++            open(lun , file = mrphis , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/morpho/src/SEWRHI.f90 b/src/utils_gpl/flow1d_implicit/morpho/src/SEWRHI.f90
+index c15de7b9..294fcb15 100644
+--- a/src/utils_gpl/flow1d_implicit/morpho/src/SEWRHI.f90
++++ b/src/utils_gpl/flow1d_implicit/morpho/src/SEWRHI.f90
+@@ -162 +162 @@ subroutine sewrhi(nseman ,nsemap ,nsetim ,ngrid  ,nbran  ,nsedrd ,&
+-            open(lun , file = sdtmap , form = 'binary')
++            open(lun , file = sdtmap , form='unformatted', access='stream')
+@@ -264 +264 @@ subroutine sewrhi(nseman ,nsemap ,nsetim ,ngrid  ,nbran  ,nsedrd ,&
+-            open(lun , file = sdthis , form = 'binary')
++            open(lun , file = sdthis , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/salt/src/SAWRHI.f90 b/src/utils_gpl/flow1d_implicit/salt/src/SAWRHI.f90
+index e7045995..a35b89a8 100644
+--- a/src/utils_gpl/flow1d_implicit/salt/src/SAWRHI.f90
++++ b/src/utils_gpl/flow1d_implicit/salt/src/SAWRHI.f90
+@@ -154 +154 @@ subroutine sawrhi(nsaman ,nsamap ,nsatim ,ngrid  ,itim   ,istep  ,&
+-            open(lun , file = sltmap , form = 'binary')
++            open(lun , file = sltmap , form='unformatted', access='stream')
+@@ -226 +226 @@ subroutine sawrhi(nsaman ,nsamap ,nsatim ,ngrid  ,itim   ,istep  ,&
+-            open(lun , file = slthis , form = 'binary')
++            open(lun , file = slthis , form='unformatted', access='stream')
+diff --git a/src/utils_gpl/flow1d_implicit/watqual/src/WQFICR.f90 b/src/utils_gpl/flow1d_implicit/watqual/src/WQFICR.f90
+index c581a53d..b3a5473e 100644
+--- a/src/utils_gpl/flow1d_implicit/watqual/src/WQFICR.f90
++++ b/src/utils_gpl/flow1d_implicit/watqual/src/WQFICR.f90
+@@ -81 +81 @@ subroutine wqficr ( lu, filnam )
+-   open ( unit = lu, file = filnam, form = 'BINARY' )
++   open ( unit = lu, file = filnam, form='unformatted', access='stream' )
+diff --git a/src/utils_gpl/ice/packages/ice_data/src/icecover_module.f90 b/src/utils_gpl/ice/packages/ice_data/src/icecover_module.f90
+index 031e1589..d14340f4 100644
+--- a/src/utils_gpl/ice/packages/ice_data/src/icecover_module.f90
++++ b/src/utils_gpl/ice/packages/ice_data/src/icecover_module.f90
+@@ -285 +285 @@ function is_allocated_icecover(icecover) result(flag)
+-   integer :: flag !< logical flag for allocation
++   logical :: flag !< logical flag for allocation
+@@ -503 +503,5 @@ subroutine icecover_prepare_output(icecover, water_level, water_density, ag)
+-   ndx = size(icecover%ice_area_fraction)
++   if (associated(icecover%ice_area_fraction)) then
++      ndx = size(icecover%ice_area_fraction)
++   else
++      ndx = 0
++   end if
+diff --git a/src/utils_gpl/morphology/packages/morphology_io/src/rdmor.f90 b/src/utils_gpl/morphology/packages/morphology_io/src/rdmor.f90
+index d5608928..e08605aa 100644
+--- a/src/utils_gpl/morphology/packages/morphology_io/src/rdmor.f90
++++ b/src/utils_gpl/morphology/packages/morphology_io/src/rdmor.f90
+@@ -279 +279 @@ subroutine rdmor(lundia    ,error     ,filmor_in ,lsec      ,lsedtot   , &
+-            morpar%moroutput%unit_transport_conversion_factor(l) = 1.0_dp
++            morpar%moroutput%unit_transport_conversion_factor(l) = 1.0_fp
+diff --git a/src/utils_gpl/morphology/packages/morphology_kernel/CMakeLists.txt b/src/utils_gpl/morphology/packages/morphology_kernel/CMakeLists.txt
+index c5005198..89edba27 100644
+--- a/src/utils_gpl/morphology/packages/morphology_kernel/CMakeLists.txt
++++ b/src/utils_gpl/morphology/packages/morphology_kernel/CMakeLists.txt
+@@ -18 +18,3 @@ set_target_properties (${library_name} PROPERTIES FOLDER utils_gpl/morphology)
+-add_subdirectory(test)
+\ No newline at end of file
++if(NOT DELFT3D_SKIP_TESTS)
++    add_subdirectory(test)
++endif()
+\ No newline at end of file
+diff --git a/src/utils_lgpl/deltares_common/packages/deltares_common/CMakeLists.txt b/src/utils_lgpl/deltares_common/packages/deltares_common/CMakeLists.txt
+index fa64532d..aec722c0 100644
+--- a/src/utils_lgpl/deltares_common/packages/deltares_common/CMakeLists.txt
++++ b/src/utils_lgpl/deltares_common/packages/deltares_common/CMakeLists.txt
+@@ -78,0 +79 @@ set(gtest_path ${CMAKE_CURRENT_SOURCE_DIR}/../../gtest)
++if(NOT DELFT3D_SKIP_TESTS)
+@@ -88,0 +90 @@ f90twtest(test_deltares_common_gtest
++endif()
+diff --git a/src/utils_lgpl/deltares_common/packages/deltares_common/src/m_alloc.f90 b/src/utils_lgpl/deltares_common/packages/deltares_common/src/m_alloc.f90
+index d6b80b80..608fb870 100644
+--- a/src/utils_lgpl/deltares_common/packages/deltares_common/src/m_alloc.f90
++++ b/src/utils_lgpl/deltares_common/packages/deltares_common/src/m_alloc.f90
+@@ -32 +32 @@ module m_alloc
+-   use m_alloc_handwritten, only: realloc, reallocP, aerr, allocSize, reserve_sufficient_space
++   use m_alloc_handwritten, only: realloc, aerr, allocSize, reserve_sufficient_space
+diff --git a/src/utils_lgpl/deltares_common/packages/deltares_common/src/system_utils.F90 b/src/utils_lgpl/deltares_common/packages/deltares_common/src/system_utils.F90
+index 638eac0f..3ee756c3 100644
+--- a/src/utils_lgpl/deltares_common/packages/deltares_common/src/system_utils.F90
++++ b/src/utils_lgpl/deltares_common/packages/deltares_common/src/system_utils.F90
+@@ -39 +39 @@ module system_utils
+-#if (defined(__linux__))
++#if (defined(__linux__) || defined(__GFORTRAN__))
+@@ -107 +107 @@ end function readlink
+-#if (defined(__linux__))
++#if (defined(__linux__) || defined(__GFORTRAN__))
+diff --git a/src/utils_lgpl/deltares_common/packages/deltares_common/src/unit_utils.f90 b/src/utils_lgpl/deltares_common/packages/deltares_common/src/unit_utils.f90
+index ee188553..e854ab8f 100644
+--- a/src/utils_lgpl/deltares_common/packages/deltares_common/src/unit_utils.f90
++++ b/src/utils_lgpl/deltares_common/packages/deltares_common/src/unit_utils.f90
+@@ -76,2 +76,2 @@ subroutine set_available_units()
+-          t_unit_category('velocity', ['m/s', 'm s-1', 'ms-1', 'meter per second']), &
+-          t_unit_category('from_direction', ['degrees', 'deg', 'degree', 'degreen']) &
++          t_unit_category('velocity', [character(len=IdLen) :: 'm/s', 'm s-1', 'ms-1', 'meter per second']), &
++          t_unit_category('from_direction', [character(len=IdLen) :: 'degrees', 'deg', 'degree', 'degreen']) &
+diff --git a/src/utils_lgpl/io_netcdf/packages/io_netcdf/CMakeLists.txt b/src/utils_lgpl/io_netcdf/packages/io_netcdf/CMakeLists.txt
+index 23a55ffe..ef60eac4 100644
+--- a/src/utils_lgpl/io_netcdf/packages/io_netcdf/CMakeLists.txt
++++ b/src/utils_lgpl/io_netcdf/packages/io_netcdf/CMakeLists.txt
+@@ -50,0 +51 @@ string(TOUPPER ${CONFIGURATION_TYPE} configuration_type)
++if (NOT DELFT3D_SKIP_DLL)
+@@ -86,0 +88 @@ endif()
++endif()
+diff --git a/src/utils_lgpl/io_netcdf/packages/io_netcdf/src/netcdf_utils.F90 b/src/utils_lgpl/io_netcdf/packages/io_netcdf/src/netcdf_utils.F90
+index f6afb2c1..95c919da 100644
+--- a/src/utils_lgpl/io_netcdf/packages/io_netcdf/src/netcdf_utils.F90
++++ b/src/utils_lgpl/io_netcdf/packages/io_netcdf/src/netcdf_utils.F90
+@@ -92 +92 @@ module netcdf_utils
+-   type(ug_nc_attribute), pointer, dimension(:) :: atts          !< Buffered array with the nc_attribute elements
++   type(ug_nc_attribute), pointer, dimension(:) :: atts => null() !< Buffered array with the nc_attribute elements
+diff --git a/src/utils_lgpl/nefis/packages/nefis/CMakeLists.txt b/src/utils_lgpl/nefis/packages/nefis/CMakeLists.txt
+index 483908be..f3e98db6 100644
+--- a/src/utils_lgpl/nefis/packages/nefis/CMakeLists.txt
++++ b/src/utils_lgpl/nefis/packages/nefis/CMakeLists.txt
+@@ -30 +30,3 @@ set(library_name nefis)
+-add_subdirectory(test)
++if(NOT DELFT3D_SKIP_TESTS)
++    add_subdirectory(test)
++endif()

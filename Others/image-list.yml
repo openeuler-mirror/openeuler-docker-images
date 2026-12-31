@@ -239,3 +239,4 @@ images:
   openmpi: openmpi
   pandas: pandas
   openmm: openmm
+  delft3d: delft3d
