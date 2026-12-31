@@ -1,0 +1,89 @@
+name: leveldb
+category: database
+description: LevelDB 是 Google 开发的快速键值存储库，提供从字符串键到字符串值的有序映射。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  leveldb镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.23-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/leveldb/1.23/24.03-lts-sp4/Dockerfile) | leveldb 1.23 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/leveldb:{Tag}
+  ```
+
+usage: |
+  - 使用镜像内已安装的 LevelDB 库编译程序
+
+    将以下示例保存为 `leveldb_example.cpp`：
+
+    ```cpp
+    #include <cassert>
+    #include <string>
+    #include <leveldb/db.h>
+
+    int main() {
+        leveldb::DB* db;
+        leveldb::Options options;
+        options.create_if_missing = true;
+        leveldb::Status status = leveldb::DB::Open(options, "/tmp/testdb", &db);
+        assert(status.ok());
+
+        const std::string key = "hello";
+        const std::string value = "openEuler";
+        status = db->Put(leveldb::WriteOptions(), key, value);
+        assert(status.ok());
+
+        std::string result;
+        status = db->Get(leveldb::ReadOptions(), key, &result);
+        assert(status.ok() && result == value);
+
+        delete db;
+        return 0;
+    }
+    ```
+
+    在容器内编译并运行：
+
+    ```bash
+    docker run --rm -v $(pwd):/workspace openeuler/leveldb:{Tag} \
+        g++ -std=c++11 -O2 /workspace/leveldb_example.cpp -o /workspace/leveldb_example \
+        -lleveldb -lpthread
+    ```
+
+    ```bash
+    docker run --rm -v $(pwd):/workspace openeuler/leveldb:{Tag} /workspace/leveldb_example
+    ```
+
+  - 查看容器运行日志
+
+    ```bash
+    docker logs -f my-leveldb
+    ```
+
+  - 获取交互式 shell
+
+    ```bash
+    docker run -it --rm openeuler/leveldb:{Tag} bash
+    ```
+
+license: BSD-3-Clause license
+similar_packages:
+  - RocksDB: 由 LevelDB 分支发展而来的高性能嵌入式键值存储引擎。
+dependency:
+  - leveldb
+  - leveldb-devel
+  - gcc-c++
+
+homepage: https://github.com/google/leveldb
+upstream:
+  backend: GitHub
+  version_url: google/leveldb
+  version_scheme: RPM

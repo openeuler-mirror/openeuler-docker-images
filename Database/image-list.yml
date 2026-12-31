@@ -24,3 +24,4 @@ images:
   pggraph: pggraph
   pgvector: pgvector
   sqlite: sqlite
+  leveldb: leveldb
