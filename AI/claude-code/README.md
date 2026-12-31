@@ -11,6 +11,7 @@ The tag of each `claude-code` docker image is consist of the complete software s
 |    Tag   |  Currently  |     |
 |----------|-------------|------------------|
 |[2.1.20-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/claude-code/2.1.20/24.03-lts-sp3/Dockerfile)| Claude-Code:latest on openEuler 24.03-LTS-SP3 |
+|[2.1.20-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/claude-code/2.1.20/24.03-lts-sp5/Dockerfile)| Claude-Code:latest on openEuler 24.03-lts-sp5 |
 
 # Recommend local models
 * gpt-oss:20b
