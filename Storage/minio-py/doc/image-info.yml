@@ -1,0 +1,67 @@
+name: "minio-py"
+category: "storage"
+description: "MinIO Python Client SDK 提供用于访问任意 MinIO 对象存储或其他兼容 Amazon S3 服务的高级 API。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  minio-py镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[7.2.20-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/minio-py/7.2.20/24.03-lts-sp4/Dockerfile) | minio-py 7.2.20 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/minio-py:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/minio-py:{Tag}
+      ```
+    - 查看已安装的 minio-py 版本
+      ```bash
+      	docker run --rm openeuler/minio-py:{Tag} python3 -c "import minio; print(minio.__version__)"
+      ```
+    - 在当前目录创建 MinIO 客户端
+      ```bash
+      	docker run --rm -v "$PWD":/workspace -w /workspace openeuler/minio-py:{Tag} python3 -c "
+      	from minio import Minio
+      	client = Minio('play.min.io',
+      	    access_key='Q3AM3UQ867SPQQA43P2F',
+      	    secret_key='zuf+tfteSlswRu7BJ86wekitnifILbZam1KYY3TG',
+      	)
+      	print(client)
+      	"
+      ```
+    - 后台启动容器用于交互式使用
+      ```bash
+      	docker run -d --name my-minio-py openeuler/minio-py:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-minio-py
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-minio-py python3
+      ```
+license: "Apache-2.0"
+similar_packages: []
+dependency:
+  - "python3"
+  - "argon2-cffi"
+  - "certifi"
+  - "pycryptodome"
+  - "typing-extensions"
+  - "urllib3"
+homepage: "https://min.io/"
+upstream:
+  backend: GitHub
+  version_url: "minio/minio-py"
+  version_prefix: ""
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

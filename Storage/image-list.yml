@@ -21,3 +21,4 @@ images:
   reedsolomon: reedsolomon
   drbd-kernel: drbd-kernel
   fuse: fuse
+  minio-py: minio-py
