@@ -1,0 +1,100 @@
+name: vime
+category: ai
+description: Vime 是 vLLM 社区推出的面向大语言模型强化学习（RL）后训练框架，将 Megatron 训练后端与 vLLM-Ascend 推理 rollout 后端深度协同，支持昇腾 NPU 原生 HCCL 权重同步、NVRX 异步检查点与 torch-memory-saver 显存管理，提供面向昇腾 Atlas A3/A5 的开箱即用训推一体化环境。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  vime镜像的Tag由其版本信息、芯片型号和基础镜像版本信息组成，详细内容如下
+
+  | Tags | Currently | Architectures |
+  |--|--|--|
+  |[0.4.0-a3-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/vime/0.4.0-a3/24.03-lts-sp4/Dockerfile) | Vime 0.4.0 for Atlas A3 (`ascend910_9391`), CANN 9.2.1, openEuler 24.03-LTS-SP4 | arm64 |
+  |[0.4.0-a5-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/vime/0.4.0-a5/24.03-lts-sp4/Dockerfile) | Vime 0.4.0 for Atlas A5 (`ascend950dt_9582`), CANN 9.2.1, openEuler 24.03-LTS-SP4 | arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/vime:{Tag}
+  ```
+
+usage: |
+  用户可根据目标芯片型号（A3 / A5）选择对应的 `{Tag}`。
+
+  - 启动挂载昇腾 NPU 设备的容器（以 8 卡为例）
+    ```
+    docker run -dit \
+      --privileged \
+      --name vime-npu \
+      --net=host \
+      --shm-size=256g \
+      --device /dev/davinci0 \
+      --device /dev/davinci1 \
+      --device /dev/davinci2 \
+      --device /dev/davinci3 \
+      --device /dev/davinci4 \
+      --device /dev/davinci5 \
+      --device /dev/davinci6 \
+      --device /dev/davinci7 \
+      --device /dev/davinci_manager \
+      --device /dev/devmm_svm \
+      --device /dev/hisi_hdc \
+      -v /usr/local/dcmi:/usr/local/dcmi \
+      -v /usr/local/bin/npu-smi:/usr/local/bin/npu-smi \
+      -v /usr/local/Ascend/driver/lib64/:/usr/local/Ascend/driver/lib64/ \
+      -v /usr/local/Ascend/driver/version.info:/usr/local/Ascend/driver/version.info \
+      -v /usr/local/Ascend/driver/tools/hccn_tool:/usr/local/Ascend/driver/tools/hccn_tool \
+      -v /etc/ascend_install.info:/etc/ascend_install.info \
+      -v /etc/hccn.conf:/etc/hccn.conf \
+      -v /your/workspace:/workspace \
+      -v /your/cache:/root/.cache \
+      openeuler/vime:{Tag} bash
+    ```
+
+  - 进入容器并验证环境
+    ```
+    docker exec -it vime-npu bash
+    source /usr/local/Ascend/ascend-toolkit/set_env.sh
+    source /usr/local/Ascend/nnal/atb/set_env.sh
+    python3 -c 'import torch, torch_npu, vllm, vllm_ascend, vime, vllm_router, torch_memory_saver; print("NPU available:", torch.npu.is_available(), "count:", torch.npu.device_count())'
+    ```
+
+  - 运行内置 8 卡 Qwen3-4B GRPO 训练示例
+    ```
+    export MODEL_ROOT=/root/.cache/vime
+    mkdir -p "${MODEL_ROOT}/models" "${MODEL_ROOT}/datasets"
+    hf download Qwen/Qwen3-4B --local-dir "${MODEL_ROOT}/models/Qwen3-4B"
+    hf download --repo-type dataset zhuzilin/dapo-math-17k --local-dir "${MODEL_ROOT}/datasets/dapo-math-17k"
+    cd /root/vime
+    DATA_ROOT="${MODEL_ROOT}" bash scripts/run-qwen3-4B-npu.sh 2>&1 | tee /root/vime/train_qwen3_4b_vllm.log
+    ```
+
+    更多示例详见上游 [Vime NPU 教程](https://github.com/vllm-project/vime/blob/main/docs/zh/platform_support/npu_tutorial.md)。
+
+license: Apache-2.0 license
+similar_packages:
+  - name: vLLM-Ascend
+    description: vLLM-Ascend 是面向华为昇腾 NPU 的 vLLM 硬件插件，为 Vime 提供昇腾侧推理与 rollout 能力。
+    homepage: https://github.com/vllm-project/vllm-ascend
+  - name: verl
+    description: verl 是一个灵活高效的开源大语言模型强化学习训练框架。
+    homepage: https://github.com/volcengine/verl
+dependency:
+  - python3
+  - vllm
+  - vllm-ascend
+  - torch
+  - torch-npu
+  - ray
+  - transformers
+  - megatron-core
+
+homepage: https://github.com/vllm-project/vime
+upstream:
+  version_url: vllm-project/vime
+  backend: GitHub
+  version_scheme: RPM
+  version_filter: rc
+  version_prefix: v
