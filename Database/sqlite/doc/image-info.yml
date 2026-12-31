@@ -1,0 +1,67 @@
+name: sqlite
+category: database
+description: SQLite 是一个 C 语言库，实现了一个小型、快速、自包含、高可靠性、功能齐全的 SQL 数据库引擎。SQLite 是世界上使用最广泛的数据库引擎，内置于所有手机和大多数计算机中，并捆绑在人们每天使用的无数其他应用程序中。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  sqlite镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[3.55.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Database/sqlite/3.55.0/24.03-lts-sp4/Dockerfile) | sqlite 3.55.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/sqlite:{Tag}
+  ```
+
+usage: |
+  - 运行 `sqlite3` 命令行工具
+
+    ```
+    docker run -it --rm openeuler/sqlite:{Tag} sqlite3 /workspace/example.db
+    ```
+
+  - 直接执行 SQL 语句
+
+    ```
+    docker run --rm openeuler/sqlite:{Tag} sqlite3 :memory: "SELECT sqlite_version();"
+    ```
+
+  - 查看容器运行日志
+
+    ```
+    docker logs -f my-sqlite
+    ```
+
+  - 在运行中的容器内执行命令
+
+    ```
+    docker exec -it my-sqlite sqlite3 --version
+    ```
+
+  - 获取交互式 shell
+
+    ```
+    docker run -it --rm openeuler/sqlite:{Tag} bash
+    ```
+
+license: Public Domain
+similar_packages:
+  - MySQL: 一个开源的关系型数据库管理系统，采用客户端/服务器架构。
+  - PostgreSQL: 一个开源的对象关系型数据库管理系统，采用客户端/服务器架构。
+dependency:
+  - gcc
+  - make
+  - tcl
+
+homepage: https://sqlite.org/
+upstream:
+  backend: GitHub
+  version_url: sqlite/sqlite
+  version_prefix: version-
+  version_scheme: RPM
