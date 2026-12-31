@@ -263,3 +263,4 @@ images:
   fftw: fftw
   falcon: falcon
   benchmark: benchmark
+  apr: apr
