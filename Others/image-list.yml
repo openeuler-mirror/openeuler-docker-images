@@ -261,3 +261,4 @@ images:
   fmt: fmt
   flatbuffers: flatbuffers
   fftw: fftw
+  falcon: falcon
