@@ -198,3 +198,4 @@ images:
   bismark: bismark
   repeatmasker: repeatmasker
   sambamba: sambamba
+  svseq2: svseq2
