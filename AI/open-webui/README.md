@@ -16,6 +16,7 @@ The tag of each `open-webui` docker image is consist of the complete software st
 |[0.1.108-oe2203sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/open-webui/0.1.108/22.03-lts-sp4/Dockerfile)| open-webui 0.1.108 on openEuler 22.03-LTS-SP4 | amd64, arm64 |
 |[0.1.108-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/open-webui/0.1.108/24.03-lts-sp4/Dockerfile)| open-webui 0.1.108 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[0.1.108-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/open-webui/0.1.108/24.03-lts-sp1/Dockerfile)| open-webui 0.1.108 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
+|[0.1.108-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/open-webui/0.1.108/24.03-lts-sp5/Dockerfile)| open-webui 0.1.108 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` and `container startup options` based on their requirements.
