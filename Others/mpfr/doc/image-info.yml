@@ -1,0 +1,100 @@
+name: mpfr
+category: others
+description: GNU MPFR 是一个用于正确舍入的多精度浮点数计算的 C 语言库，基于 GMP 多精度库实现。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  mpfr镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[4.2.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/mpfr/4.2.2/24.03-lts-sp4/Dockerfile) | mpfr 4.2.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/mpfr:{Tag}
+  ```
+
+usage: |
+  - 查看已安装的MPFR库版本
+    ```
+    docker run --rm openeuler/mpfr:{Tag} pkg-config --modversion mpfr
+    ```
+
+  - 查看MPFR库的编译和链接参数
+    ```
+    docker run --rm openeuler/mpfr:{Tag} pkg-config --cflags --libs mpfr
+    ```
+
+  - 编译并运行使用MPFR的C程序
+
+    在当前目录创建`example.c`文件，内容如下：
+    ```
+    #include <stdio.h>
+    #include <mpfr.h>
+
+    int main(void)
+    {
+      mpfr_t a, b, c;
+      mpfr_init2(a, 256);
+      mpfr_init2(b, 256);
+      mpfr_init2(c, 256);
+      mpfr_set_ui(a, 2, MPFR_RNDN);
+      mpfr_sqrt(b, a, MPFR_RNDN);
+      mpfr_const_pi(c, MPFR_RNDN);
+      mpfr_printf("sqrt(2) = %.50Rf\n", b);
+      mpfr_printf("pi      = %.50Rf\n", c);
+      mpfr_clear(a);
+      mpfr_clear(b);
+      mpfr_clear(c);
+      return 0;
+    }
+    ```
+
+    在容器内使用pkg-config编译并运行：
+    ```
+    docker run --rm -v "$(pwd)":/work -w /work openeuler/mpfr:{Tag} \
+        sh -c 'gcc $(pkg-config --cflags mpfr) example.c -o example $(pkg-config --libs mpfr) && ./example'
+    ```
+
+    预期输出：
+    ```
+    sqrt(2) = 1.41421356237309504880168872420969807856967187537695
+    pi      = 3.14159265358979323846264338327950288419716939937511
+    ```
+
+  - 启动一个长期运行的容器用于探索
+    ```
+    docker run -d --name my-mpfr openeuler/mpfr:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs -f my-mpfr
+    ```
+
+  - 进入容器交互式Shell
+    ```
+    docker exec -it my-mpfr bash
+    ```
+
+license: LGPL-3.0-or-later
+similar_packages:
+  - GMP: GNU多精度算术库，MPFR基于其实现多精度浮点运算。
+  - MPC: GNU多精度复数算术库，基于MPFR和GMP构建。
+dependency:
+  - gmp
+  - gcc
+  - make
+
+homepage: https://www.mpfr.org/
+upstream:
+  backend: GNU project
+  version_url: https://ftp.gnu.org/gnu/mpfr/
+  version_prefix: mpfr-
+  version_filter: rc;candidate;alpha;beta
+  version_scheme: RPM
