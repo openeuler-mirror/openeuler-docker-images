@@ -1,0 +1,12 @@
+diff --git a/src/nco/nco_typ.h b/src/nco/nco_typ.h
+--- a/src/nco/nco_typ.h
++++ b/src/nco/nco_typ.h
+@@ -186,7 +186,7 @@
+ typedef uint16_t nco_bfloat16;
+ #endif
+ 
+-#if defined(__FLT16_MANT_DIG__)
++#if defined(__FLT16_MANT_DIG__) && !defined(__aarch64__)
+ #define NCO_HAVE_NATIVE_FLOAT16 1
+ typedef _Float16 nco_float16;
+ #else
