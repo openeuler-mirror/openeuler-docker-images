@@ -267,3 +267,4 @@ images:
   apache-ant: apache-ant
   zlib-ng: zlib-ng
   gmp: gmp
+  pigz: pigz
