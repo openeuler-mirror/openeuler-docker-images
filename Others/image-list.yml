@@ -235,3 +235,4 @@ images:
   scons: scons
   psutil: psutil
   proj: proj
+  orc: orc
