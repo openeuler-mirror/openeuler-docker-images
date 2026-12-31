@@ -1,5 +1,5 @@
 ARG BASE_IMAGE=openeulertest/vllm-ascend
-ARG BASE_IMAGE_TAG=0.32.0-bf07462-a3-oe2403sp4
+ARG BASE_IMAGE_TAG=0.32.0-bf07462-a3-oe2403sp4-aarch64
 ARG VERSION=0.4.0
 ARG RUST_IMAGE=docker.m.daocloud.io/library/rust
 ARG RUST_IMAGE_TAG=1.95-bookworm
