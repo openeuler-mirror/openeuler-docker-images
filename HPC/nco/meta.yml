@@ -2,3 +2,5 @@
   path: 5.4.0-alpha04/24.03-lts-sp4/Dockerfile
 5.4.3-oe2203sp4:
   path: 5.4.3/22.03-lts-sp4/Dockerfile
+5.4.3-oe2403sp3:
+  path: 5.4.3/24.03-lts-sp3/Dockerfile
