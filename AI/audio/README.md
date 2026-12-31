@@ -16,6 +16,7 @@ The tag of each torchaudio docker image is consist of the version of torchaudio 
 | Tags | Currently | Architectures |
 |--|--|--|
 |[2.11.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/audio/2.11.1/24.03-lts-sp4/Dockerfile) | torchaudio 2.11.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2.11.1-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/audio/2.11.1/24.03-lts-sp5/Dockerfile) | torchaudio 2.11.1 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 
