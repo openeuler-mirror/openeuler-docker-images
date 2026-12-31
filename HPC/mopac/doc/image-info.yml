@@ -12,6 +12,7 @@ tags: |
   | Tag | Currently | Architectures |
   |-----|-----------|---------------|
   |[23.2.6-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/mopac/23.2.6/24.03-lts-sp4/Dockerfile)| MOPAC 23.2.6 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+  |[23.3.0-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/mopac/23.3.0/24.03-lts-sp3/Dockerfile)| MOPAC 23.3.0 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 
 download: |
   拉取镜像到本地
