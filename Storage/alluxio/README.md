@@ -19,6 +19,7 @@ The tag of each `alluxio` docker image is consist of the version of `alluxio` an
 |----------|-------------|------------------|
 |[2.9.5-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/alluxio/2.9.5/24.03-lts-sp4/Dockerfile) | alluxio 2.9.5 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.9.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/alluxio/2.9.4/24.03-lts-sp4/Dockerfile) | alluxio 2.9.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2.9.6-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/alluxio/2.9.6/24.03-lts-sp4/Dockerfile) | alluxio 2.9.6 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.9.4-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/alluxio/2.9.4/24.03-lts-sp3/Dockerfile) | alluxio 2.9.4 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[2.9.4-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/alluxio/2.9.4/24.03-lts-sp2/Dockerfile) | alluxio 2.9.4 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
 |[2.9.4-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/alluxio/2.9.4/24.03-lts-sp1/Dockerfile)| Alluxio 2.9.4 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
