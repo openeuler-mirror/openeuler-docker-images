@@ -1,0 +1,127 @@
+name: "libopus"
+category: "others"
+description: "Opus 是用于互联网交互式语音和音频传输的编解码器。本镜像包含从源码构建的 libopus 共享库、头文件及 pkg-config 元数据。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  libopus镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.6.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/libopus/1.6.1/24.03-lts-sp4/Dockerfile) | libopus 1.6.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/libopus:{Tag}
+  ```
+usage: |
+  - 拉取镜像到本地
+    ```bash
+    docker pull openeuler/libopus:{Tag}
+    ```
+  - 启动交互式容器
+    ```bash
+    docker run -it --rm openeuler/libopus:{Tag} bash
+    ```
+  - 查看已安装的 libopus 版本
+    ```bash
+    docker run --rm openeuler/libopus:{Tag} pkg-config --modversion opus
+    ```
+  - 编译并运行使用 libopus 的 C 程序
+
+    在当前目录下创建 `example.c` 文件：
+
+    ```c
+    #include <stdio.h>
+    #include <string.h>
+    #include <opus.h>
+
+    int main(void)
+    {
+      int error;
+      OpusEncoder *enc = opus_encoder_create(48000, 1, OPUS_APPLICATION_AUDIO, &error);
+      if (enc == NULL || error != OPUS_OK)
+      {
+        fprintf(stderr, "encoder error: %s\n", opus_strerror(error));
+        return 1;
+      }
+
+      OpusDecoder *dec = opus_decoder_create(48000, 1, &error);
+      if (dec == NULL || error != OPUS_OK)
+      {
+        fprintf(stderr, "decoder error: %s\n", opus_strerror(error));
+        opus_encoder_destroy(enc);
+        return 2;
+      }
+
+      opus_int16 pcm[960];
+      memset(pcm, 0, sizeof(pcm));
+
+      unsigned char packet[4000];
+      opus_int32 len = opus_encode(enc, pcm, 960, packet, sizeof(packet));
+      if (len < 0)
+      {
+        fprintf(stderr, "encode error: %s\n", opus_strerror(len));
+        opus_decoder_destroy(dec);
+        opus_encoder_destroy(enc);
+        return 3;
+      }
+
+      opus_int16 decoded[960];
+      int samples = opus_decode(dec, packet, len, decoded, 960, 0);
+      if (samples < 0)
+      {
+        fprintf(stderr, "decode error: %s\n", opus_strerror(samples));
+        opus_decoder_destroy(dec);
+        opus_encoder_destroy(enc);
+        return 4;
+      }
+
+      printf("decoded=%d samples\n", samples);
+
+      opus_decoder_destroy(dec);
+      opus_encoder_destroy(enc);
+      return 0;
+    }
+    ```
+
+    在容器内使用 pkg-config 编译并运行：
+
+    ```bash
+    docker run --rm -v "$(pwd)":/work -w /work openeuler/libopus:{Tag} \
+        sh -c 'gcc $(pkg-config --cflags opus) example.c -o example $(pkg-config --libs opus) && ./example'
+    ```
+
+    预期输出：
+
+    ```
+    decoded=960 samples
+    ```
+
+  - 启动长期运行容器以便探索
+    ```bash
+    docker run -d --name my-libopus openeuler/libopus:{Tag} sleep infinity
+    ```
+  - 查看容器日志
+    ```bash
+    docker logs -f my-libopus
+    ```
+  - 进入容器交互式终端
+    ```bash
+    docker exec -it my-libopus bash
+    ```
+license: "BSD-3-Clause license"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "make"
+  - "pkgconf"
+homepage: "https://opus-codec.org/"
+upstream:
+  backend: GitHub
+  version_url: "xiph/opus"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
