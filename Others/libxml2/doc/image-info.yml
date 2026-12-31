@@ -1,0 +1,58 @@
+name: "libxml2"
+category: "others"
+description: "libxml2 是用 C 语言实现的 XML 工具包，最初为 GNOME 项目开发。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  libxml2镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[2.15.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/libxml2/2.15.4/24.03-lts-sp4/Dockerfile) | libxml2 2.15.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/libxml2:{Tag}
+  ```
+usage: |
+  - 拉取镜像到本地
+    ```bash
+    docker pull openeuler/libxml2:{Tag}
+    ```
+  - 检查已安装的 libxml2 库版本
+    ```bash
+    docker run --rm openeuler/libxml2:{Tag} pkg-config --modversion libxml2
+    ```
+  - 检查已安装的 xmllint 版本
+    ```bash
+    docker run --rm openeuler/libxml2:{Tag} xmllint --version
+    ```
+  - 使用 xmllint 解析 XML 字符串
+    ```bash
+    docker run --rm openeuler/libxml2:{Tag} sh -c 'echo "<root><item>hello</item></root>" | xmllint --noout --xpath "string(/root/item)" -'
+    ```
+  - 启动用于探索的长运行容器
+    ```bash
+    docker run -d --name my-libxml2 openeuler/libxml2:{Tag} sleep infinity
+    ```
+  - 查看容器运行日志
+    ```bash
+    docker logs -f my-libxml2
+    ```
+  - 进入容器交互式 shell
+    ```bash
+    docker exec -it my-libxml2 bash
+    ```
+license: "MIT license"
+similar_packages: []
+dependency:
+  - "pkgconf"
+homepage: "https://gitlab.gnome.org/GNOME/libxml2"
+upstream:
+  backend: GitHub
+  version_url: "gnome/libxml2"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

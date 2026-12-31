@@ -246,3 +246,4 @@ images:
   mpc: mpc
   metis: metis
   lzo: lzo
+  libxml2: libxml2
