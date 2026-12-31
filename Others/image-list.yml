@@ -268,3 +268,4 @@ images:
   zlib-ng: zlib-ng
   gmp: gmp
   pigz: pigz
+  openblas: openblas
