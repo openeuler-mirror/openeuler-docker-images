@@ -22,6 +22,7 @@ The tag of each `fastdfs` docker image is consist of the version of `fastdfs` an
 |[6.15.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/fastdfs/6.15.4/24.03-lts-sp4/Dockerfile) | fastdfs 6.15.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[6.15.4-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/fastdfs/6.15.4/24.03-lts-sp3/Dockerfile) | fastdfs 6.15.4 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[6.13.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/fastdfs/6.13.0/24.03-lts-sp1/Dockerfile) | fastdfs 6.13.0 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
+|[6.18.4-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/fastdfs/6.18.4/24.03-lts-sp1/Dockerfile) | fastdfs 6.18.4 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 | [6.12.3-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Storage/fastdfs/6.12.3/24.03-lts-sp1/Dockerfile) | FastDFS 6.12.3 on openEuler 24.03-LTS-SP1 | amd64, arm64  |
 
 # Usage
