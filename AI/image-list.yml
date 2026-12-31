@@ -121,7 +121,7 @@ images:
   retriever: opea/retriever
   retriever-redis: opea/retriever-redis
   searchqna: opea/searchqna
-  searchqna-ui: opea/searchqna-ui
+  searchqna-ui: searchqna-ui
   speecht5: opea/speecht5
   translation-ui: opea/translation-ui
   translation: opea/translation
