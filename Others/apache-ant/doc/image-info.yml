@@ -1,0 +1,55 @@
+name: apache-ant
+category: others
+description: Ant 是一个基于 Java 的构建工具。理论上它类似于“make”，但没有 make 的缺陷，并且具有纯 Java 代码的完整可移植性。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  apache-ant镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.10.18-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/apache-ant/1.10.18/24.03-lts-sp4/Dockerfile) | Apache Ant 1.10.18 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/apache-ant:{Tag}
+  ```
+
+usage: |
+  - 在当前目录中运行 Ant
+    ```
+    docker run --rm -v "$PWD":/workspace -w /workspace openeuler/apache-ant:{Tag}
+    ```
+
+  - 启动 Apache Ant 容器
+    ```
+    docker run -it --name my-ant --entrypoint /bin/bash openeuler/apache-ant:{Tag}
+    ```
+
+  - 查看容器运行日志
+    ```
+    docker logs -f my-ant
+    ```
+
+  - 进入交互式 shell
+    ```
+    docker exec -it my-ant /bin/bash
+    ```
+
+license: Apache-2.0
+similar_packages:
+  - N/A
+dependency:
+  - openjdk
+
+homepage: https://ant.apache.org/
+upstream:
+  backend: GitHub
+  version_url: apache/ant
+  version_prefix: rel/
+  version_filter: alpha;beta;rc;candidate
+  version_scheme: RPM
