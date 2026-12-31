@@ -245,3 +245,4 @@ images:
   mpfr: mpfr
   mpc: mpc
   metis: metis
+  lzo: lzo
