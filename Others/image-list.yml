@@ -232,3 +232,4 @@ images:
   tornado: tornado
   tinyxml2: tinyxml2
   sphinx: sphinx
+  scons: scons

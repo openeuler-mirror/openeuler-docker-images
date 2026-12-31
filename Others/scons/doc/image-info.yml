@@ -1,0 +1,73 @@
+name: scons
+category: others
+description: SCons 是一个开源的软件构建工具，通过判断哪些组件需要构建或重新构建并调用必要命令来编排软件（以及其他有形产物，如文档文件）的构建过程。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  scons镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[4.11.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/scons/4.11.1/24.03-lts-sp4/Dockerfile) | scons 4.11.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/scons:{Tag}
+  ```
+
+usage: |
+  用户可根据自身需求选择对应版本的 `{Tag}`。
+
+  - 拉取镜像
+
+    ```
+    docker pull openeuler/scons:{Tag}
+    ```
+
+  - 查看 SCons 版本
+
+    ```
+    docker run --rm openeuler/scons:{Tag} scons --version
+    ```
+
+  - 使用交互式Shell运行
+
+    ```
+    docker run -it --rm openeuler/scons:{Tag} bash
+    ```
+
+  - 启动长期运行容器以便探索
+
+    ```
+    docker run -d --name my-scons openeuler/scons:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+
+    ```
+    docker logs -f my-scons
+    ```
+
+  - 进入容器交互式终端
+
+    ```
+    docker exec -it my-scons bash
+    ```
+
+license: MIT
+similar_packages:
+  -
+
+dependency:
+  -
+
+homepage: https://scons.org
+upstream:
+  version_url: SCons/scons
+  backend: GitHub
+  version_prefix: ""
+  version_scheme: RPM
