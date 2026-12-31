@@ -255,3 +255,4 @@ images:
   isa-l: isa-l
   gzip: gzip
   gtest: gtest
+  gperftools: gperftools
