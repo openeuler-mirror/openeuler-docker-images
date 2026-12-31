@@ -19,6 +19,7 @@ The tag of each fastokens docker image is consist of the version of fastokens an
 | Tags | Currently | Architectures |
 |--|--|--|
 |[0.3.7-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/fastokens/0.3.7/24.03-lts-sp4/Dockerfile)| fastokens 0.3.7 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[0.3.7-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/fastokens/0.3.7/24.03-lts-sp5/Dockerfile)| fastokens 0.3.7 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 
