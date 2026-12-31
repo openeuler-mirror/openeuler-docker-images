@@ -1,0 +1,60 @@
+name: samtools
+category: hpc
+description: SAMtools 官方开发仓库，提供用于处理高通量测序数据的工具集，包括 SAM、BAM、CRAM 格式的读取、写入、编辑、索引、查看以及 mpileup 等命令。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  samtools镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.25-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/samtools/1.25/24.03-lts-sp4/Dockerfile)| SAMtools 1.25 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/samtools:{Tag}
+  ```
+
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 拉取 samtools 镜像
+    ```
+    docker pull openeuler/samtools:{Tag}
+    ```
+  - 启动容器进入 samtools 环境
+    ```
+    docker run -it --name my-samtools openeuler/samtools:{Tag}
+    ```
+  - 查看容器运行日志
+    ```
+    docker logs -f my-samtools
+    ```
+  - 在运行容器内执行 SAMtools 命令
+    ```
+    docker exec -it my-samtools samtools --version
+    ```
+
+license: MIT/Expat
+similar_packages:
+  - htslib: 提供高通量测序数据格式读写支持的 C 库。
+  - bcftools: 用于处理 VCF、BCF 文件以及变异检测的工具集，与 SAMtools 同属 SAMtools 项目。
+dependency:
+  - gcc
+  - make
+  - zlib-devel
+  - bzip2-devel
+  - xz-devel
+  - libcurl-devel
+  - openssl-devel
+  - ncurses-devel
+homepage: https://github.com/samtools/samtools
+upstream:
+  backend: GitHub
+  version_url: samtools/samtools
+  version_prefix:
+  version_filter:
+  version_scheme: RPM
