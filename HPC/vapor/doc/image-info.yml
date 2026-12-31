@@ -1,0 +1,62 @@
+name: vapor
+category: hpc
+description: VAPOR是一个用于从原始短读长测序数据中对流感样本进行分类的工具，用于下游生物信息学分析。VAPOR接收给定片段的全长序列fasta文件（> 20,000条）和一组reads，并尝试检索与样本毒株最接近的参考序列。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  vapor镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tags | Currently | Architectures |
+  |------|-----------|---------------|
+  |[1.0.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/vapor/1.0.3/24.03-lts-sp4/Dockerfile)| VAPOR 1.0.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/vapor:{Tag}
+  ```
+
+usage: |
+  - 拉取镜像
+
+    ```
+    docker pull openeuler/vapor:{Tag}
+    ```
+
+  - 启动 vapor 容器
+
+    ```
+    docker run -it --name my-vapor openeuler/vapor:{Tag}
+    ```
+    容器运行后，按照[VAPOR官方文档](https://github.com/connor-lab/vapor/)运行：
+    ```
+    vapor.py -fa HA_sequences.fa -fq reads_1.fq.gz reads_2.fq.gz
+    ```
+
+  - 查看容器日志
+
+    ```
+    docker logs my-vapor
+    ```
+
+  - 进入运行中的容器
+
+    ```
+    docker exec -it my-vapor bash
+    ```
+license: GPL-3.0
+similar_packages:
+  - N/A
+dependency:
+  - Python 3
+  - numpy >= 1.15.1
+homepage: https://github.com/connor-lab/vapor
+upstream:
+  backend: GitHub
+  version_url: connor-lab/vapor
+  version_prefix:
+  version_filter:
+  version_scheme: semantic
