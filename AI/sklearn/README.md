@@ -21,6 +21,7 @@ The tag of each scikit-learn docker image is consist of the version of scikit-le
 | Tags | Currently | Architectures |
 |--|--|--|
 |[1.10.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/sklearn/1.10.0/24.03-lts-sp4/Dockerfile)| scikit-learn 1.10.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.10.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/sklearn/1.10.0/24.03-lts-sp5/Dockerfile)| scikit-learn 1.10.0 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 
