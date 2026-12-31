@@ -27,6 +27,7 @@ The tag of each LMCache docker image consists of the LMCache version and the ver
 |[0.6.0-oe2403sp1](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/lmcache/0.6.0/24.03-lts-sp1/Dockerfile)| LMCache 0.5.6 (torch_npu 2.9.0.post8, CANN 9.1.0) on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 |[0.6.0-oe2403sp3](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/lmcache/0.6.0/24.03-lts-sp3/Dockerfile)| LMCache 0.5.6 (torch_npu 2.9.0.post8, CANN 9.1.0) on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[0.6.0-oe2203sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/lmcache/0.6.0/22.03-lts-sp4/Dockerfile)| LMCache 0.5.6 (torch_npu 2.9.0.post8, CANN 9.1.0) on openEuler 22.03-LTS-SP4 | amd64, arm64 |
+|[0.6.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/lmcache/0.6.0/24.03-lts-sp4/Dockerfile)| LMCache 0.5.6 (torch_npu 2.9.0.post8, CANN 9.1.0) on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 
