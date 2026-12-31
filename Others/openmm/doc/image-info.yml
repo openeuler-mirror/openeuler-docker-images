@@ -1,0 +1,65 @@
+name: openmm
+category: others
+description: OpenMM 是一个分子模拟工具包，既可作为运行模拟的独立应用，也可作为供用户代码调用的库。它通过自定义力与积分器提供极高的灵活性，并且开放、高性能（尤其是在近年 GPU 上），在同类模拟代码中独树一帜。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  openmm镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[8.6.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/openmm/8.6.1/24.03-lts-sp4/Dockerfile) | OpenMM 8.6.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/openmm:{Tag}
+  ```
+
+usage: |
+  - 拉取 `openeuler/openmm` 镜像
+    ```bash
+    docker pull openeuler/openmm:{Tag}
+    ```
+
+  - 查看已安装的 OpenMM 版本
+    ```bash
+    docker run --rm openeuler/openmm:{Tag} python3 -c "from openmm import Platform; print(Platform.getOpenMMVersion())"
+    ```
+
+  - 验证 OpenMM 安装
+    ```bash
+    docker run --rm openeuler/openmm:{Tag} python3 -m openmm.testInstallation
+    ```
+
+  - 启动 OpenMM 容器
+    ```bash
+    docker run -dit --name my-openmm openeuler/openmm:{Tag} bash
+    ```
+
+  - 查看容器运行日志
+    ```bash
+    docker logs -f my-openmm
+    ```
+
+  - 进入交互式 shell
+    ```bash
+    docker exec -it my-openmm /bin/bash
+    ```
+
+license: MIT AND LGPL-2.1-or-later
+similar_packages:
+  - N/A
+dependency:
+  - python3-numpy
+  - libstdc++
+homepage: https://openmm.org/
+upstream:
+  backend: GitHub
+  version_url: openmm/openmm
+  version_prefix: ""
+  version_filter: alpha;beta;rc;candidate;pre
+  version_scheme: RPM

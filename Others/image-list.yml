@@ -238,3 +238,4 @@ images:
   orc: orc
   openmpi: openmpi
   pandas: pandas
+  openmm: openmm
