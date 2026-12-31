@@ -241,3 +241,4 @@ images:
   openmm: openmm
   delft3d: delft3d
   openh264: openh264
+  mpi4py: mpi4py
