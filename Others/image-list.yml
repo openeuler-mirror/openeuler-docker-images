@@ -248,3 +248,4 @@ images:
   lzo: lzo
   libxml2: libxml2
   libopus: libopus
+  libevent: libevent
