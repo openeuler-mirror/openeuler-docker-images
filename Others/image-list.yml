@@ -265,3 +265,4 @@ images:
   benchmark: benchmark
   apr: apr
   apache-ant: apache-ant
+  zlib-ng: zlib-ng

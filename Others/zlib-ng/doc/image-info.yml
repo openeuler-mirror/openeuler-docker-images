@@ -1,0 +1,55 @@
+name: "zlib-ng"
+category: "others"
+description: "zlib-ng 是面向下一代系统的 zlib 数据压缩库，提供 zlib 兼容 API、现代化原生 API 以及可用的 CPU 指令集优化。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  zlib-ng镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  | [2.3.3-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/zlib-ng/2.3.3/24.03-lts-sp4/Dockerfile) | zlib-ng 2.3.3 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/zlib-ng:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/zlib-ng:{Tag}
+      ```
+    - 使用交互式 shell 运行
+      ```bash
+      	docker run -it --rm openeuler/zlib-ng:{Tag} bash
+      ```
+    - 使用已安装的 minigzip 工具压缩数据
+      ```bash
+      	docker run --rm openeuler/zlib-ng:{Tag} sh -c 'echo hello | minigzip | minigzip -d'
+      ```
+    - 启动常驻容器用于探索
+      ```bash
+      	docker run -d --name my-zlib-ng openeuler/zlib-ng:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-zlib-ng
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-zlib-ng bash
+      ```
+license: "Zlib license"
+similar_packages:
+  - minizip-ng: https://github.com/zlib-ng/minizip-ng
+dependency:
+  - gcc
+homepage: https://github.com/zlib-ng/zlib-ng
+upstream:
+  backend: GitHub
+  version_url: https://github.com/zlib-ng/zlib-ng
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
