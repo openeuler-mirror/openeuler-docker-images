@@ -18,6 +18,7 @@ The tag of each `playwright` docker image is consist of the version of `playwrig
 
 | Tag | Currently | Architectures |
 |-----|-----------|---------------|
+|[1.66.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/playwright/1.66.0/24.03-lts-sp4/Dockerfile) | Playwright 1.66.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.66.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/playwright/1.66.1/24.03-lts-sp4/Dockerfile) | Playwright 1.66.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
