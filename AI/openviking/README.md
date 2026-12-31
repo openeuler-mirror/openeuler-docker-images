@@ -22,6 +22,7 @@ The tag of each `openviking` docker image is consist of the version of `openviki
 |[0.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/openviking/0.6.0/24.03-lts-sp4/Dockerfile) | openviking 0.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[0.5.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/openviking/0.5.0/24.03-lts-sp4/Dockerfile) | openviking 0.5.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[0.5.9-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/openviking/0.5.9/24.03-lts-sp4/Dockerfile) | openviking 0.5.9 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[0.6.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/openviking/0.6.0/24.03-lts-sp5/Dockerfile) | openviking 0.6.0 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` based on their requirements.
