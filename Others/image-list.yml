@@ -233,3 +233,4 @@ images:
   tinyxml2: tinyxml2
   sphinx: sphinx
   scons: scons
+  psutil: psutil
