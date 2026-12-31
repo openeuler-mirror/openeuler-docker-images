@@ -23,6 +23,7 @@ The tag of each `memos` docker image is consist of the version of `memos` and th
 | Tags | Currently | Architectures |
 |--|--|--|
 | [2.0.36-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/memos/2.0.36/24.03-lts-sp4/Dockerfile) | MemOS 2.0.36 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+| [2.0.36-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/memos/2.0.36/24.03-lts-sp5/Dockerfile) | MemOS 2.0.36 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 
