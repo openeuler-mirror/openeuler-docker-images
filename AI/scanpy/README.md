@@ -21,6 +21,7 @@ The tag of each scanpy docker image is consist of the version of scanpy and the 
 | Tags | Currently | Architectures |
 |--|--|--|
 |[1.13.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/scanpy/1.13.1/24.03-lts-sp4/Dockerfile)| scanpy 1.13.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.13.1-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/scanpy/1.13.1/24.03-lts-sp5/Dockerfile)| scanpy 1.13.1 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 
