@@ -21,6 +21,7 @@ The tag of each LMCache-Ascend docker image is consist of the version of LMCache
 | Tags | Currently | Architectures |
 |--|--|--|
 |[0.5.9-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/lmcache-ascend/0.5.9/24.03-lts-sp4/Dockerfile)| LMCache-Ascend 0.5.9 (LMCache 0.5.6, vLLM-Ascend 0.23.0, CANN 9.1.0) on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[0.5.9-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/lmcache-ascend/0.5.9/24.03-lts-sp5/Dockerfile)| LMCache-Ascend 0.5.9 (LMCache 0.5.6, vLLM-Ascend 0.23.0, CANN 9.1.0) on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 
