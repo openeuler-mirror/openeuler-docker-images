@@ -20,6 +20,7 @@ The tag of each storm docker image is consist of the version of storm and the ve
 |[3.1.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/storm/3.1.0/24.03-lts-sp4/Dockerfile) | storm 3.1.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.8.2-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/storm/2.8.2/24.03-lts-sp4/Dockerfile) | storm 2.8.2 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.8.2-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/storm/2.8.2/24.03-lts-sp2/Dockerfile) | storm 2.8.2 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
+|[2.8.2-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/storm/2.8.2/24.03-lts-sp1/Dockerfile) | storm 2.8.2 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 |[2.8.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/storm/2.8.0/24.03-lts-sp1/Dockerfile)| Storm 2.8.0 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
 
 # Usage
