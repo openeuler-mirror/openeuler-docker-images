@@ -254,3 +254,4 @@ images:
   lapack: lapack
   isa-l: isa-l
   gzip: gzip
+  gtest: gtest

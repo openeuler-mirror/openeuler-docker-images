@@ -1,0 +1,73 @@
+name: "gtest"
+category: "others"
+description: "GoogleTest 是 Google 的 C++ 测试框架。该仓库是原 GoogleTest 和 GoogleMock 项目的合并，两者关系密切，因此一起维护和发布。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  gtest镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.18.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/gtest/1.18.0/24.03-lts-sp4/Dockerfile) | gtest 1.18.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/gtest:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/gtest:{Tag}
+      ```
+    - 使用交互式Shell运行
+      ```bash
+      	docker run -it --rm openeuler/gtest:{Tag} bash
+      ```
+    - 示例：编译并运行一个最小的 GoogleTest 程序
+
+      创建包含 `example_test.cc` 的目录：
+
+      ```cpp
+      	#include <gtest/gtest.h>
+
+      	TEST(ExampleTest, ArithmeticWorks) {
+      	  EXPECT_EQ(6 * 7, 42);
+      	}
+      ```
+
+      在容器内编译并运行：
+
+      ```bash
+      	docker run --rm -v "$(pwd)":/work -w /work openeuler/gtest:{Tag} \
+      	  bash -c "g++ -std=c++17 example_test.cc -lgtest -lgtest_main -pthread -o example_test && ./example_test"
+      ```
+    - 启动常驻容器用于探索
+      ```bash
+      	docker run -d --name my-gtest openeuler/gtest:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-gtest
+      ```
+    - 进入运行中容器的交互式 shell
+      ```bash
+      	docker exec -it my-gtest /bin/bash
+      ```
+license: "BSD-3-Clause license"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "gcc-c++"
+  - "make"
+  - "cmake"
+  - "pkgconf"
+homepage: "https://google.github.io/googletest/"
+upstream:
+  backend: GitHub
+  version_url: "google/googletest"
+  version_prefix: "v"
+  version_filter: rc;beta;alpha;candidate;pre
+  version_scheme: RPM
