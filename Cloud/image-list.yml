@@ -55,3 +55,4 @@ images:
   firecracker: firecracker
   accelerated-container-image: accelerated-container-image
   playwright: playwright
+  kvm: kvm
