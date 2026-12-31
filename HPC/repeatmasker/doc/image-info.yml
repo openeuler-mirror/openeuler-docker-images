@@ -1,0 +1,63 @@
+name: repeatmasker
+category: hpc
+description: RepeatMasker 是一个用于筛查 DNA 序列中散在重复序列和低复杂度 DNA 序列的程序。程序输出包含对查询序列中重复序列的详细注释，以及将所有注释重复序列屏蔽后的查询序列副本（默认替换为 N）。RepeatMasker 通过 RMBlast、crossmatch、NHMMER 或 ABBLAST 等序列比对程序执行序列比较。
+environment: |
+  本应用在Docker环境中运行,安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  repeatmasker镜像的Tag由其版本信息和基础镜像版本信息组成,详细内容如下
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[4.2.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/repeatmasker/4.2.4/24.03-lts-sp4/Dockerfile) | RepeatMasker 4.2.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/repeatmasker:{Tag}
+  ```
+usage: |
+  - 确保已安装 Docker 环境。
+  - 从 DockerHub 获取 RepeatMasker 镜像:
+    ```
+    docker pull openeuler/repeatmasker:{Tag}
+    ```
+  - 启动容器进入 RepeatMasker 环境:
+    ```
+    docker run -it --name my-repeatmasker openeuler/repeatmasker:{Tag}
+    ```
+  - 查看运行中容器的日志:
+    ```
+    docker logs my-repeatmasker
+    ```
+  - 在运行中的容器内打开交互式 shell:
+    ```
+    docker exec -it my-repeatmasker bash
+    ```
+  - 在容器内验证安装:
+    ```
+    RepeatMasker -v
+    ```
+  - 使用自定义重复序列库屏蔽查询序列中的重复序列:
+    ```
+    RepeatMasker -lib mylib.fa query.fa
+    ```
+license: OSL-2.1
+similar_packages:
+  - FamDB: Dfam 转座子数据库的管理与下载工具
+  - Dfam: 开放的转座子 DNA 序列与 profile HMM 数据库
+  - HMMER: 基于 profile HMM 的序列搜索工具，可作为 RepeatMasker 的搜索后端
+dependency:
+  - Perl
+  - Python 3
+  - h5py
+  - TRF
+  - RMBlast
+homepage: https://www.repeatmasker.org/
+upstream:
+  backend: custom
+  version_url: https://www.repeatmasker.org/RepeatMasker/
+  version_prefix:
+  version_filter:
+  version_scheme: RPM
+  regex: RepeatMasker-(\d+\.\d+\.\d+)\.tar\.gz
