@@ -236,3 +236,4 @@ images:
   psutil: psutil
   proj: proj
   orc: orc
+  openmpi: openmpi

@@ -1,0 +1,61 @@
+name: openmpi
+category: others
+description: Open MPI 项目是消息传递接口（MPI）规范的开源实现，由学术、研究和行业合作伙伴组成的联盟开发和维护。Open MPI 因此能够结合高性能计算领域各方的专业知识、技术和资源，构建最优秀的 MPI 库。Open MPI 为系统与软件供应商、应用开发者和计算机科学研究人员提供优势。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  openmpi镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[5.0.11-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/openmpi/5.0.11/24.03-lts-sp4/Dockerfile)| Open MPI 5.0.11 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/openmpi:{Tag}
+  ```
+
+usage: |
+  - 启动容器
+    ```
+    docker run -dit --name my-openmpi openeuler/openmpi:{Tag} bash
+    ```
+
+  - 查看容器日志
+    ```
+    docker logs my-openmpi
+    ```
+
+  - 进入正在运行的容器
+    ```
+    docker exec -it my-openmpi bash
+    ```
+
+  - 验证 Open MPI 安装
+    ```
+    mpirun --version
+    ```
+
+  - 启动 MPI 应用
+    ```
+    mpirun -n 2 mpi-hello-world
+    ```
+
+license: BSD-3-Clause
+similar_packages:
+  -
+dependency:
+  - gcc
+  - gcc-c++
+  - make
+homepage: https://github.com/open-mpi/ompi
+upstream:
+  backend: GitHub
+  version_url: open-mpi/ompi
+  version_prefix: v
+  version_filter: rc
+  version_scheme: RPM
