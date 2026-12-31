@@ -192,3 +192,4 @@ images:
   samtools: samtools
   seqwish: seqwish
   seqkit: seqkit
+  samblaster: samblaster
