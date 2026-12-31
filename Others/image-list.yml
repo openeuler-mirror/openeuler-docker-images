@@ -250,3 +250,4 @@ images:
   libopus: libopus
   libevent: libevent
   libdrm: libdrm
+  libavif: libavif
