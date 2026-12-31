@@ -202,3 +202,4 @@ images:
   tencentdb-agent-memory: tencentdb-agent-memory
   audio: audio
   numpy: numpy
+  vime: vime
