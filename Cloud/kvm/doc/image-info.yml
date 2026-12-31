@@ -1,0 +1,74 @@
+name: "kvm"
+category: "cloud"
+description: "KVM（Kernel-based Virtual Machine）是 Linux 内核中的虚拟化子系统，本镜像基于 KVM 上游源码构建，提供内核源码树、编译产物与 kvm_stat 工具。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  kvm镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[7.2.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/kvm/7.2.1/24.03-lts-sp4/Dockerfile) | KVM 7.2.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/kvm:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/kvm:{Tag}
+      ```
+    - 启动容器
+      ```bash
+      	docker run -d --name my-kvm openeuler/kvm:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-kvm
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-kvm bash
+      ```
+    - 查看 KVM 内核源码树与编译产物
+      ```bash
+      	cd /opt/kvm-7.2.1
+      	make kernelversion
+      	file vmlinux
+      ```
+    - 查看 kvm_stat 工具帮助
+      ```bash
+      	docker exec -it my-kvm kvm_stat --help
+      ```
+license: "GPL-2.0 license"
+similar_packages: []
+dependency:
+  - gcc
+  - make
+  - binutils
+  - bc
+  - bison
+  - flex
+  - openssl
+  - openssl-devel
+  - elfutils-libelf-devel
+  - perl
+  - gawk
+  - git
+  - patch
+  - diffutils
+  - findutils
+  - tar
+  - gzip
+  - bzip2
+  - xz
+  - cpio
+homepage: "https://www.kernel.org"
+upstream:
+  backend: custom
+  version_url: "https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git"
+  version_scheme: RPM
