@@ -21,6 +21,7 @@ The tag of each `agentmoss` docker image is consist of the version of `agentmoss
 | Tags | Currently | Architectures |
 |--|--|--|
 | [0.8.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/agentmoss/0.8.0/24.03-lts-sp4/Dockerfile) | AgentMoss 0.8.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+| [0.8.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/agentmoss/0.8.0/24.03-lts-sp5/Dockerfile) | AgentMoss 0.8.0 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 
