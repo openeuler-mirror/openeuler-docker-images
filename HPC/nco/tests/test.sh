@@ -1,5 +1,5 @@
 #!/bin/bash
-set -euo pipefail
+set -uo pipefail
 
 : "${EXPECTED_VERSION:?EXPECTED_VERSION is required}"
 
@@ -46,6 +46,8 @@ test_core_function() {
     local workdir in_cdl in_nc att_nc sq_nc output out_norm val rc=0
 
     workdir="$(mktemp -d)"
+
+    trap 'rm -rf "${workdir}"' EXIT
     in_cdl="${workdir}/tst.cdl"
     in_nc="${workdir}/in.nc"
     att_nc="${workdir}/att.nc"
