@@ -258,3 +258,4 @@ images:
   gperftools: gperftools
   gdb: gdb
   geos: geos
+  fmt: fmt
