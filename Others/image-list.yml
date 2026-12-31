@@ -253,3 +253,4 @@ images:
   libavif: libavif
   lapack: lapack
   isa-l: isa-l
+  gzip: gzip
