@@ -20,6 +20,7 @@ The tag of each `ONNX` docker image is consist of the complete software stack ve
 |[1.23.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/onnx/1.23.0/24.03-lts-sp4/Dockerfile) | onnx 1.23.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.18.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/onnx/1.18.0/24.03-lts-sp4/Dockerfile)| ONNX 1.18.0 on openEuler 24.03-LTS | amd64, arm64 |
 |[1.18.0-oe2403lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/onnx/1.18.0/24.03-lts/Dockerfile)| ONNX 1.18.0 on openEuler 24.03-LTS | amd64, arm64 |
+|[1.23.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/onnx/1.23.0/24.03-lts-sp5/Dockerfile) | onnx 1.23.0 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 1. Ensure that you have Docker installed, or are using Docker for Linux containers if on Windows.
