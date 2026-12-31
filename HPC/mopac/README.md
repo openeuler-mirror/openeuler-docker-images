@@ -18,6 +18,7 @@ The tag of each `mopac` docker image is consist of the version of `mopac` and th
 |-----|-----------|---------------|
 |[23.2.6-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/mopac/23.2.6/24.03-lts-sp4/Dockerfile)| MOPAC 23.2.6 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[23.3.0-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/mopac/23.3.0/24.03-lts-sp3/Dockerfile)| MOPAC 23.3.0 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
+|[23.3.0-oe2203sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/mopac/23.3.0/22.03-lts-sp4/Dockerfile)| MOPAC 23.3.0 on openEuler 22.03-LTS-SP4 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` and `container startup options` based on their requirements.
