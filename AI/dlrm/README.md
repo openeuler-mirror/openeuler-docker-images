@@ -17,6 +17,7 @@ The tag of each dlrm docker image is consist of the version of dlrm and the vers
 |--|--|--|
 |[1.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/dlrm/1.0/24.03-lts-sp4/Dockerfile)| Dlrm 1.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.0-oe2203sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/dlrm/1.0/22.03-lts-sp3/Dockerfile)| Dlrm 1.0 on openEuler 22.03-LTS-SP3 | amd64, arm64 |
+|[1.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/dlrm/1.0/24.03-lts-sp5/Dockerfile)| Dlrm 1.0 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Build reference
 
