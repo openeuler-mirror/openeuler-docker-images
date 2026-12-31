@@ -23,7 +23,8 @@ RUN curl -fSL --connect-timeout 30 --retry 2 \
     mkdir -p /tmp/nco-src && \
     tar xzf /tmp/nco.tar.gz -C /tmp/nco-src --strip-components=1 && \
     cd /tmp/nco-src && \
-    ./configure --prefix=/usr/local --disable-udunits && \
+    CPPFLAGS="$( [ "$(uname -m)" = "aarch64" ] && echo -U__FLT16_MANT_DIG__ || true )" \
+      ./configure --prefix=/usr/local --disable-udunits && \
     make -j$(nproc) && \
     make install && \
     cd / && \
