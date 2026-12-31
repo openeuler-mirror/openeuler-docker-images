@@ -9,7 +9,7 @@
 
 EXPECTED_APP_VERSION=""
 case "${EXPECTED_VERSION}" in
-    0.8.0) EXPECTED_APP_VERSION="0.17.51" ;;
+    0.8.0|1.0.0) EXPECTED_APP_VERSION="0.17.51" ;;
     *)
         printf 'FAIL: no pinned internal AgentMoss version mapping for expected release <%s>\n' \
             "${EXPECTED_VERSION}" >&2
@@ -217,7 +217,7 @@ if data.get("version") != expected_version:
     )
 if data.get("port") != expected_port:
     raise SystemExit(
-        f"health port mismatch: expected={expected_port} actual={data.get('port')!r}"
+        f"health port mismatch: expected={expected_port!r} actual={data.get('port')!r}"
     )
 if not isinstance(data.get("instance"), str):
     raise SystemExit("health instance field missing or not a string")
