@@ -1,0 +1,80 @@
+name: "benchmark"
+category: "others"
+description: "Google Benchmark 是一个用于对代码片段进行基准测试的 C++ 库，使用方式类似单元测试。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  benchmark镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[1.10.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/benchmark/1.10.0/24.03-lts-sp4/Dockerfile) | Google Benchmark 1.10.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/benchmark:{Tag}
+  ```
+usage: |
+  - 使用交互式Shell运行
+    ```
+    docker run -it --rm --name my-benchmark openeuler/benchmark:{Tag} bash
+    ```
+  - 示例：编译并运行一个最小基准测试
+
+    创建名为 `mybenchmark.cc` 的文件：
+    ```cpp
+    #include <benchmark/benchmark.h>
+
+    static void BM_StringCreation(benchmark::State& state) {
+      for (auto _ : state)
+        std::string empty_string;
+    }
+    BENCHMARK(BM_StringCreation);
+
+    static void BM_StringCopy(benchmark::State& state) {
+      std::string x = "hello";
+      for (auto _ : state)
+        std::string copy(x);
+    }
+    BENCHMARK(BM_StringCopy);
+
+    BENCHMARK_MAIN();
+    ```
+  - 在容器内编译基准测试
+    ```
+    docker run --rm -v "$(pwd)":/work -w /work openeuler/benchmark:{Tag} \
+      g++ mybenchmark.cc -std=c++17 -lbenchmark -lpthread -o mybenchmark
+    ```
+  - 运行基准测试
+    ```
+    docker run --rm -v "$(pwd)":/work -w /work openeuler/benchmark:{Tag} ./mybenchmark
+    ```
+  - 启动一个长期运行的容器
+    ```
+    docker run -d --name my-benchmark openeuler/benchmark:{Tag} sleep infinity
+    ```
+  - 查看容器运行日志
+    ```
+    docker logs -f my-benchmark
+    ```
+  - 进入运行中的容器交互式Shell
+    ```
+    docker exec -it my-benchmark /bin/bash
+    ```
+license: "Apache-2.0 license"
+similar_packages: []
+dependency:
+  - "gcc"
+  - "gcc-c++"
+  - "make"
+  - "cmake"
+homepage: "https://github.com/google/benchmark"
+upstream:
+  backend: GitHub
+  version_url: "google/benchmark"
+  version_prefix: "v"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM
