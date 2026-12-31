@@ -230,3 +230,4 @@ images:
   substrate: substrate
   zeromq: zeromq
   tornado: tornado
+  tinyxml2: tinyxml2
