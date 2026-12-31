@@ -1,0 +1,75 @@
+name: expat
+category: others
+description: Expat 是一个用 C99 编写的 XML 1.0（第四版）解析库，由 James Clark 于 1997 年发起。Expat 是流式 XML 解析器，意味着在开始解析前需要向解析器注册处理程序，当解析器在文档中发现相关结构时会调用这些处理程序，例如开始标签。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  expat镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[2.11.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/expat/2.11.0/24.03-lts-sp4/Dockerfile) | expat 2.11.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/expat:{Tag}
+  ```
+
+usage: |
+  - 以交互式Shell运行容器
+
+    通过交互式 Shell 启动容器，使用 Expat 和 `xmlwf` 工具。
+    ```bash
+    docker run -it --rm openeuler/expat:{Tag} bash
+    ```
+
+  - 查看已安装的 Expat 版本
+
+    ```bash
+    xmlwf -v
+    ```
+
+  - 使用 `xmlwf` 解析 XML 文件
+
+    ```bash
+    xmlwf sample.xml
+    ```
+
+  - 启动一个长期运行的容器用于探索
+
+    ```bash
+    docker run -d --name my-expat openeuler/expat:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+
+    ```bash
+    docker logs -f my-expat
+    ```
+
+  - 在运行中的容器内执行命令
+
+    ```bash
+    docker exec -it my-expat xmlwf -v
+    ```
+
+license: MIT license
+similar_packages:
+  - N/A
+dependency:
+  - gcc
+  - gcc-c++
+  - make
+  - pkg-config
+
+homepage: https://libexpat.github.io/
+upstream:
+  backend: GitHub
+  version_url: libexpat/libexpat
+  version_prefix: "R_"
+  version_filter: alpha;rc;candidate;beta;pre
+  version_scheme: RPM

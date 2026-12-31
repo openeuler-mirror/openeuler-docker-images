@@ -267,3 +267,4 @@ images:
   openblas: openblas
   openssl: openssl
   obspy: obspy
+  expat: expat
