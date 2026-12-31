@@ -237,3 +237,4 @@ images:
   proj: proj
   orc: orc
   openmpi: openmpi
+  pandas: pandas
