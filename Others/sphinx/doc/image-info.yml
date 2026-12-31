@@ -1,0 +1,59 @@
+name: "sphinx"
+category: "others"
+description: "Sphinx 是一个易于创建智能且美观的文档的工具，使用 reStructuredText 作为标记语言，支持 HTML、PDF、纯文本、EPUB、TeX、手册页等多种输出格式。"
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  sphinx镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下：
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[9.2.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/sphinx/9.2.0/24.03-lts-sp4/Dockerfile) | Sphinx 9.2.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/sphinx:{Tag}
+  ```
+usage: |
+    - 拉取镜像到本地
+      ```bash
+      	docker pull openeuler/sphinx:{Tag}
+      ```
+    - 查看已安装的 Sphinx 版本
+      ```bash
+      	docker run --rm openeuler/sphinx:{Tag} sphinx-build --version
+      ```
+    - 在当前目录创建文档源码目录
+      ```bash
+      	docker run --rm -it -v "$PWD":/workspace -w /workspace openeuler/sphinx:{Tag} sphinx-quickstart
+      ```
+    - 构建 HTML 文档
+      ```bash
+      	docker run --rm -v "$PWD":/workspace -w /workspace openeuler/sphinx:{Tag} sphinx-build -M html . _build
+      ```
+    - 启动常驻容器用于探索
+      ```bash
+      	docker run -d --name my-sphinx openeuler/sphinx:{Tag} sleep infinity
+      ```
+    - 查看容器运行日志
+      ```bash
+      	docker logs -f my-sphinx
+      ```
+    - 进入容器交互式 shell
+      ```bash
+      	docker exec -it my-sphinx bash
+      ```
+license: "BSD-2-Clause"
+similar_packages: []
+dependency:
+  - "python3"
+homepage: "https://www.sphinx-doc.org/"
+upstream:
+  backend: GitHub
+  version_url: "sphinx-doc/sphinx"
+  version_prefix: "v"
+  version_filter: alpha;beta;rc;dev
+  version_scheme: RPM

@@ -231,3 +231,4 @@ images:
   zeromq: zeromq
   tornado: tornado
   tinyxml2: tinyxml2
+  sphinx: sphinx
