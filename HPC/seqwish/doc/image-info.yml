@@ -1,0 +1,63 @@
+name: seqwish
+category: hpc
+description: seqwish 实现了从序列间两两比对到变异图的 lossless 转换，该变异图编码了输入序列及其比对关系。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  seqwish镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[0.7.12-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/seqwish/0.7.12/24.03-lts-sp4/Dockerfile)| seqwish 0.7.12 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/seqwish:{Tag}
+  ```
+
+usage: |
+  - 拉取镜像到本地
+    ```bash
+    docker pull openeuler/seqwish:{Tag}
+    ```
+  - 启动容器验证 seqwish 版本
+    ```bash
+    docker run --rm openeuler/seqwish:{Tag} seqwish --version
+    ```
+  - 在挂载的工作目录中根据序列和比对结果构建变异图
+    ```bash
+    docker run --rm -v $PWD:/workspace -w /workspace openeuler/seqwish:{Tag} seqwish -s sequences.fa -p alignments.paf -g output.gfa
+    ```
+  - 查看运行中容器的日志
+    ```bash
+    docker logs <container>
+    ```
+  - 在运行中的容器内打开交互式shell
+    ```bash
+    docker exec -it <container> bash
+    ```
+
+license: MIT license
+similar_packages:
+  - vg: 用于构建、操作和分析变异图的工具集
+  - GCSA2: 基于变异图的索引与比对工具
+  - GBWT: 用于存储和索引单倍型路径的数据结构
+  - wfmash: 基于 PAF 输出的序列比对工具
+  - minimap2: 用于长读长和基因组序列比对的工具
+dependency:
+  - gcc
+  - rust
+  - cargo
+  - git
+  - zlib-devel
+homepage: https://github.com/pangenome/seqwish
+upstream:
+  backend: GitHub
+  version_url: pangenome/seqwish
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
