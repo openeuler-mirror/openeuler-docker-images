@@ -266,3 +266,4 @@ images:
   apr: apr
   apache-ant: apache-ant
   zlib-ng: zlib-ng
+  gmp: gmp
