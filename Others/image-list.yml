@@ -257,3 +257,4 @@ images:
   gtest: gtest
   gperftools: gperftools
   gdb: gdb
+  geos: geos

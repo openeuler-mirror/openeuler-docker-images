@@ -1,0 +1,109 @@
+name: geos
+category: others
+description: GEOS 是一个用于对二维矢量几何执行操作的 C++ 库，主要移植自 JTS Topology Suite Java 库，为 PostGIS、Shapely、R 的 sf 包等提供几何算法。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  geos镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[3.15.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/geos/3.15.1/24.03-lts-sp4/Dockerfile) | GEOS 3.15.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/geos:{Tag}
+  ```
+
+usage: |
+  - 使用交互式Shell运行
+
+    启动一个带交互式Shell的容器，使用GEOS编译并运行自己的代码。
+    ```
+    docker run -it --rm --name my-geos openeuler/geos:{Tag} bash
+    ```
+
+  - 示例代码
+
+    geos_hello_world.c
+    ```
+    #include <stdio.h>
+    #include <stdarg.h>
+    #include <geos_c.h>
+
+    static void geos_msg_handler(const char* fmt, ...)
+    {
+        va_list ap;
+        va_start(ap, fmt);
+        vprintf(fmt, ap);
+        va_end(ap);
+    }
+
+    int main()
+    {
+        initGEOS(geos_msg_handler, geos_msg_handler);
+        GEOSWKTReader* reader = GEOSWKTReader_create();
+        GEOSGeometry* geom = GEOSWKTReader_read(reader, "POINT(1 1)");
+        GEOSWKTWriter* writer = GEOSWKTWriter_create();
+        char* wkt = GEOSWKTWriter_write(writer, geom);
+        printf("Geometry: %s\n", wkt);
+        GEOSWKTReader_destroy(reader);
+        GEOSWKTWriter_destroy(writer);
+        GEOSGeom_destroy(geom);
+        GEOSFree(wkt);
+        finishGEOS();
+        return 0;
+    }
+    ```
+
+  - 编译指令
+
+    使用geos-config报告的编译器和链接器参数编译程序：
+    ```
+    cc geos_hello_world.c -o geos_hello_world $(geos-config --cflags --ldflags) -lgeos_c
+    ```
+
+  - 运行程序
+
+    ```
+    ./geos_hello_world
+    ```
+
+    预期输出:
+    ```
+    Geometry: POINT (1 1)
+    ```
+
+  - 查看容器运行日志
+
+    ```
+    docker logs -f my-geos
+    ```
+
+  - 在运行中的容器内获取交互式Shell
+
+    ```
+    docker exec -it my-geos /bin/bash
+    ```
+
+license: LGPL-2.1
+similar_packages:
+  - JTS Topology Suite: 一个 Java 空间几何运算库，GEOS 主要移植自该项目
+  - PostGIS: PostgreSQL 的空间数据库扩展，使用 GEOS 提供的几何算法
+  - Shapely: 一个用于操作和分析平面几何对象的 Python 包，基于 GEOS
+dependency:
+  - gcc-c++
+  - cmake
+  - make
+
+homepage: https://libgeos.org/
+upstream:
+  backend: GitHub
+  version_url: libgeos/geos
+  version_prefix:
+  version_filter: alpha;rc;candidate;beta;dev;pre
+  version_scheme: RPM
