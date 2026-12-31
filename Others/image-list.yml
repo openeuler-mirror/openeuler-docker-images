@@ -234,3 +234,4 @@ images:
   sphinx: sphinx
   scons: scons
   psutil: psutil
+  proj: proj

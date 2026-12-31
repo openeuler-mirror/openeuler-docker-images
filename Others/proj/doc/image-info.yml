@@ -1,0 +1,74 @@
+name: proj
+category: others
+description: PROJ 是一个通用的坐标转换软件，用于将坐标从一个坐标参考系统（CRS）转换到另一个坐标参考系统，包括地图投影和大地测量转换。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  proj镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  |    Tag   |  Currently  |   Architectures  |
+  |----------|-------------|------------------|
+  |[9.9.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Others/proj/9.9.1/24.03-lts-sp4/Dockerfile) | PROJ 9.9.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/proj:{Tag}
+  ```
+
+usage: |
+  - 拉取 openeuler/proj 镜像
+
+    ```
+    docker pull openeuler/proj:{Tag}
+    ```
+
+  - 将坐标从 WGS 84 转换到 UTM Zone 31N
+
+    ```
+    echo "45N 2E" | docker run --rm -i openeuler/proj:{Tag} cs2cs EPSG:4326 EPSG:32631
+    ```
+
+  - 查询 CRS 信息
+
+    ```
+    docker run --rm openeuler/proj:{Tag} projinfo EPSG:4326
+    ```
+
+  - 启动常驻容器用于探索
+
+    ```
+    docker run -d --name my-proj openeuler/proj:{Tag} sleep infinity
+    ```
+
+  - 查看容器日志
+
+    ```
+    docker logs -f my-proj
+    ```
+
+  - 获取运行中容器的交互式 Shell
+
+    ```
+    docker exec -it my-proj bash
+    ```
+
+license: MIT
+similar_packages:
+  - N/A
+dependency:
+  - sqlite
+  - libtiff
+  - libcurl
+  - ca-certificates
+
+homepage: https://proj.org/
+upstream:
+  backend: GitHub
+  version_url: OSGeo/PROJ
+  version_prefix: ""
+  version_filter: alpha;beta;rc;candidate
+  version_scheme: RPM
