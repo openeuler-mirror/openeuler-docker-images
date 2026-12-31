@@ -1,0 +1,64 @@
+name: psi4
+category: hpc
+description: Psi4 是一套开源的第一性原理量子化学程序，用于高效、高精度地模拟分子性质，可在多核机器上处理超过 2500 个基函数的计算。其计算密集型部分使用 C++ 编写，通过 Pybind11 将众多 C++ 类导出到 Python，并配有灵活的 Python 驱动程序。
+environment: |
+  本应用在Docker环境中运行，安装Docker执行如下命令
+  ```
+  yum install -y docker
+  ```
+tags: |
+  psi4镜像的Tag由其版本信息和基础镜像版本信息组成，详细内容如下
+
+  | Tag | Currently | Architectures |
+  |-----|-----------|---------------|
+  |[1.11-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/HPC/psi4/1.11/24.03-lts-sp4/Dockerfile)| psi4 1.11 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+
+download: |
+  拉取镜像到本地
+  ```
+  docker pull openeuler/psi4:{Tag}
+  ```
+
+usage: |
+  - 启动一个交互式容器
+
+    ```bash
+    docker run -it --name my-psi4 openeuler/psi4:{Tag}
+    ```
+
+  - 从当前目录运行 Psi4 输入文件
+
+    ```bash
+    docker run --rm -v "$PWD":/workspace openeuler/psi4:{Tag} psi4 -i input.dat -o output.dat
+    ```
+
+  - 查看运行中容器的日志
+
+    ```bash
+    docker logs -f my-psi4
+    ```
+
+  - 在运行中的容器内打开交互式 shell
+
+    ```bash
+    docker exec -it my-psi4 bash
+    ```
+
+license: LGPL-3.0
+similar_packages:
+  - Psi4NumPy: 基于 Psi4 的量子化学数值方法与参考实现
+  - Psi3: Psi4 的前代开源量子化学软件包
+dependency:
+  - conda
+  - python
+  - numpy
+  - scipy
+  - mkl
+
+homepage: https://psicode.org/
+upstream:
+  backend: GitHub
+  version_url: psi4/psi4
+  version_prefix: v
+  version_filter:
+  version_scheme: semantic
