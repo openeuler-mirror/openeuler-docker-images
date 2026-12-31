@@ -19,6 +19,7 @@ The tag of each `cubesandbox` docker image is consist of the version of `cubesan
 |    Tag   |  Currently  |   Architectures  |
 |----------|-------------|------------------|
 |[20261216.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/cubesandbox/20261216.1/24.03-lts-sp4/Dockerfile) | cubesandbox 20261216.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[20261216.1-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/cubesandbox/20261216.1/24.03-lts-sp5/Dockerfile) | cubesandbox 20261216.1 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` based on their requirements.
