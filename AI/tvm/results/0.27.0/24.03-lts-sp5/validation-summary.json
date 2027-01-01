@@ -1,0 +1,16 @@
+{
+  "architectures": [
+    "x86_64",
+    "aarch64"
+  ],
+  "checks": [
+    "native_build",
+    "os_identity",
+    "runtime_test"
+  ],
+  "schema_version": 1,
+  "status": "passed",
+  "task_id": "oe-upgrade-c16b0c52a1dbb5a3",
+  "task_key": "c16b0c52a1dbb5a3",
+  "validated_run_id": "53067702132"
+}
