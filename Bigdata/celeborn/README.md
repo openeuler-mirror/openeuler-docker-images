@@ -19,6 +19,7 @@ The tag of each celeborn docker image is consist of the version of celeborn and 
 |[0.7.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/celeborn/0.7.0/24.03-lts-sp4/Dockerfile) | celeborn 0.7.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[0.6.3-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Bigdata/celeborn/0.6.3/24.03-lts-sp4/Dockerfile) | celeborn 0.6.3 on openEuler 24.03-lts-sp4 | amd64, arm64 |
 |[0.6.3-oe2403sp3](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Bigdata/celeborn/0.6.3/24.03-lts-sp3/Dockerfile) | celeborn 0.6.3 on openEuler 24.03-lts-sp3 | amd64, arm64 |
+|[0.7.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/celeborn/0.7.0/24.03-lts-sp5/Dockerfile) | celeborn 0.7.0 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 
 # Usage
