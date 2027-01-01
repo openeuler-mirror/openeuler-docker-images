@@ -18,6 +18,7 @@ The tag of each hive docker image is consist of the version of hive and the vers
 |--|--|--|
 |[4.2.1-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/hive/4.2.1/24.03-lts-sp4/Dockerfile) | hive 4.2.1 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[4.0.1-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/hive/4.0.1/24.03-lts-sp1/Dockerfile)| Apache hive 4.0.1 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
+|[4.2.1-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/hive/4.2.1/24.03-lts-sp5/Dockerfile) | hive 4.2.1 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 Start a hive instance by following command:
