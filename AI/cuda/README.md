@@ -21,6 +21,7 @@ The tag of each `cuda` docker image is consist of the complete software stack ve
 |[13.0.0-oe2403lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/cuda/13.0.0/24.03-lts/Dockerfile)| CUDA 13.0.0 on openEuler 24.03-LTS | arm64,amd64 |
 |[13.0.0-python3.10-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/cuda/13.0.0-python3.10/24.03-lts-sp4/Dockerfile)| CUDA 13.0.0 with Python 3.10 on openEuler 24.03-LTS | arm64,amd64 |
 |[13.0.0-python3.10-oe2403lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/cuda/13.0.0-python3.10/24.03-lts/Dockerfile)| CUDA 13.0.0 with Python 3.10 on openEuler 24.03-LTS | arm64,amd64 |
+|[13.0.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/cuda/13.0.0/24.03-lts-sp5/Dockerfile)| CUDA 13.0.0 on openEuler 24.03-lts-sp5 | arm64,amd64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` and `container startup options` based on their requirements.
