@@ -50,6 +50,27 @@ except Exception as exc:
 PY
 }
 
+json_field() {
+    local field="$1"
+
+    python3 -c '
+import json
+import sys
+
+try:
+    data = json.load(sys.stdin)
+except Exception:
+    sys.exit(1)
+value = data.get(sys.argv[1])
+if value is None:
+    sys.exit(1)
+if isinstance(value, bool):
+    print("true" if value else "false")
+else:
+    print(value, end="")
+' "${field}"
+}
+
 test_version() {
     local output rc
 
@@ -113,7 +134,9 @@ start_server() {
 }
 
 test_auth_guard() {
-    python3 - "${PORT}" <<'PY'
+    local status
+
+    status="$(python3 - "${PORT}" <<'PY'
 import sys
 import urllib.error
 import urllib.request
@@ -124,82 +147,89 @@ req = urllib.request.Request(url, method="GET")
 req.add_header("X-API-Key", "definitely-wrong-token")
 try:
     with urllib.request.urlopen(req, timeout=10) as resp:
-        sys.stderr.write(f"FAIL: invalid API key accepted with HTTP {resp.status}\n")
-        sys.exit(1)
+        print(resp.status)
 except urllib.error.HTTPError as exc:
-    if exc.code != 401:
-        sys.stderr.write(f"FAIL: expected HTTP 401 for invalid API key, got {exc.code}\n")
-        sys.exit(1)
+    print(exc.code)
 except Exception as exc:
-    sys.stderr.write(f"FAIL: auth check request error: {exc}\n")
-    sys.exit(1)
-
-print("PASS: invalid API key rejected with HTTP 401")
+    sys.stderr.write(f"request error: {exc}\n")
+    print("000")
 PY
+)"
+
+    if [[ "${status}" != "401" ]]; then
+        printf 'FAIL: expected HTTP 401 for invalid API key, got %s\n' "${status}" >&2
+        return 1
+    fi
+
+    printf 'PASS: invalid API key rejected with HTTP 401\n'
 }
 
 test_data_path() {
-    python3 - "${PORT}" "${AUTH_TOKEN}" <<'PY'
-import json
-import sys
-import urllib.error
-import urllib.request
+    local alive exec_result exec_code exec_stdout write_result read_result read_content visible_result visible_code visible_stdout
 
-port, token = sys.argv[1:3]
-base = f"http://127.0.0.1:{port}"
-target_file = "/tmp/swerex-oe-write-read.txt"
-expected_content = "swerex-persisted-content"
+    if ! alive="$(api_call GET /is_alive "")"; then
+        printf 'FAIL: /is_alive request failed\n' >&2
+        return 1
+    fi
+    if [[ "${alive}" != *'"is_alive": true'* && "${alive}" != *'"is_alive":true'* ]]; then
+        printf 'FAIL: /is_alive did not report alive: %s\n' "${alive}" >&2
+        return 1
+    fi
 
+    if ! exec_result="$(api_call POST /execute '{"command":["bash","-c","printf rex-execute-ok"],"timeout":10}')"; then
+        printf 'FAIL: /execute request failed\n' >&2
+        return 1
+    fi
+    if ! exec_code="$(printf '%s' "${exec_result}" | json_field exit_code)"; then
+        printf 'FAIL: /execute response missing exit_code: %s\n' "${exec_result}" >&2
+        return 1
+    fi
+    if ! exec_stdout="$(printf '%s' "${exec_result}" | json_field stdout)"; then
+        printf 'FAIL: /execute response missing stdout: %s\n' "${exec_result}" >&2
+        return 1
+    fi
+    if [[ "${exec_code}" != "0" || "${exec_stdout}" != "rex-execute-ok" ]]; then
+        printf 'FAIL: /execute returned unexpected result: %s\n' "${exec_result}" >&2
+        return 1
+    fi
 
-def post(path, payload):
-    req = urllib.request.Request(
-        base + path,
-        data=json.dumps(payload).encode("utf-8"),
-        method="POST",
-        headers={
-            "Content-Type": "application/json",
-            "X-API-Key": token,
-        },
-    )
-    try:
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            return json.loads(resp.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")
-        sys.stderr.write(f"FAIL: POST {path} returned HTTP {exc.code}: {detail}\n")
-        sys.exit(1)
+    if ! write_result="$(api_call POST /write_file '{"path":"/tmp/swerex-oe-write-read.txt","content":"swerex-persisted-content"}')"; then
+        printf 'FAIL: /write_file request failed\n' >&2
+        return 1
+    fi
 
+    if ! read_result="$(api_call POST /read_file '{"path":"/tmp/swerex-oe-write-read.txt"}')"; then
+        printf 'FAIL: /read_file request failed\n' >&2
+        return 1
+    fi
+    if ! read_content="$(printf '%s' "${read_result}" | json_field content)"; then
+        printf 'FAIL: /read_file response missing content: %s\n' "${read_result}" >&2
+        return 1
+    fi
+    if [[ "${read_content}" != "swerex-persisted-content" ]]; then
+        printf 'FAIL: /read_file did not return written content: %s\n' "${read_result}" >&2
+        return 1
+    fi
 
-alive_req = urllib.request.Request(base + "/is_alive", method="GET")
-alive_req.add_header("X-API-Key", token)
-with urllib.request.urlopen(alive_req, timeout=10) as resp:
-    alive = json.loads(resp.read().decode("utf-8"))
-if alive.get("is_alive") is not True:
-    sys.stderr.write(f"FAIL: /is_alive did not report alive: {alive}\n")
-    sys.exit(1)
+    if ! visible_result="$(api_call POST /execute '{"command":["cat","/tmp/swerex-oe-write-read.txt"],"timeout":10}')"; then
+        printf 'FAIL: /execute cat request failed\n' >&2
+        return 1
+    fi
+    if ! visible_code="$(printf '%s' "${visible_result}" | json_field exit_code)"; then
+        printf 'FAIL: /execute cat response missing exit_code: %s\n' "${visible_result}" >&2
+        return 1
+    fi
+    if ! visible_stdout="$(printf '%s' "${visible_result}" | json_field stdout)"; then
+        printf 'FAIL: /execute cat response missing stdout: %s\n' "${visible_result}" >&2
+        return 1
+    fi
+    if [[ "${visible_code}" != "0" || "${visible_stdout}" != "swerex-persisted-content" ]]; then
+        printf 'FAIL: written file not visible to /execute: %s\n' "${visible_result}" >&2
+        return 1
+    fi
 
-exec_result = post(
-    "/execute",
-    {"command": ["bash", "-c", "printf 'rex-execute-ok'"], "timeout": 10},
-)
-if exec_result.get("exit_code") != 0 or exec_result.get("stdout") != "rex-execute-ok":
-    sys.stderr.write(f"FAIL: /execute returned unexpected result: {exec_result}\n")
-    sys.exit(1)
-
-post("/write_file", {"path": target_file, "content": expected_content})
-read_result = post("/read_file", {"path": target_file})
-if read_result.get("content") != expected_content:
-    sys.stderr.write(f"FAIL: /read_file did not return written content: {read_result}\n")
-    sys.exit(1)
-
-visible_result = post("/execute", {"command": ["cat", target_file], "timeout": 10})
-if visible_result.get("exit_code") != 0 or visible_result.get("stdout") != expected_content:
-    sys.stderr.write(f"FAIL: written file not visible to /execute: {visible_result}\n")
-    sys.exit(1)
-
-print("PASS: /execute returned exact command output and exit code")
-print("PASS: /write_file then /read_file round-trip preserved content")
-PY
+    printf 'PASS: /execute returned exact command output and exit code\n'
+    printf 'PASS: /write_file then /read_file round-trip preserved content\n'
 }
 
 main() {

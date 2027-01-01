@@ -20,6 +20,7 @@ Learn more on [SWE-ReX - SWE-ReX documentation](https://swe-rex.com/latest/).
 | Tags | Currently | Architectures |
 |--|--|--|
 | [1.4.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/swe-rex/1.4.0/24.03-lts-sp4/Dockerfile) | SWE-ReX 1.4.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+| [1.4.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/swe-rex/1.4.0/24.03-lts-sp5/Dockerfile) | SWE-ReX 1.4.0 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 
