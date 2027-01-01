@@ -15,6 +15,7 @@ The tag of each vsag docker image is consist of the version of vsag and the vers
 | Tags | Currently |  Architectures|
 |--|--|--|
 |[1.1.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/vsag/1.1.0/24.03-lts-sp4/Dockerfile) | vsag 1.1.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[1.1.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/vsag/1.1.0/24.03-lts-sp5/Dockerfile) | vsag 1.1.0 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 
 # Usage
