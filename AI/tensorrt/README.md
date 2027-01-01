@@ -21,6 +21,7 @@ The tag of each tensorrt docker image is consist of the version of tensorrt and 
 |[10.16-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/tensorrt/10.16/24.03-lts-sp4/Dockerfile) | TensorRT 10.16 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[2.15.0-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/tensorrt/2.15.0/24.03-lts-sp4/Dockerfile) | TensorRT 2.15.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[10.16-oe2403sp3](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/tensorrt/10.16/24.03-lts-sp3/Dockerfile) | TensorRT 10.16 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
+|[10.16-oe2403sp5](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/AI/tensorrt/10.16/24.03-lts-sp5/Dockerfile) | TensorRT 10.16 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` based on their requirements.
