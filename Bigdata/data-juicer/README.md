@@ -26,6 +26,7 @@ The tag of each data-juicer docker image is consist of the version of data-juice
 |[1.6.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/data-juicer/1.6.0/24.03-lts-sp4/Dockerfile) | data 1.6.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[1.5.1-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Bigdata/data-juicer/1.5.1/24.03-lts-sp4/Dockerfile) | data-juicer 1.5.1 on openEuler 24.03-lts-sp4 | amd64, arm64 |
 |[1.5.1-oe2403sp3](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Bigdata/data-juicer/1.5.1/24.03-lts-sp3/Dockerfile) | data-juicer 1.5.1 on openEuler 24.03-lts-sp3 | amd64, arm64 |
+|[1.6.4-oe2403sp5](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Bigdata/data-juicer/1.6.4/24.03-lts-sp5/Dockerfile) | data 1.6.4 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 
 # Usage
