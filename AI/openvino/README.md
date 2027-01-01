@@ -20,6 +20,7 @@ The tag of each `OpenVINO` docker image is consist of the complete software stac
 |    Tag   |  Currently  |   Architectures  |
 |----------|-------------|------------------|
 |[2026.5.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/openvino/2026.5.0/24.03-lts-sp4/Dockerfile) | OpenVINO 2026.5.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2026.5.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/openvino/2026.5.0/24.03-lts-sp5/Dockerfile) | OpenVINO 2026.5.0 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 In this usage, users can select the corresponding `{Tag}` and container startup options based on their requirements.
