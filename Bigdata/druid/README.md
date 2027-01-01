@@ -23,6 +23,7 @@ The tag of each `druid` docker image is consist of the version of `druid` and th
 |[35.0.0-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/druid/35.0.0/24.03-lts-sp4/Dockerfile) | druid 35.0.0 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[35.0.0-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/druid/35.0.0/24.03-lts-sp2/Dockerfile) | druid 35.0.0 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
 |[32.0.1-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/druid/32.0.1/24.03-lts-sp1/Dockerfile)| Apache druid 32.0.1 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
+|[39.0.0-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/druid/39.0.0/24.03-lts-sp5/Dockerfile) | druid 39.0.0 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 
