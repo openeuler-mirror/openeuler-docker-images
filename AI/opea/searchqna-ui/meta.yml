@@ -3,3 +3,5 @@
 
 1.2-oe2403lts:
   path: 1.2/24.03-lts/Dockerfile
+1.2-oe2403sp5:
+  path: 1.2/24.03-lts-sp5/Dockerfile
