@@ -23,6 +23,7 @@ Learn more on [TencentDB Agent Memory](https://tencentdb-agent-memory.com/).
 | Tags | Currently | Architectures |
 |--|--|--|
 |[2.0.4-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/tencentdb-agent-memory/2.0.4/24.03-lts-sp4/Dockerfile) | TencentDB Agent Memory 2.0.4 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
+|[2.0.4-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/AI/tencentdb-agent-memory/2.0.4/24.03-lts-sp5/Dockerfile) | TencentDB Agent Memory 2.0.4 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 
