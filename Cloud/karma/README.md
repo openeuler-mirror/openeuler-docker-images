@@ -22,6 +22,7 @@ The tag of each karma docker image is consist of the version of karma and the ve
 |[0.128-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/karma/0.128/24.03-lts-sp4/Dockerfile) | karma 0.128 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[0.128-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/karma/0.128/24.03-lts-sp3/Dockerfile) | karma 0.128 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[0.120-oe2403lts](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/karma/0.120/24.03-lts/Dockerfile)| Karma 0.120 on openEuler 24.03-LTS | amd64, arm64 |
+|[0.132-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Cloud/karma/0.132/24.03-lts-sp5/Dockerfile) | karma 0.132 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 
 # Usage
