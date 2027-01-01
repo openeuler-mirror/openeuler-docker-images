@@ -21,6 +21,7 @@ The tag of each avro docker image is consist of the version of avro and the vers
 |[1.12.1-oe2403sp3](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/avro/1.12.1/24.03-lts-sp3/Dockerfile) | avro 1.12.1 on openEuler 24.03-LTS-SP3 | amd64, arm64 |
 |[1.12.1-oe2403sp2](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/avro/1.12.1/24.03-lts-sp2/Dockerfile) | avro 1.12.1 on openEuler 24.03-LTS-SP2 | amd64, arm64 |
 |[1.12.0-oe2403sp1](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/avro/1.12.0/24.03-lts-sp1/Dockerfile)| Apache Avro 1.12.0 on openEuler 24.03-LTS-SP1 | amd64, arm64 |
+|[1.12.2-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/avro/1.12.2/24.03-lts-sp5/Dockerfile) | avro 1.12.2 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 # Usage
 Avro containers should be used as a devel environment, start a avro instance by following command:
