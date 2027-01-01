@@ -17,6 +17,7 @@ The tag of each daft docker image is consist of the version of daft and the vers
 |[0.7.25-oe2403sp4](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/daft/0.7.25/24.03-lts-sp4/Dockerfile) | daft 0.7.25 on openEuler 24.03-LTS-SP4 | amd64, arm64 |
 |[0.7.11-oe2403sp4](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Bigdata/daft/0.7.11/24.03-lts-sp4/Dockerfile) | daft 0.7.11 on openEuler 24.03-lts-sp4 | amd64, arm64 |
 |[0.7.11-oe2403sp3](https://atomgit.com/openeuler/openeuler-docker-images/blob/master/Bigdata/daft/0.7.11/24.03-lts-sp3/Dockerfile) | daft 0.7.11 on openEuler 24.03-lts-sp3 | amd64, arm64 |
+|[0.7.26-oe2403sp5](https://gitcode.com/openeuler/openeuler-docker-images/blob/master/Bigdata/daft/0.7.26/24.03-lts-sp5/Dockerfile) | daft 0.7.26 on openEuler 24.03-lts-sp5 | amd64, arm64 |
 
 
 # Usage
